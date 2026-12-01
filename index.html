@@ -6,23 +6,27 @@
 <title>봉황도구</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* Layout: scenic sky-and-sea backdrop, translucent top bar with search, a mega menu of four columns, and a cream content sheet holding one hash-routed view at a time. Single light world by choice. */
 :root {
-  --sky: #78c0ea;
-  --sea: #27a39f;
-  --leaf: #2f6b3a;
-  --ink: #1d3a2b;
-  --muted: #5a6f60;
-  --sheet: #fffde9;
-  --sheet-line: #d9d4a6;
-  --bar: rgba(255, 253, 233, 0.92);
-  --mega: rgba(236, 246, 231, 0.97);
-  --pick: #cfe6d2;
-  --tag: #cfe3cf;
+  --sky: #7a2d12;
+  --sea: #4a1409;
+  --leaf: #8a2a12;
+  --ink: #2b1608;
+  --muted: #6b4a2a;
+  --sheet: #f3e0b0;
+  --sheet-line: #b8884a;
+  --bar: #8e3516;
+  --mega: rgba(243, 224, 176, 0.98);
+  --pick: #ecc98a;
+  --tag: #e9cd8f;
   --seal: #b4432e;
+  --gold: #e8c36a;
+  --gold-dk: #a8741e;
+  --frame-dk: #3a0f06;
   --font: "Noto Sans KR", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+  --serif: "Noto Serif KR", "Batang", "Noto Sans KR", serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -30,9 +34,9 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6;
   background:
-    repeating-linear-gradient(90deg, #3d8a47 0 14px, #357a3f 14px 28px) bottom / 100% 70px no-repeat,
-    linear-gradient(180deg, var(--sky) 0, #a9d9ee 22%, #4fb8b5 34%, var(--sea) 60%, #1b7f86 100%) fixed;
-  background-color: var(--sea);
+    repeating-linear-gradient(45deg, rgba(255, 200, 120, 0.035) 0 2px, transparent 2px 7px),
+    radial-gradient(ellipse at 50% -10%, #8a3416 0, #5a1c0a 45%, #2e0c05 100%) fixed;
+  background-color: #4a1409;
 }
 a { color: var(--leaf); }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid #1b5fd1; outline-offset: 2px; }
@@ -44,15 +48,15 @@ p { margin: 0; }
 
 /* ---- top bar ---- */
 header.top { position: sticky; top: 0; z-index: 20; }
-.bar { background: var(--bar); border-bottom: 2px solid var(--sheet-line); backdrop-filter: blur(4px); }
+.bar { background: linear-gradient(180deg, #a8441f 0, #8e3516 55%, #762a10 100%); border-bottom: 3px double var(--gold); box-shadow: 0 4px 14px rgba(0,0,0,.45); }
 .bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 10px; padding-bottom: 6px; }
-.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em; margin-right: auto; }
-.logo .mark { width: 34px; height: 34px; background: var(--leaf); border-radius: 8px; display: grid; place-items: center; }
-.badge { background: #e8f1d9; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 4px 10px; font-size: 0.82rem; color: var(--ink); }
+.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fbe9bf; font-family: var(--serif); font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em; margin-right: auto; text-shadow: 0 1px 0 #4a1409; }
+.logo .mark { width: 34px; height: 34px; background: linear-gradient(135deg, #f3d682, #c08a2a); border: 2px solid #4a1409; border-radius: 8px; display: grid; place-items: center; }
+.badge { background: #f3e0b0; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 4px 10px; font-size: 0.82rem; color: var(--ink); }
 .badge b { font-variant-numeric: tabular-nums; }
 .searchbox { position: relative; flex: 1 1 240px; max-width: 360px; }
 .searchbox input { width: 100%; height: 38px; padding: 0 64px 0 12px; border: 1px solid var(--sheet-line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 0.95rem; }
-.searchbox kbd { position: absolute; right: 10px; top: 8px; font: 700 0.8rem var(--font); border: 1px solid var(--sheet-line); border-radius: 4px; padding: 0 7px; background: #f6f5e6; }
+.searchbox kbd { position: absolute; right: 10px; top: 8px; font: 700 0.8rem var(--font); border: 1px solid var(--sheet-line); border-radius: 4px; padding: 0 7px; background: #f3e0b0; }
 .results { position: absolute; left: 0; right: 0; top: 42px; background: #fff; border: 1px solid var(--sheet-line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.2); max-height: 60vh; overflow: auto; z-index: 30; }
 .results button { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eee; background: none; padding: 9px 12px; font: inherit; font-size: 0.92rem; cursor: pointer; color: var(--ink); }
 .results button:hover, .results button:focus-visible { background: var(--pick); }
@@ -61,13 +65,13 @@ header.top { position: sticky; top: 0; z-index: 20; }
 .btnx:hover { background: var(--pick); }
 
 nav.main { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; padding: 2px 0 8px; }
-nav.main a { text-decoration: none; color: var(--ink); font-weight: 700; padding: 6px 16px; border-radius: 6px; font-size: 1.02rem; }
-nav.main a:hover { background: var(--pick); }
-nav.main a[aria-current="page"] { background: #cfe5d6; box-shadow: inset 0 -3px 0 var(--leaf); }
+nav.main a { text-decoration: none; color: #fbe9bf; font-weight: 700; padding: 6px 16px; border-radius: 6px; font-size: 1.02rem; }
+nav.main a:hover { background: rgba(255, 220, 140, 0.22); }
+nav.main a[aria-current="page"] { background: rgba(58, 15, 6, 0.45); color: #ffe9a8; box-shadow: inset 0 -3px 0 var(--gold); }
 
 .mega { background: transparent; padding: 10px 0 14px; }
 .mega .grid4 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-.mega .col { background: var(--mega); border: 1px solid #bfd6bf; border-radius: 8px; padding: 10px 8px 12px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.mega .col { background: var(--mega); border: 2px solid var(--gold-dk); border-radius: 8px; padding: 10px 8px 12px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 .mega h3 { padding: 2px 8px 8px; font-size: 1rem; }
 .mega a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; font-weight: 500; }
 .mega a:hover, .mega a:focus-visible { background: var(--pick); }
@@ -75,43 +79,43 @@ nav.main a[aria-current="page"] { background: #cfe5d6; box-shadow: inset 0 -3px 
 .c1 { background: #4f8a4f; } .c2 { background: #8c6a3f; } .c3 { background: #4a78a8; } .c4 { background: #a8574a; } .c5 { background: #8a5ea8; } .c6 { background: #5a8f8f; }
 
 /* ---- content sheet ---- */
-main.sheet { margin: 18px auto 0; max-width: 1048px; background: var(--sheet); border: 2px solid var(--sheet-line); border-radius: 10px 10px 0 0; padding: 22px 22px 40px; min-height: 60vh; }
+main.sheet { margin: 18px auto 0; max-width: 1048px; background: var(--sheet); border: 4px double var(--gold-dk); border-radius: 10px 10px 0 0; box-shadow: 0 0 0 2px var(--frame-dk), 0 12px 34px rgba(0,0,0,.5); padding: 22px 22px 40px; min-height: 60vh; }
 section.view { display: none; }
 section.view.on { display: grid; gap: 18px; }
 .lede { color: var(--muted); max-width: 70ch; margin-top: 6px; }
-.panel { background: #fff; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 16px; }
+.panel { background: #fbf1d6; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 16px; }
 .grid { display: grid; gap: 12px; }
 .g4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.fact { border-left: 4px solid var(--leaf); padding: 2px 0 2px 12px; background: #fff; border-radius: 0 8px 8px 0; }
+.fact { border-left: 4px solid var(--leaf); padding: 2px 0 2px 12px; background: #fbf1d6; border-radius: 0 8px 8px 0; }
 .fact .k { font-size: 0.8rem; color: var(--muted); }
 .fact .v { font-size: 1.2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-.now { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; background: #e8f1d9; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 12px 16px; }
+.now { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; background: #ecd29a; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 12px 16px; }
 .now strong { font-size: 1.1rem; }
 .now .sub { color: var(--muted); font-size: 0.85rem; }
 
 /* feed list like the guide index */
-.feed { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--sheet-line); border-radius: 8px; background: #fffff2; overflow: hidden; }
+.feed { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--sheet-line); border-radius: 8px; background: #fbf0d2; overflow: hidden; }
 .feed a { display: block; padding: 10px 14px; border-bottom: 1px solid var(--sheet-line); text-decoration: none; color: var(--ink); }
 .feed a:nth-child(odd) { border-right: 1px solid var(--sheet-line); }
-.feed a:hover { background: #f3f7df; }
+.feed a:hover { background: #f1dba6; }
 .feed .t { font-weight: 700; display: block; margin-top: 2px; }
 .feed .d { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tg { display: inline-block; font-size: 0.78rem; background: var(--tag); border: 1px solid #b4cdb4; border-radius: 4px; padding: 0 7px; margin-right: 6px; }
+.tg { display: inline-block; font-size: 0.78rem; background: var(--tag); border: 1px solid #b8884a; border-radius: 4px; padding: 0 7px; margin-right: 6px; }
 .tg.red { background: #f6dcd4; border-color: #e0b5a8; color: var(--seal); font-weight: 700; }
 .src { font-size: 0.82rem; color: var(--muted); }
 @media (max-width: 680px) { .feed { grid-template-columns: 1fr; } .feed a:nth-child(odd) { border-right: 0; } main.sheet { padding: 16px 12px 32px; } }
 
 table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
 th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--sheet-line); vertical-align: top; }
-th { font-size: 0.8rem; color: var(--muted); font-weight: 500; background: #f6f5de; }
+th { font-size: 0.8rem; color: var(--muted); font-weight: 500; background: #ecd9a8; }
 td.num, th.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
-tbody tr:hover { background: #fbfae8; }
+tbody tr:hover { background: #f7e8c4; }
 .scroll { overflow-x: auto; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { border: 1px solid #b4cdb4; background: #f1f7ea; color: var(--ink); padding: 5px 14px; border-radius: 6px; font: 500 0.92rem var(--font); cursor: pointer; }
+.chip { border: 1px solid #c9a063; background: #f7e8c0; color: var(--ink); padding: 5px 14px; border-radius: 6px; font: 500 0.92rem var(--font); cursor: pointer; }
 .chip:hover { background: var(--pick); }
 .chip[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; font-weight: 700; }
 .filter { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
@@ -122,7 +126,7 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; }
 .chain { display: grid; gap: 8px; }
 .chain .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chain .nm { width: 64px; font-weight: 900; }
-.step { border: 1px solid #b4cdb4; background: #f1f7ea; border-radius: 6px; padding: 1px 10px; font-size: 0.9rem; }
+.step { border: 1px solid #c9a063; background: #f7e8c0; border-radius: 6px; padding: 1px 10px; font-size: 0.9rem; }
 .step small { color: var(--muted); margin-right: 4px; }
 
 .ground { display: grid; gap: 6px; align-content: start; }
@@ -141,21 +145,74 @@ details.patch li { margin-bottom: 4px; }
 .links a span { display: block; color: var(--muted); font-size: 0.82rem; font-weight: 400; }
 .note { font-size: 0.85rem; color: var(--muted); border-left: 4px solid var(--seal); padding-left: 10px; max-width: 80ch; }
 .empty { color: var(--muted); padding: 14px 4px; }
-footer.foot { background: #2f6b3a; color: #e9f4e4; padding: 18px 0 28px; font-size: 0.84rem; }
+footer.foot { background: #3a0f06; border-top: 3px double var(--gold); color: #f0dcae; padding: 18px 0 28px; font-size: 0.84rem; }
 footer.foot a { color: #fff; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .ic{display:inline-block;width:36px;height:33px;vertical-align:middle;margin-right:8px;background:#100d0a url(icons/weapon.png) 0 0 no-repeat;border-radius:4px}
 .dn{white-space:nowrap}
 .wip > *:not(.wiph){display:none !important}
+
+/* ---- 편의성 도구 ---- */
+.dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.dl a { text-decoration: none; font-weight: 700; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--leaf); background: var(--leaf); color: #fff; }
+.dl a.sub { background: #fff; color: var(--leaf); }
+.dl a:hover { filter: brightness(1.08); }
+ol.steps { margin: 8px 0 0; padding-left: 1.4em; }
+ol.steps li { margin-bottom: 8px; }
+.tcode { display: block; margin: 6px 0; padding: 8px 12px; background: #1d2b22; color: #e8f4d4; border-radius: 6px; font: 0.88rem/1.5 Consolas, "D2Coding", monospace; overflow-x: auto; user-select: all; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 8px; }
+.tbl th, .tbl td { border: 1px solid var(--sheet-line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.tbl th { background: #ecd29a; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+/* ---- main banner (Baram-style frame: crimson, gold double line, parchment lettering) ---- */
+.hero { background: linear-gradient(180deg, #7a2a10 0, #5a1c0a 100%); border-bottom: 2px solid var(--frame-dk); }
+.hero .wrap { padding-top: 14px; padding-bottom: 14px; }
+.hero .plate { position: relative; display: flex; align-items: center; gap: 18px; padding: 16px 24px; border: 3px double var(--gold); border-radius: 6px; background:
+  radial-gradient(ellipse at 18% 50%, rgba(255, 200, 110, 0.28) 0, transparent 55%),
+  repeating-linear-gradient(135deg, rgba(255, 210, 130, 0.06) 0 2px, transparent 2px 8px),
+  linear-gradient(180deg, #8f3516, #6a2410); box-shadow: inset 0 0 0 2px #3a0f06, inset 0 0 22px rgba(0,0,0,.45); }
+.hero .plate::before, .hero .plate::after { content: ""; position: absolute; width: 18px; height: 18px; border: 3px solid var(--gold); }
+.hero .plate::before { left: 6px; top: 6px; border-right: 0; border-bottom: 0; }
+.hero .plate::after { right: 6px; bottom: 6px; border-left: 0; border-top: 0; }
+.hero .seal { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #f6dc8a, #c08a2a 70%, #8a5a14); border: 3px solid #3a0f06; box-shadow: 0 0 0 3px var(--gold), 0 4px 10px rgba(0,0,0,.5); font: 900 2.4rem/1 var(--serif); color: #5a1408; text-shadow: 0 1px 0 #f9e9a8; }
+.hero h1 { font: 900 clamp(1.7rem, 4.6vw, 2.6rem)/1.15 var(--serif); letter-spacing: 0.04em; color: #ffe08a; text-shadow: 0 2px 0 #4a1409, 0 0 14px rgba(255, 190, 80, 0.45); }
+.hero .sub { margin-top: 4px; color: #f6dcae; font-size: clamp(0.82rem, 2.2vw, 1rem); letter-spacing: 0.02em; }
+.hero .orn { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; color: #f0c870; font: 700 0.85rem var(--serif); letter-spacing: 0.3em; }
+.hero .orn i { display: block; width: 150px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); }
+@media (max-width: 640px) { .hero .orn { display: none; } .hero .seal { width: 56px; height: 56px; font-size: 1.8rem; } }
+h2 { font-family: var(--serif); color: #5a1c0a; }
+.sub2 { color: var(--muted); font-size: 0.88rem; }
+.ver { border-top: 1px dashed var(--sheet-line); padding-top: 10px; margin-top: 10px; }
+.ver.first { border-top: 0; margin-top: 4px; padding-top: 0; }
+.shot { margin: 12px 0; }
+.shot img { display: block; max-width: 100%; height: auto; border: 3px double var(--gold-dk); border-radius: 6px; background: #1d1209; }
+.shot figcaption { margin-top: 6px; font-size: 0.86rem; color: var(--muted); max-width: 80ch; }
+.shots { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
+.shots .shot { margin: 8px 0; }
+.alert { background: #fde3d3; border: 2px solid #b4432e; border-radius: 8px; padding: 12px 14px; font-size: 0.95rem; }
+.alert b.t { color: #8a1c10; }
+.warn { background: #fff6e5; border: 1px solid #e3b866; border-radius: 8px; padding: 12px 14px; font-size: 0.93rem; }
 </style>
 </head>
 <body>
+<div class="hero" role="banner">
+  <div class="wrap">
+    <div class="plate">
+      <div class="seal" aria-hidden="true">鳳</div>
+      <div>
+        <h1>봉황도구</h1>
+        <p class="sub">신바람의나라 · 봉황 서버 정보와 편의 도구</p>
+      </div>
+      <div class="orn" aria-hidden="true"><span>바람의나라</span><i></i></div>
+    </div>
+  </div>
+</div>
 <header class="top" id="top">
   <div class="bar">
     <div class="wrap">
       <a class="logo" href="#home" aria-label="봉황도구 홈">
         <span class="mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fffde9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 8-5 10-10 1 3 3 4 6 4-1-5-4-9-9-11-1 4-3 6-7 7 0 4 0 7 0 10z"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a1409" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 8-5 10-10 1 3 3 4 6 4-1-5-4-9-9-11-1 4-3 6-7 7 0 4 0 7 0 10z"/></svg>
         </span>봉황도구
       </a>
       <div class="badge">정식 오픈 <b id="dday">D+0</b></div>
@@ -168,11 +225,13 @@ footer.foot a { color: #fff; }
     <div class="wrap">
       <nav class="main" id="nav" aria-label="주 메뉴">
         <a href="#home" data-v="home">서버 소개</a>
+        <a href="#maps" data-v="maps">지도</a>
         <a href="#grounds" data-v="grounds">사냥터</a>
         <a href="#items" data-v="items">아이템</a>
         <a href="#magic" data-v="magic">마법</a>
         <a href="#quests" data-v="quests">퀘스트</a>
         <a href="#herb" data-v="herb">한약방</a>
+        <a href="#tools" data-v="tools">편의성 도구</a>
         <a href="#events" data-v="events">이벤트</a>
         <a href="#notice" data-v="notice">공지</a>
         <a href="#patch" data-v="patch">패치노트</a>
@@ -223,11 +282,40 @@ footer.foot a { color: #fff; }
   </div>
 </section>
 
+<!-- 지도 -->
+<section class="view" id="v-maps">
+  <div>
+    <h2>지도</h2>
+    <p class="lede">성과 사냥터의 지도입니다. 지도를 고르고 +/−로 확대하거나 끌어서 움직이세요. 포탈과 NPC 이름표는 표시 옵션에서 켜고 끌 수 있습니다.</p>
+  </div>
+  <div class="panel" id="map-box">
+    <div class="filter">
+      <input id="q-map" type="search" placeholder="지도 이름 검색" aria-label="지도 검색">
+      <input id="q-mnpc" type="search" placeholder="NPC 이름 검색" aria-label="NPC 검색">
+    </div>
+    <div class="chips" id="c-maps" role="group" aria-label="지도 목록"></div>
+    <div class="filter" style="margin-top:8px">
+      <label><input type="checkbox" id="mo-portal" checked> 포탈 이름</label>
+      <label><input type="checkbox" id="mo-npc" checked> NPC 이름</label>
+    </div>
+    <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:10px">
+      <button type="button" class="chip" id="map-full" aria-label="전체 화면">전체 화면</button>
+      <button type="button" class="chip" id="map-in" aria-label="확대">+</button>
+      <button type="button" class="chip" id="map-out" aria-label="축소">−</button>
+    </div>
+    <div id="map-stage" style="position:relative;margin-top:6px;background:#163a35;border-radius:6px;min-height:320px;height:min(70vh,640px);overflow:auto;cursor:grab">
+      <div id="map-wrap" style="position:relative;display:inline-block;margin:24px auto"></div>
+      <p id="map-empty" class="empty" style="color:#cfe;padding:24px;margin:0" hidden></p>
+    </div>
+    <p class="note" id="map-info" style="margin-top:8px"></p>
+  </div>
+</section>
+
 <!-- 사냥터 -->
 <section class="view wip" id="v-grounds">
   <div class="wiph">
     <h2>사냥터</h2>
-    <p class="lede">준비 중입니다. 정리되는 대로 채웁니다.</p>
+    <p class="lede">준비 중인 메뉴입니다. 내용이 정리되는 대로 공개됩니다.</p>
   </div>
   <div class="filter">
     <div class="chips" id="c-grounds" role="group" aria-label="승급 차수"></div>
@@ -263,7 +351,7 @@ footer.foot a { color: #fff; }
     <input id="q-items" type="search" placeholder="아이템 이름·내용 검색" aria-label="아이템 검색">
   </div>
   <div class="scroll panel" style="padding:0">
-    <table><thead><tr><th>이름</th><th>구분</th><th>확인된 내용</th><th class="num">패치일</th></tr></thead><tbody id="b-items"></tbody></table>
+    <table><thead><tr><th>이름</th><th>구분</th><th>내용</th><th class="num">패치일</th></tr></thead><tbody id="b-items"></tbody></table>
   </div>
   <p class="empty" id="e-items" hidden>조건에 맞는 아이템이 없습니다. 검색어를 줄이거나 구분을 전체로 바꿔 보세요.</p>
   </div>
@@ -305,7 +393,7 @@ footer.foot a { color: #fff; }
 <section class="view wip" id="v-magic">
   <div class="wiph">
     <h2>마법</h2>
-    <p class="lede">준비 중입니다. 정리되는 대로 채웁니다.</p>
+    <p class="lede">준비 중인 메뉴입니다. 내용이 정리되는 대로 공개됩니다.</p>
   </div>
   <div class="panel chain" id="chain"></div>
   <div class="filter">
@@ -313,7 +401,7 @@ footer.foot a { color: #fff; }
     <input id="q-magic" type="search" placeholder="마법 이름·내용 검색" aria-label="마법 검색">
   </div>
   <div class="scroll panel" style="padding:0">
-    <table><thead><tr><th>마법·항목</th><th>직업</th><th>확인된 내용</th><th class="num">패치일</th></tr></thead><tbody id="b-magic"></tbody></table>
+    <table><thead><tr><th>마법·항목</th><th>직업</th><th>내용</th><th class="num">패치일</th></tr></thead><tbody id="b-magic"></tbody></table>
   </div>
   <p class="empty" id="e-magic" hidden>조건에 맞는 마법이 없습니다. 직업을 전체로 바꿔 보세요.</p>
 </section>
@@ -322,14 +410,14 @@ footer.foot a { color: #fff; }
 <section class="view wip" id="v-quests">
   <div class="wiph">
     <h2>퀘스트</h2>
-    <p class="lede">준비 중입니다. 정리되는 대로 채웁니다.</p>
+    <p class="lede">준비 중인 메뉴입니다. 내용이 정리되는 대로 공개됩니다.</p>
   </div>
   <div class="filter">
     <div class="chips" id="c-quests" role="group" aria-label="승급 차수"></div>
     <input id="q-quests" type="search" placeholder="퀘스트 이름·내용 검색" aria-label="퀘스트 검색">
   </div>
   <div class="scroll panel" style="padding:0">
-    <table><thead><tr><th>퀘스트</th><th>차수</th><th>확인된 내용</th><th class="num">기준</th></tr></thead><tbody id="b-quests"></tbody></table>
+    <table><thead><tr><th>퀘스트</th><th>차수</th><th>내용</th><th class="num">기준</th></tr></thead><tbody id="b-quests"></tbody></table>
   </div>
   <p class="empty" id="e-quests" hidden>조건에 맞는 퀘스트가 없습니다. 차수를 전체로 바꿔 보세요.</p>
   <p class="note">소탕은 정해진 몬스터를 잡는 퀘스트, 토벌은 보스 레이드입니다. 유령 상태에서는 경험치를 얻지 못합니다.</p>
@@ -339,25 +427,211 @@ footer.foot a { color: #fff; }
 <section class="view" id="v-herb">
   <div>
     <h2>한약방</h2>
-    <p class="lede">운영자가 공략 채널에 올린 「한약방 백서」(2026-11-28)를 정리했습니다. 레벨 56부터 시작할 수 있고, 약방 등급과 도구를 키워 한약을 달이는 생활 콘텐츠입니다.</p>
+    <p class="lede">레벨 56부터 시작할 수 있고, 약방 등급과 도구를 키워 한약을 달이는 생활 콘텐츠입니다.</p>
   </div>
   <div class="chips" id="c-herbpane" role="group" aria-label="한약방 보기"></div>
   <div id="herb-body"></div>
-  <p class="note">출처: 봉황 디스코드 공략 채널 「한약방 백서」. 수치는 글 작성 시점 기준이며 이후 패치로 바뀔 수 있습니다.</p>
 </section>
+
+<!-- 편의성 도구 -->
+<section class="view" id="v-tools">
+  <div>
+    <h2>편의성 도구</h2>
+    <p class="lede">게임 화면 위에 띄워 두고 쓰는 보조 프로그램입니다. 윈도우 PC에서 동작합니다. 봉황 서버 운영자가 쿨타임 바 사용을 허용했습니다. <b>현재 버전은 전사 전용</b>입니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>봉황 쿨타임 바</h3>
+    <p style="margin-top:6px">스킬 아이콘이 가로로 늘어선 작은 바가 게임 위에 떠 있고, 스킬을 쓰면 아이콘이 어두워지면서 <b>남은 초</b>가 줄어듭니다. 쿨타임이 끝나면 다시 밝아집니다.</p>
+    <ul class="plain" style="margin-top:8px">
+      <li>게임 메시지 창의 「○○를 외웠습니다.」가 뜰 때만 쿨타임을 시작합니다. 채팅을 치거나 쿨타임 중에 키를 눌러도 잘못 돌지 않습니다.</li>
+      <li>스킬과 단축키를 설정창에서 직접 고릅니다. 스킬은 목록에서 선택하고, 쿨타임은 스킬마다 정해진 값이 들어갑니다(「직접 입력」 스킬만 수정 가능). 단축키는 게임 화면을 캡처해 한 번에 불러올 수도 있습니다.</li>
+      <li>파력무참진·진백호령 같은 <b>버프를 받으면 쿨타임 바 전체가 색으로 반짝입니다</b>(아래 「7. 버프를 받으면 보이는 색」 참고).</li>
+      <li>쿨타임이 긴 스킬은 테두리 색으로 구분하고, 120초 이상 필살기급 스킬은 왼쪽에 크게 따로 놓고 용이 테두리를 감쌉니다.</li>
+      <li>키보드의 QWER / ASDF / ZXCV 모양 그대로 배치할 수 있습니다.</li>
+    </ul>
+    <div class="dl" id="toolDl">
+      <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
+    </div>
+    <p style="margin-top:10px"><b>현재 버전 v1.0.1</b> <span class="sub2">· 2026-12-02 · 윈도우용 · 전사 전용</span></p>
+    <div class="alert" style="margin-top:12px">
+      <b class="t">전사용 버전입니다.</b>
+      <p style="margin-top:4px">지금 받을 수 있는 프로그램은 <b>전사 스킬 기준</b>입니다. <b>도사 · 도적 · 주술사용은 추후 업데이트 예정</b>입니다.</p>
+    </div>
+    <p class="note" style="margin-top:10px">압축(zip) 파일로 내려받습니다. 압축을 풀면 나오는 <b>봉황쿨타임바.exe</b>를 실행하면 되고, 따로 설치할 것은 없습니다. 윈도우나 백신이 「알 수 없는 게시자」라고 경고하면 <b>추가 정보 → 실행</b>을 누르세요(개인이 만든 프로그램이라 나오는 경고입니다). 아래 「꼭 읽어 주세요」도 함께 읽어 주세요.</p>
+  </div>
+
+  <div class="alert">
+    <b class="t">꼭 지켜 주세요 — 상태창(메시지 창)이 보여야 합니다.</b>
+    <p style="margin-top:6px">이 프로그램은 게임 화면의 <b>상태창에 올라오는 「○○를 외웠습니다.」 글을 읽어서</b> 쿨타임을 시작합니다. 그래서 <b>마법을 쓰는 동안 그 상태창이 화면에 보이는 상태</b>여야 합니다. <b>아이템창 등을 크게 늘려 상태창을 가리면 글을 읽을 수 없어</b> 쿨타임이 돌지 않습니다. 창 배치를 바꿨다면 「메시지 창 영역」도 다시 지정하세요.</p>
+  </div>
+
+  <div class="panel">
+    <h3>1. 받기 (처음 한 번)</h3>
+    <ol class="steps">
+      <li>위의 <b>「프로그램 받기」</b>를 눌러 zip 파일을 내려받고, 마우스 오른쪽 버튼 → 「모두 압축 풀기」로 풉니다. 안에 <b>봉황쿨타임바.exe</b>가 들어 있습니다(약 20MB).</li>
+      <li>바탕화면이나 문서 폴더처럼 <b>내가 파일을 쓸 수 있는 폴더</b>에 새 폴더(예: 「봉황도구」)를 만들어 넣어 두세요. 설정이 프로그램 옆에 저장되므로, Program Files 같은 보호된 폴더는 피하세요.</li>
+      <li>자주 쓰려면 exe 파일을 마우스 오른쪽 버튼 → 「바탕 화면에 바로 가기 만들기」로 바로가기를 만들어 둡니다.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h3>2. 실행</h3>
+    <ol class="steps">
+      <li><b>봉황쿨타임바.exe</b>를 더블클릭하면 쿨타임 바가 뜹니다. 처음 한 번은 열리기까지 몇 초 걸릴 수 있습니다.</li>
+      <li>바는 마우스로 끌어 원하는 위치에 옮길 수 있습니다. 맨 위의 <b>⚙ 설정</b>이 설정창, <b>✕</b>가 종료입니다.</li>
+      <li>설정은 프로그램과 같은 폴더에 저장됩니다. 다른 PC로 옮길 때는 exe만 옮기고 설정은 새로 하세요(화면 위치가 PC마다 다릅니다).</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h3>3. 처음 설정 (⚙ 설정)</h3>
+    <ol class="steps">
+      <li><b>게임 프로그램</b> — 기본값은 msw.exe 입니다. 게임을 켜 둔 채 「현재 창으로 지정」을 누르고 3초 안에 게임 창을 클릭하면 자동으로 채워집니다. 이 창이 맨 앞에 있을 때만 단축키를 인식하므로, 다른 창에서 누른 키는 무시됩니다.</li>
+      <li><b>메시지 창 영역</b> — 「영역 지정하기」를 누르면 화면이 어두워집니다. 게임의 <b>메시지 창(양피지색 창) 안쪽</b>을 마우스로 끌어 네모로 감싸세요. 「○○를 외웠습니다.」「○초 후에 쓸 수 있습니다.」가 올라오는 줄이 다 들어가야 합니다. <b>이 영역은 반드시 마법을 쓸 때 글이 올라오는 상태창이어야 합니다.</b>(아래 그림의 초록 네모)</li>
+      <li><b>스킬 목록</b> — 스킬 칸의 드롭다운에서 스킬을 고르고, 쿨타임(초)을 확인·수정한 뒤, 「단축키」 버튼을 누르고 게임에서 쓰는 키를 한 번 누릅니다. 목록에 없는 스킬은 「직접 입력…」으로 이름을 넣을 수 있습니다. 「+ 스킬 추가」로 칸을 늘립니다.</li>
+      <li><b>스킬 이름은 목록에서 고르고 단축키만 맞추면 됩니다.</b> 키를 일일이 누르기 귀찮다면 아래 「4. 단축키 한 번에 불러오기」를 쓰세요.</li>
+      <li>마지막으로 <b>「적용하고 닫기」</b>를 누르면 저장됩니다. 「닫기」는 바꾼 것을 저장하지 않고 창만 닫습니다.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><img src="guide/status_ok.png" alt="게임 화면 오른쪽. 위쪽에 마법 목록, 아래쪽 초록 네모 안에 상태창"><figcaption><b>올바른 예</b> — 초록 네모가 상태창입니다. 「쇄혼비무를 외웠습니다.」가 올라오는 이 창이 보이게 두고, 이 안쪽을 메시지 창 영역으로 지정합니다.</figcaption></figure>
+      <figure class="shot"><img src="guide/status_covered.png" alt="아이템창이 상태창을 가린 예시 그림"><figcaption><b>안 되는 예</b>(예시 그림) — 아이템창을 늘려 상태창을 가리면 글을 읽을 수 없어 쿨타임이 돌지 않습니다.</figcaption></figure>
+    </div>
+    <p class="note" style="margin-top:10px">설정은 프로그램 옆의 설정 파일(cooldown_config.json)에 저장됩니다. 이 파일을 지우면 처음 상태로 돌아갑니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>4. 단축키 한 번에 불러오기 (게임 화면 캡처)</h3>
+    <p style="margin-top:6px">게임에 설정해 둔 마법 단축키를 <b>화면에서 읽어 와서</b> 스킬 목록과 단축키를 자동으로 채웁니다. 단축키는 사람마다 다르므로, 내 화면을 직접 캡처하는 방식입니다.</p>
+    <ol class="steps">
+      <li>게임에서 <b>마법 단축키 창</b>을 엽니다. 왼쪽에 마법 이름, 가운데에 「주 키」가 함께 보이는 창입니다.</li>
+      <li>쿨타임 바 설정창(⚙ 설정)에서 <b>「게임 화면에서 단축키 불러오기」</b>를 누릅니다. 설정창이 잠깐 숨고 화면이 어두워집니다.</li>
+      <li>마우스로 <b>마법 이름과 주 키가 같이 들어오도록</b> 네모를 끌어 감쌉니다(아래 그림의 빨간 점선). 취소는 Esc 입니다.</li>
+      <li>읽은 결과 목록이 뜹니다. 맞는지 확인하고 <b>「예」</b>를 누르면 적용됩니다. 「(글자 인식, 확인 필요)」로 표시된 키는 한 번 더 확인하세요.</li>
+    </ol>
+    <figure class="shot"><img src="guide/hotkey_drag.png" alt="게임 마법 단축키 창과 드래그할 범위를 빨간 점선으로 표시한 그림"><figcaption>마법 이름(왼쪽)과 주 키(가운데)가 모두 들어가게 빨간 점선처럼 드래그합니다. 보조 키(키패드 숫자)는 읽지 않습니다.</figcaption></figure>
+    <ul class="plain" style="margin-top:8px">
+      <li>목록이 길면 <b>한 번 불러온 뒤 창을 스크롤해서 한 번 더</b> 불러오면 됩니다.</li>
+      <li>쿨타임이 없는 마법은 바에 넣지 않습니다. 같은 키를 쓰던 다른 스킬은 키가 비워집니다.</li>
+      <li>읽지 못한 키는 「직접 지정 필요」로 알려 줍니다. 그 스킬은 「단축키」 버튼으로 직접 눌러 지정하세요.</li>
+      <li><b>이 기능도 화면을 읽는 방식이라, 읽을 창이 다른 창에 가려지지 않은 상태에서 하세요.</b></li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>5. 이렇게 동작합니다</h3>
+    <table class="tbl">
+      <thead><tr><th>상황</th><th>바의 반응</th></tr></thead>
+      <tbody>
+        <tr><td>단축키를 눌렀고 메시지 창에 「○○를 외웠습니다.」가 뜸</td><td>스킬이 나간 것으로 보고 그 순간부터 쿨타임을 셉니다.</td></tr>
+        <tr><td>단축키를 눌렀고 「N초 후에 쓸 수 있습니다.」가 뜸</td><td>이미 쿨타임 중이므로 새로 시작하지 않습니다. 바가 모르고 있던 상태였다면 <b>?</b> 로 표시합니다(남은 시간은 모름).</td></tr>
+        <tr><td>키를 눌렀는데 아무 메시지도 안 뜸</td><td>채팅이나 다른 입력으로 보고 무시합니다. Enter로 채팅을 열고 있는 동안에도 무시합니다.</td></tr>
+        <tr><td>쿨타임이 없는 스킬(쿨타임 0)</td><td>타이머 없이 눌림 효과만 표시합니다.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px">키를 누르고 있는 동안은 아이콘이 눌린 모양으로 보이고, 쿨타임 중에도 그대로 유지됩니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>6. 화면 표시 보는 법</h3>
+    <table class="tbl">
+      <thead><tr><th>테두리 색</th><th>쿨타임</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#fff;border:1px solid #bbb"></span>흰색</td><td>30초 미만 · 쿨타임 없음</td></tr>
+        <tr><td><span class="sw" style="background:#54d678"></span>초록</td><td>30초 이상</td></tr>
+        <tr><td><span class="sw" style="background:#48a0ff"></span>파랑</td><td>60초 이상</td></tr>
+        <tr><td><span class="sw" style="background:#ba6eff"></span>보라</td><td>90초 이상</td></tr>
+        <tr><td><span class="sw" style="background:#ff9a30"></span>주황</td><td>120초 이상 (필살기급)</td></tr>
+        <tr><td><span class="sw" style="background:#ff5454"></span>빨강</td><td>150초 이상 (필살기급)</td></tr>
+      </tbody>
+    </table>
+    <ul class="plain" style="margin-top:12px">
+      <li><b>필살기급(120초 이상)</b>은 일반 스킬보다 1.4배 크게 바 왼쪽에 따로 놓이고, 금빛 용이 테두리를 돌며 감쌉니다.</li>
+      <li><b>배치 순서</b>는 설정창 「모양」의 「스킬 배치 순서」에서 고릅니다. 「키보드 배치 (줄별)」은 Q W E R 줄, A S D F 줄, Z X C V 줄을 실제 키보드처럼 나눠 놓습니다. 「한 줄로 키보드 순서」는 한 줄에 이어 놓고, 「설정 목록 순서」는 목록의 ▲ ▼ 로 직접 정한 순서대로 놓습니다.</li>
+      <li><b>아이콘 크기·투명도</b>는 설정창 「모양」의 슬라이더로 바꿉니다.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>7. 버프를 받으면 보이는 색</h3>
+    <p style="margin-top:6px">버프를 받으면 <b>쿨타임 바의 모든 스킬 테두리가 색을 띠며 반짝입니다.</b> 어떤 버프를 받았는지 색으로 구분합니다.</p>
+    <figure class="shot"><img src="guide/buff_colors.png" alt="금빛, 푸른빛, 붉은 불꽃 세 가지 강화 표시"><figcaption>왼쪽부터 금빛(파력무참진) · 푸른빛(진백호령) · 붉은 불꽃(둘 다). 실제 화면에서는 반짝이며 움직입니다.</figcaption></figure>
+    <table class="tbl">
+      <thead><tr><th>색</th><th>버프</th><th>켜지고 꺼지는 방식</th></tr></thead>
+      <tbody>
+        <tr><td><span class="sw" style="background:#e8c36a"></span>금빛</td><td>파력무참진 <small>(도사가 파티에 걸어 주는 버프)</small></td><td>상태창에 「○○님이 파력무참진을 외워주셨습니다.」가 뜨면 켜집니다. 「파력무참진 끝」이 뜨면 바로 꺼지고, 글을 놓쳐도 <b>켜진 지 약 2초 뒤</b>에는 꺼집니다. 도사가 2초 간격으로 반복해 걸면 켜졌다 꺼지기를 되풀이합니다.</td></tr>
+        <tr><td><span class="sw" style="background:#48a0ff"></span>푸른빛</td><td>진백호령 <small>(전사 버프)</small></td><td>상태창에 글이 뜨지 않아서, <b>설정해 둔 단축키를 누르는 순간</b> 시작합니다. 지속 <b>10초</b>, 다시 쓸 수 있을 때까지 <b>60초</b>. 쿨타임이 도는 동안 키를 또 눌러도 무시합니다.</td></tr>
+        <tr><td><span class="sw" style="background:#ff5a3c"></span>붉은 불꽃</td><td>둘 다 받음</td><td>파력무참진과 진백호령이 겹치면 더 강한 붉은 봉황 불꽃으로 바뀝니다. 한쪽이 끝나면 남은 쪽 색으로 돌아갑니다.</td></tr>
+      </tbody>
+    </table>
+    <ul class="plain" style="margin-top:10px">
+      <li><b>진백호령은 「버프」 칸</b>에 따로 표시됩니다. 필살기 칸 아래쪽 왼쪽 줄에 일반 스킬 크기로 놓입니다.</li>
+      <li>진백호령 단축키가 <b>Alt+C</b> 처럼 두 키를 함께 누르는 방식이면, 설정창 「단축키」 버튼을 누른 뒤 <b>실제로 쓰는 대로 두 키를 함께</b> 누르세요. Ctrl · Alt · Shift · Tab · CapsLock 과 일반 키의 조합을 지원합니다. 키패드 숫자는 <b>Num1</b> 처럼 표시됩니다.</li>
+      <li>단축키가 같은 글자의 단일 스킬(예: C)과 겹쳐도 Alt를 함께 눌렀는지로 구분합니다.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>8. 쿨타임이 안 돌거나 이상할 때</h3>
+    <ul class="plain">
+      <li><b>아무 반응이 없다</b> — 게임 창이 맨 앞인지, 설정창의 게임 프로그램(msw.exe) 설정이 맞는지 확인하세요. 「현재 창으로 지정」으로 다시 잡으면 됩니다.</li>
+      <li><b>눌러도 쿨타임이 안 시작한다</b> — 메시지 창 영역을 다시 지정하세요. 게임 창 크기, 화면 배율, 메시지 창 위치를 바꾸면 다시 지정해야 합니다. 지정한 네모 안에 새 메시지 줄이 보이는지도 확인하세요.</li>
+      <li><b>몬스터를 많이 잡을 때 인식이 밀린다</b> — 경험치 줄이 한꺼번에 올라오면 메시지 창이 빨리 밀립니다. 설정창 「게임 연동」의 「화면 읽기 간격」을 더 작은 숫자(예: 10~25)로 바꿔 보세요. 숫자가 작을수록 빠르게 읽지만 컴퓨터를 조금 더 씁니다.</li>
+      <li><b>스킬을 써도 쿨타임이 전혀 안 돈다</b> — 상태창이 아이템창 등에 <b>가려져 있지 않은지</b> 먼저 보세요. 가려져 있으면 글을 읽을 수 없습니다. 상태창이 보이게 정리한 뒤 「메시지 창 영역」을 다시 지정하세요.</li>
+      <li><b>「?」가 뜬다</b> — 프로그램을 켜기 전에 이미 쿨타임이 돌고 있던 스킬을 눌렀다는 뜻입니다. 남은 시간을 알 수 없어 물음표로만 표시하고, 다음에 스킬이 나가면 정상으로 돌아옵니다.</li>
+      <li><b>특정 스킬만 안 된다</b> — 상태창에 「○○를 외웠습니다.」 형태의 메시지를 띄우지 않는 스킬은 쿨타임을 알아볼 수 없습니다.</li>
+      <li><b>글자나 아이콘이 흐릿하다</b> — 아이콘 크기를 키워 보세요. 윈도우 화면 배율을 바꾼 뒤에는 프로그램을 다시 실행하세요.</li>
+      <li><b>실행이 안 되거나 바로 꺼진다</b> — 윈도우나 백신이 막은 경우가 많습니다. 경고 창에서 「추가 정보 → 실행」을 누르거나, 백신의 예외 목록에 이 폴더를 넣어 보세요. 프로그램이 있는 폴더가 쓰기 금지 위치(Program Files 등)가 아닌지도 확인하세요.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h3>9. 버전 정보 · 업데이트 내역</h3>
+    <div class="ver first">
+      <p><b>v1.0.1</b> <span class="sub2">2026-12-02</span></p>
+      <ul class="plain" style="margin-top:6px">
+        <li>몬스터를 한꺼번에 많이 잡을 때 혈겁만파 같은 <b>전체 마법의 쿨타임이 돌지 않던 문제</b>를 보완했습니다.</li>
+        <li>메시지 창을 읽는 속도를 높였습니다.</li>
+      </ul>
+    </div>
+    <div class="ver">
+      <p><b>v1.0.0</b> <span class="sub2">첫 공개 · 전사용</span></p>
+      <ul class="plain" style="margin-top:6px">
+        <li>스킬 아이콘 바에 <b>쿨타임과 남은 초</b>를 표시합니다. 상태창의 「○○를 외웠습니다.」를 읽어 시작하고, 「실패!」나 「N초 후에 쓸 수 있습니다.」에는 시작하지 않습니다.</li>
+        <li>쿨타임이 끝나면 필살기 테두리를 빛이 도는 모양으로 알려 주고, 쿨타임에 따라 테두리 색을 달리 보여 줍니다.</li>
+        <li><b>버프 표시</b>: 파력무참진은 금빛, 진백호령은 푸른빛(10초 지속, 쿨타임 60초), 둘 다 받으면 붉은 불꽃으로 바 전체가 반짝입니다.</li>
+        <li><b>게임 화면에서 단축키 불러오기</b>로 단축키를 한 번에 채울 수 있습니다.</li>
+        <li><b>Alt · Ctrl · Shift 조합 단축키</b>(예: Alt+C)와 키패드 숫자(Num1 등)를 지원합니다. 조합키와 함께 누르는 연계 입력으로는 쿨타임이 잘못 돌지 않습니다.</li>
+        <li><b>잠금</b>(테두리와 버튼을 숨겨 스킬만 표시)과 <b>고정</b>(위치 고정)을 따로 쓸 수 있습니다.</li>
+        <li>원작 느낌의 쿨타임 바와 설정창, 아이콘 크기·투명도·배치 순서 설정을 제공합니다.</li>
+      </ul>
+    </div>
+    <p class="note" style="margin-top:10px">전사 외 직업(도사 · 도적 · 주술사)용은 추후 업데이트 예정입니다. 새 버전이 나오면 이 사이트의 「프로그램 받기」가 새 파일로 바뀝니다.</p>
+  </div>
+
+  <div class="warn">
+    <b>꼭 읽어 주세요.</b>
+    <ul class="plain" style="margin-top:6px">
+      <li>이 프로그램은 <b>화면에 보이는 메시지 창을 읽고</b>, <b>눌린 키를 확인하기만</b> 합니다. 게임 파일이나 메모리를 건드리지 않고, 키를 대신 눌러 주거나 자동으로 사냥하지도 않습니다.</li>
+      <li><b>봉황 서버 운영자가 쿨타임 바 정도의 사용은 괜찮다고 허용했습니다.</b> 다만 허용된 것은 이 쿨타임 바 수준의 보조 도구이며, 다른 종류의 외부 프로그램은 운영진에게 따로 확인하세요. 서버 정책이 바뀌면 달라질 수 있고, 사용에 따른 책임은 사용자에게 있습니다.</li>
+      <li>개인이 만든 도구이며 서버 운영진이 만든 공식 프로그램은 아닙니다. 게임 업데이트로 메시지 문구나 화면이 바뀌면 동작하지 않을 수 있습니다.</li>
+    </ul>
+  </div>
+</section>
+
 
 <!-- 이벤트 -->
 <section class="view" id="v-events">
   <div>
     <h2>이벤트</h2>
-    <p class="lede">기간 한정 이벤트와 정기 PvP, 일일 콘텐츠입니다. 공식 디스코드 이벤트알림 채널의 공지를 옮겨 정리했습니다. 진행 상태는 오늘 날짜 기준으로 표시됩니다.</p>
+    <p class="lede">기간 한정 이벤트와 정기 PvP, 일일 콘텐츠입니다. 진행 상태는 오늘 날짜 기준으로 표시됩니다.</p>
   </div>
   <div class="filter">
     <div class="chips" id="c-events" role="group" aria-label="이벤트 구분"></div>
     <input id="q-events" type="search" placeholder="이벤트 검색" aria-label="이벤트 검색">
   </div>
   <div class="scroll panel" style="padding:0">
-    <table><thead><tr><th>이름</th><th>구분</th><th>확인된 내용</th><th class="num">일정</th></tr></thead><tbody id="b-events"></tbody></table>
+    <table><thead><tr><th>이름</th><th>구분</th><th>내용</th><th class="num">일정</th></tr></thead><tbody id="b-events"></tbody></table>
   </div>
   <p class="empty" id="e-events" hidden>조건에 맞는 이벤트가 없습니다.</p>
 </section>
@@ -366,24 +640,23 @@ footer.foot a { color: #fff; }
 <section class="view" id="v-notice">
   <div>
     <h2>공지사항</h2>
-    <p class="lede">공식 디스코드 #공지사항 채널의 운영 공지를 정리했습니다. 정식 오픈 전후와 11월 공지가 들어 있습니다. 영상 공지는 공식 유튜브 채널에서 볼 수 있습니다.</p>
+    <p class="lede">정식 오픈 전후와 11월의 공지를 모았습니다. 영상 공지는 공식 유튜브 채널에서 볼 수 있습니다.</p>
   </div>
   <div class="chips" id="c-notice" role="group" aria-label="공지 분류"></div>
   <div style="display:grid;gap:10px" id="nList"></div>
-  <p class="note">전체 원문과 첨부 이미지는 공식 디스코드에서 확인하세요.</p>
 </section>
 
 <!-- 패치 -->
 <section class="view" id="v-patch">
   <div>
     <h2>패치노트</h2>
-    <p class="lede">2026년 11월 패치 요약입니다. 11월 29일분은 공식 디스코드에서 옮겼습니다. 전체 내용은 공식 디스코드의 원문을 확인하세요.</p>
+    <p class="lede">2026년 11월 패치 요약입니다.</p>
   </div>
   <div class="chips" id="c-patch" role="group" aria-label="분류"></div>
   <div style="display:grid;gap:10px" id="pList"></div>
   <div style="margin-top:8px">
     <h3>패치 예고</h3>
-    <p class="lede">디스코드 #패치중간노트에 미리 올라온 다음 패치 방향입니다. 실제 적용 내용은 위 패치노트와 다를 수 있습니다.</p>
+    <p class="lede">미리 알려진 다음 패치 방향입니다. 실제 적용 내용은 위 패치노트와 다를 수 있습니다.</p>
   </div>
   <div style="display:grid;gap:10px" id="preList"></div>
 </section>
@@ -394,6 +667,7 @@ footer.foot a { color: #fff; }
 /* ---------- 데이터 ---------- */
 
 var NOTICES = [
+  { d: "11월 29일", tag: "보상", title: "한약방 패치 시세 변동 사과와 보상 안내", text: "한약방 패치의 부수효과를 충분히 고려하지 못했다며 운영팀이 사과했습니다. 빙심옥, 도화향낭, 반도옥패 시세 변동으로 손해를 본 98명에게 포인트 전표로 보상합니다. 계산 방식은 (패치 이전 평균 시세)-(패치 이후 평균 시세)의 차액을 포인트 전표로 바꾼 것이며, 최소 3,800장에서 최대 19,078장입니다. 당시 떨어진 거래소 판매와 정당한 값을 받은 교환만 대상이고, 외부 현금거래나 타계정으로 아이템만 넘긴 경우, 싸게 사서 시세차익으로 되판 경우, 실수로 싸게 올라온 물건(21만전)을 사서 되판(210만전) 경우는 제외됩니다. 11월 30일 패치노트에 따라 대상자에게는 전표가 모두 지급되었고, 전표 상점의 월드 보상에서 받으면 됩니다. 앞으로 예정된 5차 승급 전용 사냥터, 낚시터, 6차 승급 콘텐츠는 출시를 서두르지 않고 더 신중히 준비하겠다고 밝혔습니다." },
   { d: "11월 10일", tag: "이벤트", title: "혼례복 대여 이벤트 시작 (11/10~12/9)", text: "부여예식장에서 혼례복 짓기를 시작한 부부에게 7일간 입는 대여 혼례복을 줍니다. 레벨 제한 없음, 무장 -25, 교환 불가. 같은 날 「5차 승급 전체 마법 개편」 영상도 공개되었습니다." },
   { d: "11월 6일", tag: "이벤트", title: "새 옷 짓기 이벤트 안내 (11/7~11/20)", text: "비단실은 11월 20일까지 나오고 보상은 11월 27일까지 받을 수 있었습니다. 새 옷은 연분홍스란치마, 하늘주름치마, 백두정갑, 흑장도포 4벌이고 영구 옷은 레벨 56부터 입을 수 있었습니다. 새로 시작한 계정은 처음 3일 안에 친구 한 명을 동행 초대할 수 있었고, 금가위로 영구 옷을 거래 가능한 금실 옷으로 바꿀 수 있었습니다." },
   { d: "11월 6일", tag: "영상", title: "용궁수호전(천명) 퀘스트 소개 영상", text: "신바람 봉황의 세 번째 유튜브 영상으로 용궁수호전 소개가 공개되었습니다. 같은 시기에 승급 마법, 북해빙궁, 신규 옷 만들기 영상도 올라왔습니다." },
@@ -512,6 +786,20 @@ var ITEMS = [
 ];
 
 var PATCHES = [
+  { d: "12월 1일", iso: "2026-12-01", items: [
+    ["시스템","그룹 구하기: 모집 글 작성 창에서 한 칸에 직업을 여러 개 고를 수 있습니다. 켜진 직업이면 누구나 그 칸에 들어올 수 있고, 모두 끄거나 네 직업을 다 켜면 「아무나」가 됩니다. 목록에는 전사·도적이 「擊」, 주술사·도사가 「法」, 그 밖의 여러 직업이 「多」로 보입니다. 들어갈 수 있는 칸이 여러 개면 고른 직업이 적은 칸부터 채웁니다."],
+    ["시스템","그룹 구하기 편의: 글 제목을 30자까지 쓸 수 있고(12자→30자), 긴 제목은 마우스를 올리면 전체가 보입니다. 모집·구직 등록, 참가, 초대를 하면 「그룹」이 자동으로 켜지고, 그룹에 들어간 상태에서 「그룹」을 켜도 그룹에서 빠지지 않습니다. 그룹장이 G로 더 초대하지 못하던 문제를 고쳤습니다."],
+    ["시스템","HUD 아이콘 배치: HUD 아이콘 줄 8칸을 캐릭터마다 원하는 아이콘으로 바꿀 수 있습니다(F10 HUD 탭 2쪽). 새 아이콘 8종(채널 이동, 거래소, 그룹 구하기, 퀘스트 목록, 지도, 전표 상점, 단축키 설정, 게임 설정)이 생겼고, 아이콘을 누르면 그 단축키를 누른 것과 같습니다. 소지품 아이콘은 뺄 수 없고 자리만 옮길 수 있습니다."],
+    ["아이템","아이템 도감: 무기, 방어구, 장신구를 고르면 「종류」 목록으로 더 나눠 볼 수 있습니다. 무기는 검·창·부채, 방어구는 갑옷·방패·투구, 장신구는 손·보조·침통입니다. 봉과 곤봉은 휘두르는 모양에 따라 검이나 창으로 나뉩니다."],
+    ["시스템","단축키: K 단축키 창의 아이템 묶음에 「a 칸 아이템 쓰기」부터 「Z 칸 아이템 쓰기」까지 52줄이 생겼습니다(기본 키 없음). 누르거나 꾹 누르면 지금 아이템 프리셋의 그 칸 아이템을 바로 쓰고, 흰 박스(Tab 한 번)를 띄운 중에도 쓸 수 있습니다. 장비 칸은 Ctrl+글자나 새로 정한 키를 꾹 눌러도 한 번만 입습니다."],
+    ["시스템","F10 설정: 화면 탭 2쪽에 「기원 이펙트」 옵션이 생겼습니다. 끄면 기원류 회복 이펙트만 보이지 않습니다(소리, 회복 숫자, 체력 바, 레벨업 연출은 그대로). 편의 탭에 「미니맵 투명도」가 생겼고 20%~100%에서 고를 수 있으며 기본은 60%입니다."],
+    ["직업","도사 5차 회복 마법 「봉황의기원'진」의 이름이 「도화의기원」으로 바뀌고, 이펙트도 벚꽃 한 송이가 피었다가 흩날리는 모습이 되었습니다. 이미 배운 캐릭터는 그대로 쓸 수 있습니다. 투명 상태에서 지옥무영, 무간절영, 환영분신을 쓰면 분신이 내 화면에만 반투명으로 보입니다."],
+    ["시스템","체력·마력 재생 주기가 짧아졌습니다(한 번에 차는 양은 그대로). 체력 15초→10초, 마력 25초→15초."],
+    ["사냥터","아래 윗굴 일반 몬스터도 아랫굴과 같은 확률로 호박을 떨어뜨립니다: 단풍산 운해봉 13~17굴, 은파도 물보라해안 13~17굴, 북해빙궁 내궁 7~12굴·심처 13~18굴. 빙마장군이 부르는 한빙랑장도 설호박을 떨어뜨립니다."],
+    ["시스템","신수성귀환령: 성을 고른 뒤 그 성 수로채 끝의 신수의 방(주작·현무·청룡·백호)으로 바로 갈 수 있습니다. 성주 문파나 동맹 문파이면서 99레벨 4차 승급 이상이어야 하고, 공성 중에는 갈 수 없습니다. 조건이 맞지 않으면 귀환령은 사라지지 않습니다."],
+    ["콘텐츠","한약방: 「비취약칼」에 드는 청동조각이 50개에서 20개로 줄었습니다. 「심판의낫'흑」 굶기기 알림창은 진행 상황이 %가 아니라 반란군 처치 수로 나옵니다(예: 4100/11000)."],
+    ["시스템","오류 수정: 겨울 부여성에 눈이 내린 날 흑령굴 입구로 들어갈 수 없던 문제와 부여감옥 입구 한 칸의 같은 문제를 고쳤습니다."]
+  ]},
   { d: "11월 30일", iso: "2026-11-30", items: [
     ["콘텐츠","「심판의낫'흑」: 용궁의 보물을 마친 99레벨 이상 캐릭터는 용왕에게 말을 걸어 「낫이 우는 소리」를 시작할 수 있습니다(캐릭터당 1번). 고구려 무한장의 무뚜를 찾아간 뒤 심판의낫을 차고 반란상어장군굴의 반란군을 잡아 흑낫을 계속 굶주리게 합니다. 부상어장군의핵 5개, 수정 3개, 크리스탈 3개, 200만전을 가져가면 용왕이 차고 있는 심판의낫을 심판의낫'흑으로 바꿔 줍니다. 능력치: 힘 15, 민첩 10, 지력 15, 체력·마력 10000, 최대 체력·마력 2%, 필살류 공격력·마법 공격력 7%, 일격 필살 발동률 0.6%, 최대 마력의 8% 추가 회복, 회복 필살 발동률 1.2%. 격 「그림자심판」: 전사·도적은 30% 확률로 20000 피해, 주술사·도사는 20% 확률로 저주."],
     ["아이템","침통 「특수보조」 칸: 상태창 투구 양옆에 특수보조 칸 2개가 생겼고 침통은 이제 이 칸에만 낄 수 있으며 같은 침통 2개를 함께 낄 수도 있습니다. 승급 차수 제한은 놋쇠 1차, 은 2차, 금 3차, 백옥 4차, 신의 5차입니다. 보조 칸에 끼고 있던 침통은 접속하면 높은 단계부터 특수보조 칸으로 옮겨지고 남는 침통은 소지품이나 창고로 갑니다. 승급 조건을 채우기 전까지는 효과가 없고, 조건을 채운 뒤 다시 접속하거나 벗었다 끼면 효과가 들어갑니다."],
@@ -612,7 +900,7 @@ function el(tag, cls, text) {
 function $(id) { return document.getElementById(id); }
 
 /* ---------- 라우팅 ---------- */
-var VIEWS = ["home","grounds","items","magic","quests","herb","events","notice","patch"];
+var VIEWS = ["home","maps","grounds","items","magic","quests","herb","tools","events","notice","patch"];
 function route() {
   var h = (location.hash || "#home").slice(1);
   if (VIEWS.indexOf(h) < 0) h = "home";
@@ -687,7 +975,7 @@ function renderDex(more) {
       ic.style.backgroundPosition = (-(r[4] % 20) * 36) + "px " + (-Math.floor(r[4] / 20) * 33) + "px";
       nt.appendChild(ic);
     }
-    nt.appendChild(document.createTextNode(r[0] + (r[3] ? " (이름 확인 중)" : "")));
+    nt.appendChild(document.createTextNode(r[0] + (r[3] ? " (임시 표기)" : "")));
     tr.appendChild(nt);
     var td = el("td"); td.appendChild(el("span", "tg", r[1])); tr.appendChild(td);
     tr.appendChild(el("td", null, r[2] || "상세 정보 준비 중"));
@@ -902,6 +1190,7 @@ function nextEvent() {
 /* ---------- 전체 검색 ---------- */
 var INDEX = [];
 function buildIndex() {
+  INDEX.push({ type: "도구", view: "tools", title: "봉황 쿨타임 바", text: "쿨타임 스킬 단축키 오버레이 exe 다운로드 버전 업데이트 내역 전사 전용 설정 메시지 창 영역 상태창 필살기 버프 진백호령 파력무참진" });
   GROUNDS.forEach(function (g) { INDEX.push({ type: "사냥터", view: "grounds", title: g.name, text: g.text + " " + g.where }); });
   DEX.forEach(function (r) { INDEX.push({ type: "도감", view: "items", target: "dex", title: r[0], text: r[2] }); });
   ITEMS.forEach(function (r) { INDEX.push({ type: "아이템", view: "items", title: r.n, text: r.t }); });
@@ -997,7 +1286,7 @@ var pc = $("c-patch");
 renderPatches();
 
 /* ---------- 한약방 ---------- */
-var HERB = {"start":{"title":"시작과 달이기","blocks":[["h","한약방 위치"],["ul",["부여성: 주막 바로 아래쪽 기와집 (이 자리에 있던 모임방 입구는 오른쪽 초가로 옮겨졌습니다)","국내성: 왕궁 북쪽 다리 근처 초가 (고구려소극장 문이 있던 자리)","부속성 20곳: 성마다 기와집 한 채가 한약방입니다. 주막 주모에게 「약방 소문」을 고르면 위치를 알려 줍니다.","한약방 안에서는 마법을 쓸 수 없습니다."]],["h","시작하기 「약방의 초급 의원이 되자」"],["ol",["캐릭터 레벨 56 이상이면 한약방 「보약의달인」에게 말을 걸어 시작합니다.","약재상에서 감초 5개를 사서 부엌의 「탕약하녀」에게 보이면 약방 도구 「약초칼」을 받습니다.","호박 5개와 진호박 5개를 보약의달인에게 보이면 첫 등급 「약동」이 되고, 「동의보감(약동)」과 청심환·금창약 처방을 받습니다. 감초와 호박은 보이기만 하고 가져가지 않습니다.","약탕기에서 금창약을 달여 탕약하녀에게 보이면 시작 미션이 끝납니다.","이후 매일 「약방 주문」과 등급별 의뢰가 열립니다. 퀘스트창(Q)의 「한약방」 묶음에서 진행 상황을 볼 수 있습니다."]],["h","한약방 NPC"],["npc","icons/npc_boyak.png","보약의달인","한약방의 핵심 NPC입니다. 시작·승급·의뢰, 약방 도구 만들기, 천향꽃잎 뽑기, 동의보감 다시 받기를 맡습니다."],["npc","icons/npc_yakjae.png","약재상","약재 판매(감초·구기자 500전, 청심초 300전, 동충하초·목향 1,000전), 약초칼 다시 받기(200전, 약방 도구가 없을 때만), 침통 맞추기를 맡습니다."],["npc","icons/npc_tangyak.png","탕약하녀","부엌에서 약초칼을 내주고(감초 5개를 보이면), 하루 한 번 「약방 주문」과 「약방 일지」 보상을 줍니다."],["npc","icons/npc_hansang.png","한상약사","한약방 구석에 있는 NPC입니다. 어의 등급 의뢰 「잃어버린 의서」에서 경옥고 5개를 건넵니다."],["table",["NPC","하는 일"],[["보약의달인","시작·승급·의뢰, 약방 도구 만들기, 천향꽃잎 뽑기, 동의보감 다시 받기"],["탕약하녀","약초칼 지급, 하루 한 번 「약방 주문」·「약방 일지」 보상"],["약재상","약재 판매, 약초칼 다시 받기, 침통 맞추기"],["약탕기(부엌 6곳)","한약 달이기"],["처방전판","모든 등급의 처방 보기"]]],["h","한약 달이기"],["ul",["약탕기를 누르면 한약방 창이 열립니다. 처방을 고르고 [달이기]를 누르면 썰기·갈기·달이기·포장 순서로 3~10초 동안 약을 달입니다. 달이는 동안에는 움직이거나 채팅할 수 없고, 취소해도 아무것도 잃지 않습니다.","약방 도구를 방패 칸에 끼고 있어야 하며, 기력·재료·제조비와 한약 3알이 들어갈 소지품 자리가 필요합니다.","성공하면 한약 1알이 나옵니다. 「제조필살」이 터지면 2알, 「제조필살'진」이면 3알이 나옵니다. 필살 확률은 약방 등급과 도구 강화 단계가 높을수록 오릅니다.","실패하면 약이 타고 재료 일부만 건집니다. 침향·사향 같은 주약재도 사라질 수 있습니다. 제조비는 성공·실패와 상관없이 듭니다.","성공률은 처방마다 다르며 제조 레벨, 약방 도구 단계, 강화가 높을수록 오릅니다. 처방마다 상한이 있습니다.","달이는 중간에 허풍선이 뜰 수 있으며, 입력해야 계속 달 수 있습니다. 달이는 동안에는 잠수로 판정되지 않습니다."]],["h","기력"],["ul",["한약을 달이면 기력을 씁니다. 최대 100이고(약방 도구 +6 이상은 120), 약 14분마다 1씩 찹니다(하루 약 100).","동의보감의 「휴식 보너스」로 쉬면 기력이 2배 빠르게 찹니다. 쉬는 중에도 걷고 말하고 아이템을 쓸 수 있으며, 한약을 달이기 시작하거나 기력이 가득 차면 끝납니다.","청심환, 총명탕 등 일부 처방은 내 등급이 처방 등급보다 높으면 기력이 덜 듭니다."]]]},"rank":{"title":"등급·승급·의뢰","blocks":[["h","약방 등급"],["p","약방 등급은 약동 → 약공 → 약사 → 의원 → 명의 → 어의 → 신의의 7단계이고, 제조 레벨은 1부터 99까지입니다. 한약을 달이면 성공·실패와 상관없이 쓴 기력 1당 제조 경험치 8을 얻습니다(약방 주문을 내면 240). 등급 마지막 레벨에 닿으면 제조 경험치가 더 오르지 않으며, 보약의달인에게 승급해야 다음 등급으로 올라갑니다. 승급하면 새 동의보감과 새 처방을 받고 하루에 먹을 수 있는 한약 수가 늘어납니다. 의원·명의·어의·신의로 승급하면 전체 채널에 축하 방송이 나가고, 약방 등급은 레전드에 새겨집니다."],["table",["등급","제조 레벨","승급 조건과 재료(수고비)"],[["약동","1~14","시작 등급"],["약공","15~29","레벨 99, 금창약 10, 청심환 10, 호박 50, 산소괴왕의뿔 1 · 5,000전"],["약사","30~44","1차 승급, 쌍화탕 10, 진호박 50, 상어의핵 1 · 15,000전"],["의원","45~59","2차 승급, 목향공진단 5, 총명탕 5, 이끼호박 30, 설호박 30, 용의비늘 1 · 55,000전"],["명의","60~74","3차 승급, 침향공진단 5, 가미총명탕 5, 바다호박 50, 꽃호박 30, 부상어장군의핵 1 · 145,000전"],["어의","75~89","4차 승급, 사향공진단 2, 황금호박단추 3, 단풍호박 30, 부상어장군의핵 1, 화룡의비늘 1 · 430,000전"],["신의","90~99","5차 승급, 경옥고 5, 산삼공진단 2, 꽃호박 50, 단풍호박 50, 부상어장군의핵 5, 화룡의비늘 5, 최상급상어의핵 5, 노송의가지 5, 만지초 3 등 · 1,600,000전"]]],["p","승급하려면 그 등급의 의뢰를 마치고 캐릭터 조건과 재료를 갖춰야 합니다. 조건을 모두 채우면 「승급할 때가 되었습니다」 알림이 뜹니다. 신의가 되면 침향약칼이 「신농도」로 바뀌며 강화 단계는 이어집니다. 신의 재료 중 일부 이름은 글자가 흐려 확실하지 않으니 보약의달인에게 확인하세요."],["h","등급별 의뢰"],["table",["등급","의뢰","내용"],[["약동","고뿔 도는 마을","부여성의 돌쇠, 복순이, 막동이 중 한 명에게 청심환 10개"],["약공","주모의 몸살","주막 주모에게 쌍화탕 10개"],["약사","과거 보러 가는 선비","부여성 장기방 한수노, 국내성 고구려기원 기선에게 총명탕 10개"],["의원","성문 병사들의 상처","왕궁 경비병에게 십전대보탕 10개"],["명의","궁궐의 부름","왕궁의 왕에게 사향공진단 2개"],["어의","잃어버린 의서","한약방 구석의 한상약사에게 경옥고 5개"]]],["p","한약을 건넨 뒤 보약의달인에게 돌아가 알려야 의뢰가 끝납니다."],["h","약방 주문과 약방 일지"],["ul",["탕약하녀의 「약방 주문」은 하루 한 번 줍니다. 정해 준 한약을 개수만큼 내면 약재꾸러미 1개와 제조 경험치를 받습니다.","동의보감의 「따라하기」를 따라 하면 단계마다 쓴 재료 일부를 돌려받습니다.","탕약하녀의 「약방 일지」 목표(달이기 성공 횟수, 만든 처방 수 등)를 채우면 약재꾸러미, 호박, 침향, 사향, 백년산삼, 천향꽃술가루 등을 받습니다."]]]},"herb":{"title":"한약 16종","blocks":[["table",["등급","한약","효과"],[["약동","청심환","저주·중독·마비를 풀고 1분 동안 몬스터 상태이상을 막습니다."],["약동","금창약","10초 동안 매초 체력 10% 회복 (먹은 뒤 60초 동안 다시 먹을 수 없음)"],["약공","자운고","5분 동안 매초 체력 10% 회복"],["약공","쌍화탕","5분 동안 매초 체력·마력 5% 회복"],["약사","총명탕","10분 동안 얻는 경험치 5% 증가"],["약사","태을고","15분 동안 매초 체력 10% 회복"],["약사","십전대보탕","10분 동안 매초 체력·마력 10% 회복"],["약사","목향공진단","30분 동안 매초 체력·마력 10% 회복"],["의원","가미총명탕","20분 동안 얻는 경험치 10% 증가"],["의원","우황청심환","저주·중독·마비를 풀고 5분 동안 몬스터 상태이상을 막습니다."],["의원","침향공진단","1시간 동안 매초 체력·마력 10% 회복"],["명의","사향공진단","1시간 동안 매초 체력·마력 20% 회복"],["어의","경옥고","30분 동안 얻는 경험치 15% 증가"],["어의","산삼공진단","1시간 동안 매초 체력·마력 20% 회복, 같은 시간 몬스터 상태이상 막기"],["신의","신선고","30분 동안 얻는 경험치 20% 증가"],["신의","천향공진단","2시간 동안 매초 체력·마력 20% 회복, 같은 시간 몬스터 상태이상 막기"]]],["p","처방별 재료·성공률·기력은 처방전판과 약방 정보창의 「만드는 약」 탭에서 볼 수 있습니다."],["h","한약 먹기"],["ul",["진행 중인 공성전, 남북무한대전, 무한결투, 선필대회, PK가 열린 곳, 결투 중이 아니면 어디서나 먹을 수 있습니다. 회복 한약을 먹고 PvP 장소에 들어가면 회복이 멈추고, 나오면 다시 회복합니다. 남은 시간은 그동안에도 줄어듭니다.","같은 종류의 효과는 하나만 걸립니다. 회복 한약은 지금 걸린 약보다 센 약만 덮어쓰며, 같거나 약한 약은 먹어지지 않고 개수도 줄지 않습니다. 「공진단」은 목향공진단과 같은 단계로 칩니다. 경험치 한약도 더 센 약만 덮어쓰며, 다른 경험치 증가 효과와는 함께 적용됩니다.","청심효과는 몬스터가 거는 혼마술·절망·중독·마비·저주·용상주를 막습니다. 보스 몬스터와 다른 플레이어가 거는 상태이상은 막지 못합니다. 청심효과가 걸려 있으면 청심환·우황청심환을 먹을 수 없습니다(단 저주·중독·마비에 걸려 있으면 먹어서 풀 수 있음).","약방에 들지 않은 캐릭터도 한약을 먹을 수 있으며, 약동 한도를 따릅니다."]],["h","하루에 먹을 수 있는 수"],["p","묶음별로 정해져 있고 약방 등급이 높을수록 늘어납니다. 매일 밤 12시에 초기화됩니다."],["table",["묶음","하루 한도"],[["금창약","30~50"],["청심환·우황청심환","12~20"],["자운고·태을고","5~10"],["쌍화탕·십전대보탕","5~10"],["공진단 5종(목향·침향·사향·산삼·천향)","3~6"],["경험치 한약","1~3"]]],["p","공진단 5종은 한도까지 먹으면 12시간 뒤에 다시 먹을 수 있습니다. 십전대보탕은 따로 하루 1알(약사 이상은 3알)까지 먹을 수 있습니다."]]},"mat":{"title":"약재·약방 도구","blocks":[["h","약재 구하기"],["ul",["한약방 약재상: 감초·구기자 500전, 청심초 300전, 동충하초·목향 1,000전","푸주한: 녹용, 웅담","호박류(호박, 진호박, 이끼호박, 설호박, 바다호박, 꽃호박, 단풍호박)는 사냥터 몬스터에게서 얻습니다.","명회(반사곡15)는 30% 확률로 침향을, 산군(대밀림심부3)은 2.5% 확률로 백년산삼을, 도화촌 몬스터는 1.5% 확률로 천향꽃잎을 떨어뜨립니다. 남만 호박 몬스터는 침향을, 북극사슴 등 사슴 몬스터는 사향을 아주 낮은 확률로 떨어뜨립니다.","천향꽃잎 20개를 보약의달인에게 가져가면 천향꽃술가루 1개로 빻아 줍니다.","침향, 사향, 백년산삼, 천향꽃술가루는 거래할 수 있습니다."]],["h","주약재 몬스터"],["p","한 번만 치면 쓰러지고, 하루 한도는 같은 계정의 캐릭터를 합쳐 셉니다."],["table",["몬스터","나타나는 곳","재등장","얻는 것","하루 한도"],[["침향나무","남만 반사곡11~15, 독룡동2~5, 은갱동10","맵마다 1시간에 한 그루","침향 2개","6그루"],["사향노루","신극지방 6개 맵","맵마다 55분에 한 마리","사향 1개","2마리"],["백년산삼","북방대밀림 심부1~3, 늪1~3","맵마다 4시간에 한 뿌리","백년산삼 1개","1뿌리"]]],["h","약방 도구"],["ul",["방패 칸에 끼며 양손 무기와 함께 낄 수 있습니다. 창을 들면 도구 그림은 보이지 않지만 효과는 그대로입니다.","보약의달인에게 지금 도구와 재료를 가져가면 다음 단계 도구를 만들어 줍니다. 강화 단계는 그대로 이어지며, 한 주에 2개까지 만듭니다.","도구 단계가 높을수록 성공률과 실패했을 때 재료를 건지는 확률이 오릅니다. 약방 등급과 상관없이 낀 도구로 달입니다.","무기와 같은 강화창과 강화패로 강화할 수 있습니다(벗은 뒤에 강화). 강화하면 성공률, 재료 보존, 제조 경험치, 회복 한약 효과가 오르고 +3부터 달이는 시간이 줄어듭니다.","회복 한약 효과 증가(+9에서 50%)는 도구를 낀 채 사냥할 때 적용됩니다. +6부터 기력 최대치가 120으로 늘어납니다.","+7부터 반드시 성공하는 「단불」을 하루 1번(+8은 2번, +9는 3번) 쓸 수 있습니다. 단불은 명의 처방까지만 쓸 수 있습니다.","강화 단계에 따라 도구의 불꽃 색이 바뀌고, 9강 무기와 +3 이상 약방 도구를 함께 끼면 발광 효과가 바뀝니다.","약초칼을 잃어버렸으면 약재상에게 200전을 내고 다시 받을 수 있습니다(약방 도구가 하나도 없을 때만). 동의보감은 대장간에서 파괴할 수 없고, 잃어버리면 보약의달인에게 다시 받습니다."]],["table",["단계","도구","필요 제조 레벨"],[["1","약초칼","1"],["2","은악칼","11"],["3","청동약칼","25"],["4","비취약칼","36"],["5","백옥약칼","46"],["6","연화약칼","56"],["7","침향약칼","70"],["8","신농도","90"]]]]},"needle":{"title":"승급 침통","blocks":[["p","레벨 99부터 깔 수 있는 장신구 「승급 침통」입니다. 11월 30일 패치로 상태창 투구 양옆의 「특수보조」 칸 2개에만 낄 수 있고(같은 침통 2개도 가능), 능력치가 조정되었습니다. 거래할 수 있습니다. 상세 정보창에 「마력 재생력」 줄이 생깁니다."],["table",["침통","재생력·마력 재생력","최대 체력·마력","무장","마법방어력","올리는 조건","성공 확률"],[["대나무침통","50","-","-1","-","새로 맞추기","70%"],["놋쇠침통","95","0.3%","-1","-","1차 승급","60%"],["은침통","140","0.7%","-1","1","2차 승급","50%"],["금침통","185","1%","-1","1","3차 승급","40%"],["백옥침통","230","1.4%","-1","1","4차 승급","35%"],["신의침통","275","1.7%","-1","1","5차 승급","30%"],["약선침통","340","2%","-1","1","신의침통 + 의술 신의 + 5차 승급","30%"]]],["ul",["약재상 한약방의 「침통 맞추기」에서 대나무침통을 새로 맞추거나, 가진 침통을 다음 단계로 올릴 수 있습니다.","침통을 고르면 재료, 수고비, 성공 확률, 실패했을 때 돌려받는 것을 먼저 알려 줍니다.","실패하면 바탕 침통과 보스 재료는 돌려받고, 나머지 재료와 수고비는 사라집니다.","백옥침통과 신의침통 제작에 성공하면 전체 채널에 알립니다.","약선침통은 한약방 약초꾼이 신의침통을 올려 만들어 줍니다. 280만전과 신의침통보다 두 배 많은 재료가 들며, 실패하면 신의침통과 핵심 재료는 남습니다. 캐릭터당 2개까지 만들 수 있습니다.","특수보조 칸에 있어도 승급 조건을 채우기 전까지는 효과가 없습니다. 조건을 채운 뒤 다시 접속하거나 벗었다 끼면 효과가 들어갑니다."]],["h","침통 제작 재료"],["table",["만들 침통","재료","수고비"],[["대나무침통","호박 50, 진호박 25","40,000전"],["놋쇠침통","대나무침통 1, 진호박 75, 호박 50, 바다호박 15, 상어의핵 2","100,000전"],["은침통","놋쇠침통 1, 진호박 50, 바다호박 15, 이끼호박 5, 백현목 3, 자현목 3, 구미호꼬리 5","150,000전"],["금침통","은침통 1, 설호박 8, 은파석 20, 한빙철 15, 바다호박 10, 이끼호박 3, 최상급상어의핵 1","275,000전"],["백옥침통","금침통 1, 꽃호박 25, 단풍호박 10, 도화정 10, 북명빙정 4, 황금호박단추 1, 부상여장군의핵 1","500,000전"],["신의침통","백옥침통 1, 선도화 25, 꽃호박 50, 단풍호박 25, 도화정 15, 북명빙정 10, 황금호박단추 3, 부상여장군의핵 1, 화룡의비늘 1","1,400,000전"],["약선침통","준비중","준비중"]]],["p","약재상 「침통 맞추기」 안내창에서 확인한 재료입니다. 대나무침통·은침통은 디스코드 자유게시판 「한약방 내용」 글(유저 정리)에서 가져왔습니다. 은침통 재료 가운데 백현목·자현목·구미호꼬리는 북방대초원 몬스터가 떨어뜨린다고 적혀 있습니다. 게임 안 안내창과 다르면 안내창이 맞습니다."]]}};
+var HERB = {"start":{"title":"시작과 달이기","blocks":[["h","한약방 위치"],["ul",["부여성: 주막 바로 아래쪽 기와집 (이 자리에 있던 모임방 입구는 오른쪽 초가로 옮겨졌습니다)","국내성: 왕궁 북쪽 다리 근처 초가 (고구려소극장 문이 있던 자리)","부속성 20곳: 성마다 기와집 한 채가 한약방입니다. 주막 주모에게 「약방 소문」을 고르면 위치를 알려 줍니다.","한약방 안에서는 마법을 쓸 수 없습니다."]],["h","시작하기 「약방의 초급 의원이 되자」"],["ol",["캐릭터 레벨 56 이상이면 한약방 「보약의달인」에게 말을 걸어 시작합니다.","약재상에서 감초 5개를 사서 부엌의 「탕약하녀」에게 보이면 약방 도구 「약초칼」을 받습니다.","호박 5개와 진호박 5개를 보약의달인에게 보이면 첫 등급 「약동」이 되고, 「동의보감(약동)」과 청심환·금창약 처방을 받습니다. 감초와 호박은 보이기만 하고 가져가지 않습니다.","약탕기에서 금창약을 달여 탕약하녀에게 보이면 시작 미션이 끝납니다.","이후 매일 「약방 주문」과 등급별 의뢰가 열립니다. 퀘스트창(Q)의 「한약방」 묶음에서 진행 상황을 볼 수 있습니다."]],["h","한약방 NPC"],["npc","icons/npc_boyak.png","보약의달인","한약방의 핵심 NPC입니다. 시작·승급·의뢰, 약방 도구 만들기, 천향꽃잎 뽑기, 동의보감 다시 받기를 맡습니다."],["npc","icons/npc_yakjae.png","약재상","약재 판매(감초·구기자 500전, 청심초 300전, 동충하초·목향 1,000전), 약초칼 다시 받기(200전, 약방 도구가 없을 때만), 침통 맞추기를 맡습니다."],["npc","icons/npc_tangyak.png","탕약하녀","부엌에서 약초칼을 내주고(감초 5개를 보이면), 하루 한 번 「약방 주문」과 「약방 일지」 보상을 줍니다."],["npc","icons/npc_hansang.png","한상약사","한약방 구석에 있는 NPC입니다. 어의 등급 의뢰 「잃어버린 의서」에서 경옥고 5개를 건넵니다."],["table",["NPC","하는 일"],[["보약의달인","시작·승급·의뢰, 약방 도구 만들기, 천향꽃잎 뽑기, 동의보감 다시 받기"],["탕약하녀","약초칼 지급, 하루 한 번 「약방 주문」·「약방 일지」 보상"],["약재상","약재 판매, 약초칼 다시 받기, 침통 맞추기"],["약탕기(부엌 6곳)","한약 달이기"],["처방전판","모든 등급의 처방 보기"]]],["h","한약 달이기"],["ul",["약탕기를 누르면 한약방 창이 열립니다. 처방을 고르고 [달이기]를 누르면 썰기·갈기·달이기·포장 순서로 3~10초 동안 약을 달입니다. 달이는 동안에는 움직이거나 채팅할 수 없고, 취소해도 아무것도 잃지 않습니다.","약방 도구를 방패 칸에 끼고 있어야 하며, 기력·재료·제조비와 한약 3알이 들어갈 소지품 자리가 필요합니다.","성공하면 한약 1알이 나옵니다. 「제조필살」이 터지면 2알, 「제조필살'진」이면 3알이 나옵니다. 필살 확률은 약방 등급과 도구 강화 단계가 높을수록 오릅니다.","실패하면 약이 타고 제조비, 재료, 기력을 잃지만 약방 도구가 재료 일부를 건져 줍니다. 건지지 못한 주약재는 50% 확률로 사라집니다. 제조비는 성공·실패와 상관없이 듭니다(청심환·금창약은 1,000전).","성공률은 처방마다 다르며 제조 레벨, 약방 도구 단계, 강화가 높을수록 오릅니다. 처방마다 상한이 있습니다.","「단불」을 켜고 달이면 100% 성공합니다. 단불은 약방 도구 +7부터 쓸 수 있고 명의 처방까지만 됩니다.","달이는 중간에 허풍선이 뜰 수 있으며, 입력해야 계속 달 수 있습니다. 달이는 동안에는 잠수로 판정되지 않습니다."]],["h","처방 예시 (약동, 제조 레벨 12 기준)"],["table",["한약","기력","제조비","성공률","기력 100으로 달일 수 있는 횟수","기대 알 수"],[["청심환","1","1,000전","65%","100번","65알"],["금창약","3","1,000전","60%","33번","20알"]]],["p","기대 알 수는 성공률과 제조필살을 함께 친 값입니다. 성공률은 제조 레벨과 약방 도구에 따라 달라집니다. 정보창의 「만드는 약」 탭에서 내 값을 볼 수 있습니다."],["h","기력"],["ul",["한약을 달이면 기력을 씁니다. 최대 100이고(약방 도구 +6 이상은 120), 약 14분마다 1씩 찹니다(하루 약 100).","동의보감의 「휴식 보너스」로 쉬면 기력이 2배 빠르게 찹니다. 쉬는 중에도 걷고 말하고 물건을 쓸 수 있으며, 허공에 평타를 치거나 회복 마법을 써도 이어집니다. 경험치를 얻거나 한약을 달이면 끝나고, 기력이 가득 차면 더 쌓이지 않습니다.","청심환, 총명탕 등 일부 처방은 내 등급이 처방 등급보다 높으면 기력이 덜 듭니다."]]]},"rank":{"title":"등급·승급·의뢰","blocks":[["h","약방 등급"],["p","약방 등급은 약동 → 약공 → 약사 → 의원 → 명의 → 어의 → 신의의 7단계이고, 제조 레벨은 1부터 99까지입니다. 한약을 달이면 성공·실패와 상관없이 쓴 기력 1당 제조 경험치 8을 얻습니다(약방 주문을 내면 240). 등급 마지막 레벨에 닿으면 제조 경험치가 더 오르지 않으며, 보약의달인에게 승급해야 다음 등급으로 올라갑니다. 승급하면 새 동의보감과 새 처방을 받고 하루에 먹을 수 있는 한약 수가 늘어납니다. 의원·명의·어의·신의로 승급하면 전체 채널에 축하 방송이 나가고, 약방 등급은 레전드에 새겨집니다."],["table",["등급","제조 레벨","승급 조건과 재료(수고비)"],[["약동","1~14","시작 등급"],["약공","15~29","레벨 99, 금창약 10, 청심환 10, 호박 50, 산소괴왕의뿔 1 · 5,000전"],["약사","30~44","1차 승급, 쌍화탕 10, 진호박 50, 상어의핵 1 · 15,000전"],["의원","45~59","2차 승급, 목향공진단 5, 총명탕 5, 이끼호박 30, 설호박 30, 용의비늘 1 · 55,000전"],["명의","60~74","3차 승급, 침향공진단 5, 가미총명탕 5, 바다호박 50, 꽃호박 30, 부상어장군의핵 1 · 145,000전"],["어의","75~89","4차 승급, 사향공진단 2, 황금호박단추 3, 단풍호박 30, 부상어장군의핵 1, 화룡의비늘 1 · 430,000전"],["신의","90~99","5차 승급, 경옥고 5, 산삼공진단 2, 꽃호박 50, 단풍호박 50, 부상어장군의핵 5, 화룡의비늘 5, 최상급상어의핵 5, 노송의가지 5, 만지초 3 등 · 1,600,000전"]]],["p","승급하려면 그 등급의 의뢰를 마치고 캐릭터 조건과 재료를 갖춰야 합니다. 조건을 모두 채우면 「승급할 때가 되었습니다」 알림이 뜹니다. 신의가 되면 침향약칼이 「신농도」로 바뀌며 강화 단계는 이어집니다. 신의 재료 중 일부 이름은 글자가 흐려 확실하지 않으니 보약의달인에게 확인하세요."],["h","약동과 약공 비교"],["table",["항목","약동","약공"],[["처방 수","2종","4종"],["제조 레벨당 필요 경험치","120","230"],["제조필살 확률","0.5%","1.0%"],["만들 수 있는 약방 도구","은약칼","청동약칼"],["승급 조건","제조 레벨 14, 캐릭터 레벨 56 이상","캐릭터 레벨 99 이상, 1차 승급 재료"]]],["p","약공이 되면 자운고와 쌍화탕 처방이 열립니다(제조 레벨 15부터). 승급 안내창에서 내 진행 상황(제조 레벨, 의뢰, 낼 재료와 5,000전)을 확인할 수 있습니다."],["h","등급별 의뢰"],["table",["등급","의뢰","내용"],[["약동","고뿔 도는 마을","부여성의 돌쇠, 복순이, 막동이 중 한 명에게 청심환 10개"],["약공","주모의 몸살","주막 주모에게 쌍화탕 10개"],["약사","과거 보러 가는 선비","부여성 장기방 한수노, 국내성 고구려기원 기선에게 총명탕 10개"],["의원","성문 병사들의 상처","왕궁 경비병에게 십전대보탕 10개"],["명의","궁궐의 부름","왕궁의 왕에게 사향공진단 2개"],["어의","잃어버린 의서","한약방 구석의 한상약사에게 경옥고 5개"]]],["p","한약을 건넨 뒤 보약의달인에게 돌아가 알려야 의뢰가 끝납니다."],["h","약방 주문과 약방 일지"],["ul",["탕약하녀의 「약방 주문」은 하루 한 번 줍니다. 정해 준 한약을 개수만큼 내면 약재꾸러미 1개와 제조 경험치를 받습니다.","동의보감의 「따라하기」를 따라 하면 단계마다 쓴 재료 일부를 돌려받습니다.","탕약하녀의 「약방 일지」 목표(달이기 성공 횟수, 만든 처방 수 등)를 채우면 약재꾸러미, 호박, 침향, 사향, 백년산삼, 천향꽃술가루 등을 받습니다."]]]},"herb":{"title":"한약 16종","blocks":[["table",["등급","한약","효과"],[["약동","청심환","저주·중독·마비를 풀고 1분 동안 몬스터 상태이상을 막습니다."],["약동","금창약","10초 동안 매초 체력 10% 회복 (먹은 뒤 60초 동안 다시 먹을 수 없음)"],["약공","자운고","5분 동안 매초 체력 10% 회복"],["약공","쌍화탕","5분 동안 매초 체력·마력 5% 회복"],["약사","총명탕","10분 동안 얻는 경험치 5% 증가"],["약사","태을고","15분 동안 매초 체력 10% 회복"],["약사","십전대보탕","10분 동안 매초 체력·마력 10% 회복"],["약사","목향공진단","30분 동안 매초 체력·마력 10% 회복"],["의원","가미총명탕","20분 동안 얻는 경험치 10% 증가"],["의원","우황청심환","저주·중독·마비를 풀고 5분 동안 몬스터 상태이상을 막습니다."],["의원","침향공진단","1시간 동안 매초 체력·마력 10% 회복"],["명의","사향공진단","1시간 동안 매초 체력·마력 20% 회복"],["어의","경옥고","30분 동안 얻는 경험치 15% 증가"],["어의","산삼공진단","1시간 동안 매초 체력·마력 20% 회복, 같은 시간 몬스터 상태이상 막기"],["신의","신선고","30분 동안 얻는 경험치 20% 증가"],["신의","천향공진단","2시간 동안 매초 체력·마력 20% 회복, 같은 시간 몬스터 상태이상 막기"]]],["p","처방별 재료·성공률·기력은 처방전판과 약방 정보창의 「만드는 약」 탭에서 볼 수 있습니다."],["h","한약 먹기"],["ul",["진행 중인 공성전, 남북무한대전, 무한결투, 선필대회, PK가 열린 곳, 결투 중이 아니면 어디서나 먹을 수 있습니다. 회복 한약을 먹고 PvP 장소에 들어가면 회복이 멈추고, 나오면 다시 회복합니다. 남은 시간은 그동안에도 줄어듭니다.","같은 종류의 효과는 하나만 걸립니다. 회복 한약은 지금 걸린 약보다 센 약만 덮어쓰며, 같거나 약한 약은 먹어지지 않고 개수도 줄지 않습니다. 「공진단」은 목향공진단과 같은 단계로 칩니다. 경험치 한약도 더 센 약만 덮어쓰며, 다른 경험치 증가 효과와는 함께 적용됩니다.","청심효과는 몬스터가 거는 혼마술·절망·중독·마비·저주·용상주를 막습니다. 보스 몬스터와 다른 플레이어가 거는 상태이상은 막지 못합니다. 청심효과가 걸려 있으면 청심환·우황청심환을 먹을 수 없습니다(단 저주·중독·마비에 걸려 있으면 먹어서 풀 수 있음).","약방에 들지 않은 캐릭터도 한약을 먹을 수 있으며, 약동 한도를 따릅니다."]],["h","하루에 먹을 수 있는 수"],["p","묶음별로 정해져 있고 약방 등급이 높을수록 늘어납니다. 매일 밤 12시에 초기화되고 PvP 장소에서는 먹을 수 없습니다."],["table",["등급","금창약","청심환 · 우황청심환","자운고 · 태을고","쌍화탕 · 십전대보탕","공진단 5종","경험치 한약"],[["약동","30","12","5","5","3","1"],["약공","33","13","5","5","3","1"],["약사","36","14","6","6","3","1"],["의원","40","16","7","7","4","1"],["명의","43","17","8","8","4","2"],["어의","46","18","9","9","5","2"],["신의","50","20","10","10","6","3"]]],["p","공진단 5종은 목향·침향·사향·산삼·천향공진단이고, 경험치 한약은 총명탕·가미총명탕·경옥고·신선고입니다. 십전대보탕은 쌍화탕과 묶음이 같지만 약사부터 하루 3번으로 따로 셉니다(약동 1번)."],["ul",["회복 약효는 등급이 아니라 약방 도구 강화로만 오릅니다. 체력 약은 등급이 올라도 처방 기력이 그대로입니다.","회복 한약이 1초에 채우는 양은 최대 체력·마력의 30%까지입니다."]],["p","공진단 5종은 한도까지 먹으면 12시간 뒤에 다시 먹을 수 있습니다. 십전대보탕은 따로 하루 1알(약사 이상은 3알)까지 먹을 수 있습니다."]]},"mat":{"title":"약재·약방 도구","blocks":[["h","약재 구하기"],["ul",["한약방 약재상: 감초·구기자 500전, 청심초 300전, 동충하초·목향 1,000전","푸주간: 녹용, 웅담","호박류(호박, 진호박, 이끼호박, 설호박, 바다호박, 꽃호박, 단풍호박)는 사냥터 몬스터에게서 얻습니다. 주약재(침향·사향·백년산삼·천향꽃술가루)와 호박은 거래소에서도 살 수 있습니다.","맹획(반사곡15)은 30% 확률로 침향을, 산군(대밀림심부3)은 2.5% 확률로 백년산삼을, 도화촌 몬스터는 1.5% 확률로 천향꽃잎을 떨어뜨립니다. 남만 호박 몬스터는 침향을, 북극사슴 등 사슴 몬스터는 사향을 아주 낮은 확률로 떨어뜨립니다.","천향꽃잎 20개를 보약의달인에게 가져가면 천향꽃술가루 1개로 빻아 줍니다.","침향, 사향, 백년산삼, 천향꽃술가루는 거래할 수 있습니다."]],["h","주약재 몬스터"],["p","한 번만 치면 쓰러지고, 하루 한도는 같은 계정의 캐릭터를 합쳐 셉니다."],["table",["몬스터","나타나는 곳","재등장","얻는 것","하루 한도"],[["침향나무","남만 반사곡11~15, 독룡동2~5, 은갱동10","맵마다 1시간에 한 그루","침향 2개","6그루"],["사향노루","신극지방 6개 맵","맵마다 55분에 한 마리","사향 1개","2마리"],["백년산삼","북방대밀림 심부1~3, 늪1~3","맵마다 4시간에 한 뿌리","백년산삼 1개","1뿌리"]]],["h","주약재가 쓰이는 곳"],["table",["주약재","쓰는 한약","그 밖에 얻는 곳"],[["침향","침향공진단, 총명탕, 신선고, 천향공진단","맹획(반사곡15)과 남만 몬스터가 드물게 떨어뜨림"],["사향","사향공진단, 가미총명탕, 경옥고, 신선고","북극사슴, 길림성 흑숫사슴이 드물게 떨어뜨림"],["백년산삼","산삼공진단, 경옥고","산군(대밀림심부3)이 드물게 떨어뜨림"],["천향꽃술가루","천향공진단","도화촌 몬스터의 천향꽃잎 20개를 빻아 1개"]]],["p","사향노루는 신극지방 지역01·02·13·15·16과 동굴03에 나타납니다."],["h","승급 보스 재료 출처"],["table",["재료","나오는 몬스터"],[["산소괴왕의뿔","산소괴왕"],["상어의핵","상어장수, 반란상어장군"],["용의비늘","도삭산 화룡, 수룡"],["부상어장군의핵","부상어장군(용궁 수호전)"],["화룡의비늘","화룡, 도삭산 화룡"]]],["h","약방 도구"],["ul",["방패 칸에 끼며 양손 무기와 함께 낄 수 있습니다. 창을 들면 도구 그림은 보이지 않지만 효과는 그대로입니다.","보약의달인에게 지금 도구와 재료를 가져가면 다음 단계 도구를 만들어 줍니다. 강화 단계는 그대로 이어지며, 한 주에 2개까지 만듭니다.","도구 단계가 높을수록 성공률과 실패했을 때 재료를 건지는 확률이 오릅니다. 약방 등급과 상관없이 낀 도구로 달입니다.","무기와 같은 강화창과 강화패로 강화할 수 있습니다(벗은 뒤에 강화). 강화하면 성공률, 재료 보존, 제조 경험치, 회복 한약 효과가 오르고 +3부터 달이는 시간이 줄어듭니다.","도구를 방패 칸에 끼고 사냥하면 내가 먹은 회복 한약의 1초 회복이 강해집니다(+1 2%, +3 8%, +5 17%, +7 33%, +9 50%). 도구는 강화창에서만 강화할 수 있고 낀 채로는 강화할 수 없습니다. +6부터 기력 최대치가 120으로 늘어납니다.","+7부터 반드시 성공하는 「단불」을 하루 1번(+8은 2번, +9는 3번) 쓸 수 있습니다. 단불은 명의 처방까지만 쓸 수 있습니다.","강화 단계에 따라 도구의 불꽃 색이 바뀌고, 9강 무기와 +3 이상 약방 도구를 함께 끼면 발광 효과가 바뀝니다.","약초칼을 잃어버렸으면 약재상에게 200전을 내고 다시 받을 수 있습니다(약방 도구가 하나도 없을 때만). 동의보감은 대장간에서 파괴할 수 없고, 잃어버리면 보약의달인에게 다시 받습니다."]],["table",["단계","도구","필요 제조 레벨"],[["1","약초칼","1"],["2","은악칼","11"],["3","청동약칼","25"],["4","비취약칼","36"],["5","백옥약칼","46"],["6","연화약칼","56"],["7","침향약칼","70"],["8","신농도","90"]]]]},"needle":{"title":"승급 침통","blocks":[["p","레벨 99부터 깔 수 있는 장신구 「승급 침통」입니다. 11월 30일 패치로 상태창 투구 양옆의 「특수보조」 칸 2개에만 낄 수 있고(같은 침통 2개도 가능), 능력치가 조정되었습니다. 거래할 수 있습니다. 상세 정보창에 「마력 재생력」 줄이 생깁니다."],["table",["침통","재생력·마력 재생력","최대 체력·마력","무장","마법방어력","올리는 조건","성공 확률"],[["대나무침통","50","-","-1","-","새로 맞추기","70%"],["놋쇠침통","95","0.3%","-1","-","1차 승급","60%"],["은침통","140","0.7%","-1","1","2차 승급","50%"],["금침통","185","1%","-1","1","3차 승급","40%"],["백옥침통","230","1.4%","-1","1","4차 승급","35%"],["신의침통","275","1.7%","-1","1","5차 승급","30%"],["약선침통","340","2%","-1","1","신의침통 + 의술 신의 + 5차 승급","30%"]]],["ul",["약재상 한약방의 「침통 맞추기」에서 대나무침통을 새로 맞추거나, 가진 침통을 다음 단계로 올릴 수 있습니다.","침통을 고르면 재료, 수고비, 성공 확률, 실패했을 때 돌려받는 것을 먼저 알려 줍니다.","실패하면 바탕 침통과 보스 재료는 돌려받고, 나머지 재료와 수고비는 사라집니다.","백옥침통과 신의침통 제작에 성공하면 전체 채널에 알립니다.","약선침통은 한약방 약초꾼이 신의침통을 올려 만들어 줍니다. 280만전과 신의침통보다 두 배 많은 재료가 들며, 실패하면 신의침통과 핵심 재료는 남습니다. 캐릭터당 2개까지 만들 수 있습니다.","특수보조 칸에 있어도 승급 조건을 채우기 전까지는 효과가 없습니다. 조건을 채운 뒤 다시 접속하거나 벗었다 끼면 효과가 들어갑니다."]],["h","침통 제작 재료"],["table",["만들 침통","재료","수고비"],[["대나무침통","호박 50, 진호박 25","40,000전"],["놋쇠침통","대나무침통 1, 진호박 75, 호박 50, 바다호박 15, 상어의핵 2","100,000전"],["은침통","놋쇠침통 1, 진호박 50, 바다호박 15, 이끼호박 5, 백현목 3, 자현목 3, 구미호꼬리 5","150,000전"],["금침통","은침통 1, 설호박 8, 은파석 20, 한빙철 15, 바다호박 10, 이끼호박 3, 최상급상어의핵 1","275,000전"],["백옥침통","금침통 1, 꽃호박 25, 단풍호박 10, 도화정 10, 북명빙정 4, 황금호박단추 1, 부상여장군의핵 1","500,000전"],["신의침통","백옥침통 1, 선도화 25, 꽃호박 50, 단풍호박 25, 도화정 15, 북명빙정 10, 황금호박단추 3, 부상여장군의핵 1, 화룡의비늘 1","1,400,000전"],["약선침통","준비중","준비중"]]],["p","약재상 「침통 맞추기」 안내창 기준 재료입니다. 은침통 재료 가운데 백현목·자현목·구미호꼬리는 북방대초원 몬스터가 떨어뜨린다고 합니다. 게임 안 안내창과 다르면 안내창이 맞습니다."]]}};
 var HERB_ORDER = ["start", "rank", "herb", "mat", "needle"];
 var herbPane = "start";
 function renderHerb() {
@@ -1028,12 +1317,14 @@ function renderHerb() {
         var r = el("tr");
         row.forEach(function (x, ci) {
           var td = el("td");
-          if (b[1][ci] === "한약") {
+          var hn = b[1][ci], icCat = hn === "한약" ? "기타" : (hn === "침통" || hn === "만들 침통" ? "장신구" : "");
+          if (icCat) {
+            td.className = "dn";                      // 아이콘과 이름을 한 줄에 유지
             var ix = -1;
-            DEX.forEach(function (d) { if (d[0] === x && d[1] === "기타") ix = d[4]; });
+            DEX.forEach(function (d) { if (d[0] === x && d[1] === icCat) ix = d[4]; });
             if (ix >= 0) {
               var ic = el("span", "ic");
-              ic.style.backgroundImage = "url(icons/etc.png)";
+              ic.style.backgroundImage = "url(icons/" + (icCat === "기타" ? "etc" : "acc") + ".png)";
               ic.style.backgroundPosition = (-(ix % 20) * 36) + "px " + (-Math.floor(ix / 20) * 33) + "px";
               td.appendChild(ic);
             }
@@ -1101,7 +1392,6 @@ route();
     ["+5", "16.7%", "16.7%", "21.7%", "3%"], ["+6", "23.3%", "23.3%", "30.3%", "4%"],
     ["+7", "31.1%", "31.1%", "40.4%", "5%"], ["+8", "40%", "40%", "52%", "6%"],
     ["+9", "50%", "50%", "65%", "7%"]]);
-  p("출처: 공식 디스코드 「강화패 및 파괴방지비서 확률 고지」(11월 1일)와 「무기 강화 추가 옵션」 공지입니다.");
 })();
 
 /* ---------- 강화 시뮬레이션 ---------- */
@@ -1134,7 +1424,7 @@ route();
     tb.appendChild(bd); w.appendChild(tb); (into || box).appendChild(w);
   }
 
-  p("강화패 한 장은 3,750원, 파괴방지비서 한 개는 12,000원으로 계산합니다. 강화패는 목표 단계마다 +1~2는 1장, +3~4는 2장, +5~6은 3장, +7~8은 4장, +9는 5장이 들고, 파괴방지비서는 +4 이상을 시도할 때만 쓸 수 있습니다(성공해도 1개 소모). 확률은 공식 공지 기준입니다.");
+  p("강화패 한 장은 3,750원, 파괴방지비서 한 개는 12,000원으로 계산합니다. 강화패는 목표 단계마다 +1~2는 1장, +3~4는 2장, +5~6은 3장, +7~8은 4장, +9는 5장이 들고, 파괴방지비서는 +4 이상을 시도할 때만 쓸 수 있습니다(성공해도 1개 소모).");
 
   /* 비용표 */
   h("단계별 한 번 시도 비용");
@@ -1479,7 +1769,7 @@ route();
   function input(v) { var i = el("input"); i.type = "text"; i.inputMode = "numeric"; i.value = v; return i; }
   function parse(v) { return Math.max(0, parseInt(String(v).replace(/[^0-9]/g, ""), 10) || 0); }
 
-  var p0 = el("p", null, "강화패와 파괴방지비서를 금전으로 살 때의 값을 직접 입력하면, 원하는 강화까지 드는 금전을 계산합니다. 시세는 서버와 때에 따라 달라서 값을 정해 두지 않았습니다. 확률과 강화패 장수는 「무기 강화」 탭의 공식 공지를 따릅니다.");
+  var p0 = el("p", null, "강화패와 파괴방지비서를 금전으로 살 때의 값을 직접 입력하면, 원하는 강화까지 드는 금전을 계산합니다. 시세는 서버와 때에 따라 달라서 값을 정해 두지 않았습니다. 확률과 강화패 장수는 「무기 강화」 탭과 같습니다.");
   p0.style.margin = "8px 0"; box.appendChild(p0);
 
   var saved = {};
@@ -1568,7 +1858,7 @@ route();
   var ENH_HEAL = [0, 1.4, 4.3, 8.7, 14.4, 21.7, 30.3, 40.4, 52, 65];
   var ENH_CRIT = [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 7];
   var h = el("h3", null, "무기별 강화 수치"); h.style.margin = "22px 0 6px"; box.appendChild(h);
-  var p0 = el("p", null, "무기를 고르면 그 무기가 원래 가진 추가 옵션에 강화 수치가 더해진 값을 +0부터 +9까지 보여 줍니다. 강화 수치는 공식 공지의 「무기 강화 추가 옵션」이며, 파괴력이나 다른 능력치에 대한 공지는 없어서 계산하지 않습니다.");
+  var p0 = el("p", null, "무기를 고르면 그 무기가 원래 가진 추가 옵션에 강화 수치가 더해진 값을 +0부터 +9까지 보여 줍니다. 강화 수치는 「무기 강화」 탭의 추가 옵션 표를 따르며, 파괴력이나 다른 능력치는 계산하지 않습니다.");
   p0.style.margin = "8px 0"; box.appendChild(p0);
 
   function field(label, control) {
@@ -1649,6 +1939,68 @@ route();
   [bAtk, bHeal, bCrit].forEach(function (i) { i.addEventListener("input", calc); });
   fill();
 })();
+
+/* ---------- 지도 ---------- */
+var MAPS = [
+  { id: "buyeo", name: "부여성", group: "부여", img: "", size: "", note: "부여성 전체 지도입니다. 이미지와 포탈·NPC 정보를 채우는 중입니다.", portals: [], npcs: [] }
+];
+(function () {
+  var cur = null, zoom = 1, stage = $("map-stage"), wrap = $("map-wrap");
+  function el2(t, c, x) { return el(t, c, x); }
+  function list() {
+    var q = $("q-map").value.trim(), box = $("c-maps");
+    box.textContent = "";
+    MAPS.forEach(function (m) {
+      if (q && m.name.indexOf(q) < 0) return;
+      var b = el("button", "chip", m.name); b.type = "button"; b.dataset.id = m.id;
+      b.setAttribute("aria-pressed", cur && cur.id === m.id ? "true" : "false");
+      b.addEventListener("click", function () { show(m); });
+      box.appendChild(b);
+    });
+    if (!box.children.length) box.appendChild(el("span", "empty", "맞는 지도가 없습니다."));
+  }
+  function show(m) {
+    cur = m; zoom = 1; list(); draw();
+  }
+  function mark(n, kind, x, y) {
+    var d = el("div", null, n);
+    d.className = "map-mk " + kind;
+    d.style.cssText = "position:absolute;left:" + x + "%;top:" + y + "%;transform:translate(-50%,-50%);padding:1px 6px;font-size:12px;white-space:nowrap;border-radius:3px;color:#fff;pointer-events:none;background:" + (kind === "p" ? "rgba(30,40,130,.9)" : "rgba(20,100,40,.9)");
+    return d;
+  }
+  function draw() {
+    wrap.textContent = "";
+    var empty = $("map-empty");
+    if (!cur) { empty.hidden = false; empty.textContent = "위에서 지도를 골라 주세요."; $("map-info").textContent = ""; return; }
+    $("map-info").textContent = cur.name + (cur.size ? " · 지도 정보 " + cur.size : "") + (cur.note ? " · " + cur.note : "");
+    if (!cur.img) { empty.hidden = false; empty.textContent = cur.name + " 지도 이미지를 준비 중입니다."; return; }
+    empty.hidden = true;
+    var im = el("img"); im.src = cur.img; im.alt = cur.name + " 지도"; im.draggable = false;
+    im.style.cssText = "display:block;image-rendering:pixelated;max-width:none";
+    im.addEventListener("load", function () { apply(); });
+    wrap.appendChild(im);
+    cur.portals.forEach(function (p) { var d = mark(p.n, "p", p.x, p.y); d.style.display = $("mo-portal").checked ? "" : "none"; wrap.appendChild(d); });
+    cur.npcs.forEach(function (p) { var d = mark(p.n, "n", p.x, p.y); d.style.display = $("mo-npc").checked ? "" : "none"; wrap.appendChild(d); });
+    apply();
+  }
+  function apply() { var im = wrap.querySelector("img"); if (im && im.naturalWidth) im.style.width = Math.round(im.naturalWidth * zoom) + "px"; }
+  $("map-in").addEventListener("click", function () { zoom = Math.min(4, zoom * 1.25); apply(); });
+  $("map-out").addEventListener("click", function () { zoom = Math.max(0.3, zoom / 1.25); apply(); });
+  $("map-full").addEventListener("click", function () { var e = $("map-box"); if (e.requestFullscreen) e.requestFullscreen(); });
+  ["mo-portal", "mo-npc"].forEach(function (id) { $(id).addEventListener("change", function () { var kind = id === "mo-portal" ? "p" : "n"; wrap.querySelectorAll(".map-mk." + kind).forEach(function (d) { d.style.display = $(id).checked ? "" : "none"; }); }); });
+  $("q-map").addEventListener("input", list);
+  $("q-mnpc").addEventListener("input", function () {
+    var q = this.value.trim(); if (!q) return;
+    for (var i = 0; i < MAPS.length; i++) for (var j = 0; j < MAPS[i].npcs.length; j++) if (MAPS[i].npcs[j].n.indexOf(q) >= 0) { show(MAPS[i]); return; }
+  });
+  var dn = null;
+  stage.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; dn = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; stage.style.cursor = "grabbing"; });
+  window.addEventListener("pointermove", function (e) { if (!dn) return; stage.scrollLeft = dn.l - (e.clientX - dn.x); stage.scrollTop = dn.t - (e.clientY - dn.y); });
+  window.addEventListener("pointerup", function () { dn = null; stage.style.cursor = "grab"; });
+  list(); show(MAPS[0]);
+})();
+
+
 </script>
 </body>
 </html>

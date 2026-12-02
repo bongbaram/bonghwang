@@ -437,7 +437,7 @@ h2 { font-family: var(--serif); color: #5a1c0a; }
 <section class="view" id="v-tools">
   <div>
     <h2>편의성 도구</h2>
-    <p class="lede">게임 화면 위에 띄워 두고 쓰는 보조 프로그램입니다. 윈도우 PC에서 동작합니다. 봉황 서버 운영자가 쿨타임 바 사용을 허용했습니다. <b>현재 버전은 전사 전용</b>입니다.</p>
+    <p class="lede">게임 화면 위에 띄워 두고 쓰는 보조 프로그램입니다. 윈도우 PC에서 동작합니다. 봉황 서버 운영자가 쿨타임 바 사용을 허용했습니다. <b>현재 버전은 전사 · 도사용</b>입니다(도사는 테스트 중).</p>
   </div>
 
   <div class="panel">
@@ -446,6 +446,7 @@ h2 { font-family: var(--serif); color: #5a1c0a; }
     <ul class="plain" style="margin-top:8px">
       <li>게임 메시지 창의 「○○를 외웠습니다.」가 뜰 때만 쿨타임을 시작합니다. 채팅을 치거나 쿨타임 중에 키를 눌러도 잘못 돌지 않습니다.</li>
       <li>스킬과 단축키를 설정창에서 직접 고릅니다. 스킬은 목록에서 선택하고, 쿨타임은 스킬마다 정해진 값이 들어갑니다(「직접 입력」 스킬만 수정 가능). 단축키는 게임 화면을 캡처해 한 번에 불러올 수도 있습니다.</li>
+      <li>설정창 맨 위에서 <b>직업(전사 · 도사)</b>을 고르면 그 직업 스킬만 나옵니다. 직업마다 스킬 배치와 단축키가 따로 저장됩니다.</li>
       <li>파력무참진·진백호령 같은 <b>버프를 받으면 쿨타임 바 전체가 색으로 반짝입니다</b>(아래 「7. 버프를 받으면 보이는 색」 참고).</li>
       <li>쿨타임이 긴 스킬은 테두리 색으로 구분하고, 120초 이상 필살기급 스킬은 왼쪽에 크게 따로 놓고 용이 테두리를 감쌉니다.</li>
       <li>키보드의 QWER / ASDF / ZXCV 모양 그대로 배치할 수 있습니다.</li>
@@ -453,10 +454,11 @@ h2 { font-family: var(--serif); color: #5a1c0a; }
     <div class="dl" id="toolDl">
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
-    <p style="margin-top:10px"><b>현재 버전 v1.0.1</b> <span class="sub2">· 2026-12-02 · 윈도우용 · 전사 전용</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.1.0</b> <span class="sub2">· 2026-12-02 · 윈도우용 · 전사 · 도사(테스트)</span></p>
     <div class="alert" style="margin-top:12px">
-      <b class="t">전사용 버전입니다.</b>
-      <p style="margin-top:4px">지금 받을 수 있는 프로그램은 <b>전사 스킬 기준</b>입니다. <b>도사 · 도적 · 주술사용은 추후 업데이트 예정</b>입니다.</p>
+      <b class="t">도사는 테스트 버전입니다.</b>
+      <p style="margin-top:4px">전사는 그대로 쓰시면 되고, <b>도사는 이번에 처음 들어가 아직 실제 게임에서 충분히 확인하지 못했습니다.</b> 쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적 · 주술사용은 추후 업데이트 예정</b>입니다.</p>
+      <p class="note" style="margin-top:4px"><b>백호의희원</b>은 쓰는 순간의 마력으로 쿨타임이 정해지므로, 설정의 「백호의희원 쿨타임」에서 <b>마력 숫자 영역</b>(상태창 파란 마력통 위 초록 숫자)을 지정하고 무기(용겸 제삼봉~제구봉)를 골라 주세요. <b>백호의희원'첨</b>은 쿨타임 계산에 본인뿐 아니라 <b>파티원의 마력</b>까지 들어가는데, 프로그램은 다른 사람의 마력을 알 수 없어서 지원하지 않습니다.</p>
     </div>
     <p class="note" style="margin-top:10px">압축(zip) 파일로 내려받습니다. 압축을 풀면 나오는 <b>봉황쿨타임바.exe</b>를 실행하면 되고, 따로 설치할 것은 없습니다. 윈도우나 백신이 「알 수 없는 게시자」라고 경고하면 <b>추가 정보 → 실행</b>을 누르세요(개인이 만든 프로그램이라 나오는 경고입니다). 아래 「꼭 읽어 주세요」도 함께 읽어 주세요.</p>
   </div>
@@ -562,6 +564,11 @@ h2 { font-family: var(--serif); color: #5a1c0a; }
         <tr><td><span class="sw" style="background:#e8c36a"></span>금빛</td><td>파력무참진 <small>(도사가 파티에 걸어 주는 버프)</small></td><td>상태창에 「○○님이 파력무참진을 외워주셨습니다.」가 뜨면 켜집니다. 「파력무참진 끝」이 뜨면 바로 꺼지고, 글을 놓쳐도 <b>켜진 지 약 2초 뒤</b>에는 꺼집니다. 도사가 2초 간격으로 반복해 걸면 켜졌다 꺼지기를 되풀이합니다.</td></tr>
         <tr><td><span class="sw" style="background:#48a0ff"></span>푸른빛</td><td>진백호령 <small>(전사 버프)</small></td><td>상태창에 글이 뜨지 않아서, <b>설정해 둔 단축키를 누르는 순간</b> 시작합니다. 지속 <b>10초</b>, 다시 쓸 수 있을 때까지 <b>60초</b>. 쿨타임이 도는 동안 키를 또 눌러도 무시합니다.</td></tr>
         <tr><td><span class="sw" style="background:#ff5a3c"></span>붉은 불꽃</td><td>둘 다 받음</td><td>파력무참진과 진백호령이 겹치면 더 강한 붉은 봉황 불꽃으로 바뀝니다. 한쪽이 끝나면 남은 쪽 색으로 돌아갑니다.</td></tr>
+        <tr><td><span class="sw" style="background:#e8eef8;border:1px solid #bbb"></span>은빛</td><td>금강불체 <small>(도사 본인 버프)</small></td><td>단축키를 누르면 12초 동안 켜집니다. 쿨타임이 없어 금강불체 칸에는 남은 지속시간이 보입니다.</td></tr>
+        <tr><td><span class="sw" style="background:#ff9a30"></span>주황빛</td><td>반탄공 <small>(도사 본인 버프)</small></td><td>단축키를 누르면 20초 동안 켜집니다(쿨타임 60초).</td></tr>
+        <tr><td><span class="sw" style="background:#a050e8"></span>보랏빛</td><td>파력무참 <small>(도사 파티 버프)</small></td><td>단축키를 누르면 30초 동안 켜집니다(쿨타임 120초).</td></tr>
+        <tr><td><span class="sw" style="background:#3ccaa8"></span>비취빛 보호막</td><td>신령지익 <small>(도사 파티 버프)</small></td><td>단축키를 누르면 30초 동안 켜지고, 칸마다 둥근 보호막과 빛줄기가 지나갑니다(쿨타임 120초).</td></tr>
+        <tr><td>—</td><td>도사 버프 여러 개</td><td>함께 켜져 있으면 1.5초마다 색을 번갈아 보여 줍니다. 다른 도사가 걸어 준 버프는 알 수 없고, 내가 누른 것만 표시됩니다.</td></tr>
       </tbody>
     </table>
     <ul class="plain" style="margin-top:10px">
@@ -588,6 +595,17 @@ h2 { font-family: var(--serif); color: #5a1c0a; }
   <div class="panel">
     <h3>9. 버전 정보 · 업데이트 내역</h3>
     <div class="ver first">
+      <p><b>v1.1.0</b> <span class="sub2">2026-12-02 · 도사 추가</span></p>
+      <ul class="plain" style="margin-top:6px">
+        <li>설정창에 <b>직업 선택</b>을 넣었습니다. 직업마다 스킬 목록·단축키·배치가 따로 저장됩니다. 풍신보는 모든 직업에 들어갑니다.</li>
+        <li><b>도사 스킬 32종</b>을 넣었습니다(테스트 중). 같은 이펙트를 쓰는 스킬은 색으로, 지진 1성~4성은 색과 별 개수로 구분합니다. 원작 이펙트가 없는 호신기 · 선원장 · 신원장 · 천원장 · 조화선기 · 오기조원 · 삼화취정은 아이콘을 새로 그렸습니다.</li>
+        <li>버프마다 색을 따로 보여 줍니다: 금강불체 은빛, 반탄공 주황, 파력무참 보라, 신령지익 비취빛 보호막.</li>
+        <li>귀염추혼소 · 호신기 · 오기조원 · 삼화취정은 바 아래에 <b>남은 지속시간 표시기</b>가 따로 뜹니다(삼화취정은 남은 회복 횟수도 표시).</li>
+        <li><b>백호의희원</b>은 상태창의 마력 숫자를 읽어, 실제로 쓴 순간의 마력과 무기로 쿨타임을 계산합니다.</li>
+        <li>설정창에서 옵션을 바꿀 때 <b>멈추던 문제</b>를 고쳤고, 아이콘 이펙트와 쿨타임 숫자를 더 선명하게 다듬었습니다.</li>
+      </ul>
+    </div>
+    <div class="ver">
       <p><b>v1.0.1</b> <span class="sub2">2026-12-02</span></p>
       <ul class="plain" style="margin-top:6px">
         <li>몬스터를 한꺼번에 많이 잡을 때 혈겁만파 같은 <b>전체 마법의 쿨타임이 돌지 않던 문제</b>를 보완했습니다.</li>
@@ -606,7 +624,7 @@ h2 { font-family: var(--serif); color: #5a1c0a; }
         <li>원작 느낌의 쿨타임 바와 설정창, 아이콘 크기·투명도·배치 순서 설정을 제공합니다.</li>
       </ul>
     </div>
-    <p class="note" style="margin-top:10px">전사 외 직업(도사 · 도적 · 주술사)용은 추후 업데이트 예정입니다. 새 버전이 나오면 이 사이트의 「프로그램 받기」가 새 파일로 바뀝니다.</p>
+    <p class="note" style="margin-top:10px">도적 · 주술사용은 추후 업데이트 예정입니다. 새 버전이 나오면 이 사이트의 「프로그램 받기」가 새 파일로 바뀝니다. 도사의 <b>백호의희원'첨</b>은 쿨타임 계산에 파티원의 마력까지 들어가서 지원하지 않습니다.</p>
   </div>
 
   <div class="warn">
@@ -1190,7 +1208,7 @@ function nextEvent() {
 /* ---------- 전체 검색 ---------- */
 var INDEX = [];
 function buildIndex() {
-  INDEX.push({ type: "도구", view: "tools", title: "봉황 쿨타임 바", text: "쿨타임 스킬 단축키 오버레이 exe 다운로드 버전 업데이트 내역 전사 전용 설정 메시지 창 영역 상태창 필살기 버프 진백호령 파력무참진" });
+  INDEX.push({ type: "도구", view: "tools", title: "봉황 쿨타임 바", text: "쿨타임 스킬 단축키 오버레이 exe 다운로드 버전 업데이트 내역 전사 도사 직업 선택 백호의희원 마력 설정 메시지 창 영역 상태창 필살기 버프 진백호령 파력무참진" });
   GROUNDS.forEach(function (g) { INDEX.push({ type: "사냥터", view: "grounds", title: g.name, text: g.text + " " + g.where }); });
   DEX.forEach(function (r) { INDEX.push({ type: "도감", view: "items", target: "dex", title: r[0], text: r[2] }); });
   ITEMS.forEach(function (r) { INDEX.push({ type: "아이템", view: "items", title: r.n, text: r.t }); });

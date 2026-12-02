@@ -1,7 +1,7 @@
 {
-    "version":  "1.4.0",
+    "version":  "1.4.1",
     "date":  "2026-12-03",
     "url":  "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256":  "49ea16810271e4991f2a6dcfcfc46d2fbf13979a46ad50869e77efce2c2c3fc8",
-    "notes":  "- 프로그램을 켤 때 새 버전을 확인해 자동으로 업데이트합니다\n- 설정창 키보드가 전체 배열(F키 · 숫자 · 기호 · 숫자 키패드 · 조합키)로 바뀌었습니다"
+    "sha256":  "df97236dfe637028727636bc76ed72f25ca28c56a223e9901016c5908af82395",
+    "notes":  "- 설정창을 여는 동안 쿨타임 바를 숨깁니다\n- 게임 화면에서 단축키 불러오기의 인식 정확도를 높였습니다 (비슷한 이름의 마법이 빠지던 문제)"
 }

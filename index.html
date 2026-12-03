@@ -451,7 +451,7 @@ details.older > .ver:first-of-type { border-top: 0; }
   </div>
 
   <div class="panel" id="cdlog">
-    <h3>업데이트 내역 <span class="sub2">· 최신 v1.5.2 (2026-12-03)</span></h3>
+    <h3>업데이트 내역 <span class="sub2">· 최신 v1.5.3 (2026-12-03)</span></h3>
     <div class="chips" id="c-cdlog" role="group" aria-label="직업별 업데이트 내역" style="margin-top:8px">
       <button type="button" class="chip" data-j="all" aria-pressed="true">공통</button>
       <button type="button" class="chip" data-j="war" aria-pressed="false">전사</button>
@@ -459,6 +459,12 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="cdj" data-j="all">
       <div class="ver first">
+        <p><b>v1.5.3</b> <span class="sub2">2026-12-03</span></p>
+        <ul class="plain" style="margin-top:6px">
+          <li>도사 <b>백호의희원'첨</b>을 스킬 목록에 넣을 수 있습니다. 자세한 내용은 「도사」 탭을 보세요.</li>
+        </ul>
+      </div>
+      <div class="ver">
         <p><b>v1.5.2</b> <span class="sub2">2026-12-03</span></p>
         <ul class="plain" style="margin-top:6px">
           <li>버프(파력무참진 · 진백호령 등)를 받았을 때 쿨타임 바 테두리가 색으로 반짝이는 효과를 <b>끌 수 있습니다</b>. 설정 → 「화면·모양」 → 「버프를 받으면 쿨타임 바 테두리를 색으로 반짝이기」를 끄면 됩니다. 기본은 켜져 있습니다.</li>
@@ -550,7 +556,7 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="cdj" data-j="war" hidden>
       <div class="ver first">
-        <p><b>v1.5.2 · v1.5.1 · v1.5.0 · v1.4.2 · v1.4.1 · v1.4.0 · v1.3.0 · v1.2.0</b> <span class="sub2">2026-12-03</span></p>
+        <p><b>v1.5.3 · v1.5.2 · v1.5.1 · v1.5.0 · v1.4.2 · v1.4.1 · v1.4.0 · v1.3.0 · v1.2.0</b> <span class="sub2">2026-12-03</span></p>
         <ul class="plain" style="margin-top:6px"><li>전사 스킬과 동작은 그대로입니다. 공통 변경 사항(경험치 바 · 사냥 효율, 자동 업데이트, 전체 키보드 배열, 새 설정창, 바로 시작 · 남은 시간 맞추기)만 들어갔습니다.</li></ul>
       </div>
       <div class="ver">
@@ -571,6 +577,13 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="cdj" data-j="dos" hidden>
       <div class="ver first">
+        <p><b>v1.5.3</b> <span class="sub2">2026-12-03</span></p>
+        <ul class="plain" style="margin-top:6px">
+          <li><b>백호의희원'첨</b> 지원: 쿨타임은 <b>마지막 파티원의 시전 직전 마력 ÷ 10,000초</b>(최소 1초)입니다. 파티원 마력은 화면에 보이지 않아서, 설정 「게임 연동」의 「마지막 파티원 마력」에 적은 값으로 먼저 계산합니다(적지 않으면 내 마력으로 계산).</li>
+          <li>쿨타임 중에 다시 눌러 「N초 후에 쓸 수 있습니다」가 뜨면, 그 남은 초로 <b>실제 쿨타임을 거꾸로 계산해 기억</b>합니다. 같은 파티로 사냥하는 동안은 그다음부터 정확해집니다. 파티가 바뀌면 다시 맞춰지고, 「'첨 맞춘 값 지우기」로 직접 지울 수도 있습니다.</li>
+        </ul>
+      </div>
+      <div class="ver">
         <p><b>v1.5.2 · v1.5.1 · v1.5.0 · v1.4.2 · v1.4.1 · v1.4.0 · v1.3.0 · v1.2.0</b> <span class="sub2">2026-12-03</span></p>
         <ul class="plain" style="margin-top:6px"><li>v1.5.1부터 도사가 정식으로 들어갔습니다.</li></ul>
         <ul class="plain" style="margin-top:6px">
@@ -586,7 +599,7 @@ details.older > .ver:first-of-type { border-top: 0; }
           <li>버프마다 색을 따로 보여 줍니다: 금강불체 은빛, 반탄공 주황, 파력무참 보라, 신령지익 비취빛 보호막.</li>
           <li>귀염추혼소 · 호신기 · 오기조원 · 삼화취정은 바 아래에 <b>남은 지속시간 표시기</b>가 따로 뜹니다(삼화취정은 남은 회복 횟수도 표시).</li>
           <li><b>백호의희원</b>은 상태창의 마력 숫자를 읽어, 실제로 쓴 순간의 마력과 무기(용겸 제삼봉~제구봉)로 쿨타임을 계산합니다.</li>
-          <li><b>백호의희원'첨</b>은 쿨타임 계산에 파티원의 마력까지 들어가서 지원하지 않습니다.</li>
+          <li><b>백호의희원'첨</b>은 파티원 마력이 쿨타임에 들어가 이때는 지원하지 않았습니다(v1.5.3부터 지원).</li>
         </ul>
       </div>
     </div>
@@ -608,11 +621,11 @@ details.older > .ver:first-of-type { border-top: 0; }
     <div class="dl" id="toolDl">
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
-    <p style="margin-top:10px"><b>현재 버전 v1.5.2</b> <span class="sub2">· 2026-12-03 · 윈도우용 · 전사 · 도사</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.5.3</b> <span class="sub2">· 2026-12-03 · 윈도우용 · 전사 · 도사</span></p>
     <div class="alert" style="margin-top:12px">
       <b class="t">잘못 도는 스킬이 있으면 알려 주세요.</b>
       <p style="margin-top:4px">쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 설정에서 <b>익명 사용 통계 보내기</b>를 켜 두면 판정 성공 · 실패 횟수가 자동으로 모여 더 빨리 고칠 수 있습니다. 자세히 봐야 할 때는 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적 · 주술사용은 추후 업데이트 예정</b>입니다.</p>
-      <p class="note" style="margin-top:4px"><b>백호의희원</b>은 쓰는 순간의 마력으로 쿨타임이 정해지므로, 설정창 「게임 연동」 탭의 「백호의희원」에서 <b>마력 숫자 영역</b>(상태창 파란 마력통 위 초록 숫자)을 지정하고 무기(용겸 제삼봉~제구봉)를 골라 주세요. <b>백호의희원'첨</b>은 쿨타임 계산에 본인뿐 아니라 <b>파티원의 마력</b>까지 들어가는데, 프로그램은 다른 사람의 마력을 알 수 없어서 지원하지 않습니다.</p>
+      <p class="note" style="margin-top:4px"><b>백호의희원</b>은 쓰는 순간의 마력으로 쿨타임이 정해지므로, 설정창 「게임 연동」 탭의 「백호의희원」에서 <b>마력 숫자 영역</b>(상태창 파란 마력통 위 초록 숫자)을 지정하고 무기(용겸 제삼봉~제구봉)를 골라 주세요. <b>백호의희원'첨</b>은 <b>마지막 파티원의 마력 ÷ 1만 초</b>가 쿨타임입니다. 같은 탭의 「마지막 파티원 마력」에 대략적인 값을 적어 두면 그 값으로 시작하고, 쓰다가 「N초 후에 쓸 수 있습니다」가 뜨면 실제 쿨타임을 알아서 맞춰 기억합니다.</p>
     </div>
     <p class="note" style="margin-top:10px">압축(zip) 파일로 내려받습니다. 압축을 풀면 나오는 <b>봉황쿨타임바.exe</b>를 실행하면 되고, 따로 설치할 것은 없습니다. 윈도우나 백신이 「알 수 없는 게시자」라고 경고하면 <b>추가 정보 → 실행</b>을 누르세요(개인이 만든 프로그램이라 나오는 경고입니다). 아래 「꼭 읽어 주세요」도 함께 읽어 주세요.</p>
   </div>

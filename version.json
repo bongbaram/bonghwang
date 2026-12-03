@@ -1,7 +1,7 @@
 {
-    "version":  "1.5.2",
+    "version":  "1.5.3",
     "date":  "2026-12-03",
     "url":  "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256":  "c2ed44b6ef597d1f8feca9c6b2add043ae3763e9c9c9e8b7cb387a23f5187c7d",
-    "notes":  "- 버프를 받았을 때 쿨타임 바 테두리가 색으로 반짝이는 효과를 설정 → 화면·모양에서 끌 수 있습니다"
+    "sha256":  "e1bfb27e0bb6a545fa794c82abec40a90826ec36663bff0cbae8af9daaafe2ab",
+    "notes":  "- 도사 백호의희원\u0027첨을 스킬 목록에 넣을 수 있습니다 (마지막 파티원 마력 ÷ 1만 초, 게임 글로 실제 쿨타임을 자동으로 맞춤)"
 }

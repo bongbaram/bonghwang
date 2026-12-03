@@ -129,6 +129,26 @@ ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; }
 .step { border: 1px solid #c9a063; background: #f7e8c0; border-radius: 6px; padding: 1px 10px; font-size: 0.9rem; }
 .step small { color: var(--muted); margin-right: 4px; }
 
+/* 체마표 */
+.st-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.st-info .panel { padding: 12px 14px; font-size: 0.9rem; }
+.st-info b { display: block; margin-bottom: 4px; }
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; align-items: start; }
+.st-grid h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.st-grid h3 small { margin-left: auto; font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+.st-tag { font-size: 0.75rem; color: #fff; border-radius: 4px; padding: 1px 7px; }
+.st-tag.hp { background: #b4302a; } .st-tag.mp { background: #1d4f9a; }
+.st-t td { padding: 6px 10px; font-variant-numeric: tabular-nums; }
+.st-t tr.eok { background: #fbf3dc; }
+.st-t td.p { font-weight: 700; } .st-t.hp td.p { color: #b4302a; } .st-t.mp td.p { color: #1d4f9a; }
+.st-t tr.hit { outline: 2px solid var(--leaf); outline-offset: -2px; }
+.st-calc { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.st-calc label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.st-calc input { height: 36px; width: 160px; padding: 0 10px; border: 1px solid var(--sheet-line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+.st-res { margin-top: 12px; font-size: 1rem; }
+.st-res b { font-size: 1.15rem; color: var(--leaf); }
+@media (max-width: 760px) { .st-info, .st-grid { grid-template-columns: 1fr; } }
+
 .ground { display: grid; gap: 6px; align-content: start; }
 .ground .loc { border-top: 1px dashed var(--sheet-line); padding-top: 6px; font-size: 0.88rem; color: var(--muted); }
 .ground p.tx { font-size: 0.93rem; }
@@ -241,6 +261,7 @@ details.older > .ver:first-of-type { border-top: 0; }
         <a href="#magic" data-v="magic">마법</a>
         <a href="#quests" data-v="quests">퀘스트</a>
         <a href="#herb" data-v="herb">한약방</a>
+        <a href="#stat" data-v="stat">체마표</a>
         <a href="#tools" data-v="tools">편의성 도구</a>
         <a href="#events" data-v="events">이벤트</a>
         <a href="#notice" data-v="notice">공지</a>
@@ -441,6 +462,54 @@ details.older > .ver:first-of-type { border-top: 0; }
   </div>
   <div class="chips" id="c-herbpane" role="group" aria-label="한약방 보기"></div>
   <div id="herb-body"></div>
+</section>
+
+<!-- 체마표 -->
+<section class="view" id="v-stat">
+  <div>
+    <h2>체마표 <span class="sub2" style="font-size:0.9rem">· 2026년 12월 3일 기준</span></h2>
+    <p class="lede">영혼사에서 체력·마력을 살 때 드는 경험치표입니다. 직업을 고르면 표가 바뀌고, 아래 계산기에 지금 값과 목표 값을 넣으면 필요한 경험치와 십억경 개수를 알려 줍니다.</p>
+  </div>
+  <div class="st-info">
+    <div class="panel"><b>어디서</b>부여성 (82,130) 부여영혼사<br>국내성 (76,185) 도호귀인의집</div>
+    <div class="panel"><b>사는 방법</b>단계로 사기: 체력 50 · 마력 25씩, 한 번에 20단계까지<br>수치로 사기 · 십억경으로 사기</div>
+    <div class="panel"><b>계산 기준</b>장비를 뺀 순수 체력 · 마력이 기준입니다.<br>구간을 넘는 만큼은 다음 구간 값으로 냅니다.</div>
+  </div>
+  <div class="chips" id="c-stat" role="group" aria-label="직업" style="margin-top:14px">
+    <button type="button" class="chip" data-j="war" aria-pressed="true">전사 · 도적</button>
+    <button type="button" class="chip" data-j="mage" aria-pressed="false">주술사 · 도사</button>
+  </div>
+  <div class="panel" style="margin-top:12px">
+    <div class="st-calc">
+      <div class="chips" id="c-statk" role="group" aria-label="체력 또는 마력">
+        <button type="button" class="chip" data-k="hp" aria-pressed="true">체력</button>
+        <button type="button" class="chip" data-k="mp" aria-pressed="false">마력</button>
+      </div>
+      <label>지금 순수 값<input id="st-from" type="text" inputmode="numeric" placeholder="예: 1,200,000"></label>
+      <label>목표 순수 값<input id="st-to" type="text" inputmode="numeric" placeholder="예: 1,500,000"></label>
+    </div>
+    <div class="st-res" id="st-res">지금 값과 목표 값을 넣어 보세요. 「120만」처럼 만 단위로 써도 됩니다.</div>
+  </div>
+  <div class="st-grid">
+    <div><h3><span class="st-tag hp">체력</span><span id="st-hpn"></span><small id="st-hpc"></small></h3><div class="scroll"><table class="st-t hp"><thead><tr><th>순수 체력 구간</th><th>체력 50당 경험치</th><th>구간을 다 채우는 경험치</th></tr></thead><tbody id="st-hp"></tbody></table></div></div>
+    <div><h3><span class="st-tag mp">마력</span><span id="st-mpn"></span><small id="st-mpc"></small></h3><div class="scroll"><table class="st-t mp"><thead><tr><th>순수 마력 구간</th><th>마력 25당 경험치</th><th>구간을 다 채우는 경험치</th></tr></thead><tbody id="st-mp"></tbody></table></div></div>
+  </div>
+  <h3 style="margin-top:20px">승급 단계별 구매 상한 <span class="sub2">· 순수 값 기준</span></h3>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>승급 전</th><th>1차</th><th>2차</th><th>3차부터</th></tr></thead>
+    <tbody>
+      <tr><td><b>전사 · 도적 체력</b></td><td>14만</td><td>30만</td><td>120만</td><td><b>제한 없음</b></td></tr>
+      <tr><td><b>전사 · 도적 마력</b></td><td><b>제한 없음</b></td><td><b>제한 없음</b></td><td><b>제한 없음</b></td><td><b>제한 없음</b></td></tr>
+      <tr><td><b>주술사 · 도사 체력</b></td><td>6만</td><td>20만</td><td>60만</td><td><b>제한 없음</b></td></tr>
+      <tr><td><b>주술사 · 도사 마력</b></td><td>4만</td><td>15만</td><td>70만</td><td><b>제한 없음</b></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="plain note" style="margin-top:14px">
+    <li>레벨 90부터 살 수 있습니다. 레벨 99가 되기 전에는 순수 체력·마력 1만까지만 살 수 있습니다.</li>
+    <li>표의 경험치는 체력 50 · 마력 25 기준입니다. 수치로 사면 1 단위로도 살 수 있고, 값은 같은 비율로 계산합니다.</li>
+    <li>십억경으로 사면 1개를 경험치 10억으로 치고, 쓰고 남은 경험치는 돌려줍니다.</li>
+    <li>구간의 시작 값은 그 구간에 들어갑니다. 예를 들어 전사의 순수 체력이 80만이면 체력 50당 2,000만입니다.</li>
+  </ul>
 </section>
 
 <!-- 편의성 도구 -->
@@ -1062,7 +1131,7 @@ function el(tag, cls, text) {
 function $(id) { return document.getElementById(id); }
 
 /* ---------- 라우팅 ---------- */
-var VIEWS = ["home","maps","grounds","items","magic","quests","herb","tools","events","notice","patch"];
+var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch"];
 function route() {
   var h = (location.hash || "#home").slice(1);
   if (VIEWS.indexOf(h) < 0) h = "home";
@@ -1349,10 +1418,99 @@ function nextEvent() {
     ("0" + best.t.getUTCHours()).slice(-2) + ":00, " + (hh >= 24 ? Math.floor(hh / 24) + "일 " + (hh % 24) : hh) + "시간 " + mm + "분 뒤";
 }
 
+/* ---------- 체마표 ---------- */
+var STAT = {
+  war: { hp: { step: 50, rows: [[0,80,1000],[80,100,2000],[100,120,5000],[120,150,10000],[150,170,20000],[170,200,30000],[200,220,40000],[220,230,60000],[230,240,90000],[240,260,135000],[260,280,202500],[280,300,303750],[300,320,455650],[320,340,683450],[340,360,1025150],[360,380,1537750],[380,400,2306600]] },
+         mp: { step: 25, rows: [[0,10,1000],[10,15,2000],[15,20,5000],[20,25,10000],[25,30,20000],[30,40,30000],[40,45,40000],[45,50,60000],[50,55,135000],[55,60,202500],[60,65,303750],[65,70,455625],[70,75,683450],[75,80,1025150],[80,85,1537725],[85,90,2306600],[90,95,3459900],[95,100,5189850]] } },
+  mage: { hp: { step: 50, rows: [[0,40,1000],[40,50,2000],[50,60,5000],[60,70,10000],[70,80,20000],[80,90,30000],[90,100,40000],[100,110,90000],[110,120,135000],[120,130,202500],[130,140,303750],[140,150,455650],[150,160,683450],[160,170,1025150],[170,180,1537750],[180,190,2306600],[190,200,3459900],[200,210,5189850],[210,220,7784800],[220,null,11677150]] },
+          mp: { step: 25, rows: [[0,60,1000],[60,70,2000],[70,80,5000],[80,90,10000],[90,100,20000],[100,110,30000],[110,120,40000],[120,130,90000],[130,140,135000],[140,150,202500],[150,160,303750],[160,170,455625],[170,180,683450],[180,190,1025150],[190,200,1537725]] } }
+};
+function kfmt(n) {
+  n = Math.round(n);
+  if (n === 0) return "0";
+  var jo = Math.floor(n / 1e12), eok = Math.floor((n % 1e12) / 1e8), man = Math.floor((n % 1e8) / 1e4), rest = n % 1e4;
+  var c = function (x) { return x.toLocaleString("ko-KR"); }, out = [];
+  if (jo) out.push(c(jo) + "조"); if (eok) out.push(c(eok) + "억"); if (man) out.push(c(man) + "만"); if (rest) out.push(c(rest));
+  return out.join(" ");
+}
+var ST = { j: "war", k: "hp" };
+function stParse(v) {
+  v = String(v || "").replace(/[,\s]/g, "");
+  var m = v.match(/^(\d+(?:\.\d+)?)(만)?$/);
+  if (!m) return null;
+  return Math.round(parseFloat(m[1]) * (m[2] ? 1e4 : 1));
+}
+function stCost(t, a, b) {          // 순수 값 a → b 로 올리는 데 드는 경험치
+  var sum = 0;
+  t.rows.forEach(function (r) {
+    var lo = r[0] * 1e4, hi = r[1] === null ? Infinity : r[1] * 1e4;
+    var n = Math.min(b, hi) - Math.max(a, lo);
+    if (n > 0) sum += n / t.step * r[2] * 1e4;
+  });
+  return sum;
+}
+function stTop(t) { var r = t.rows[t.rows.length - 1]; return r[1] === null ? Infinity : r[1] * 1e4; }
+function renderStat() {
+  var J = STAT[ST.j], nm = ST.j === "war" ? "전사 · 도적" : "주술사 · 도사";
+  ["hp", "mp"].forEach(function (k) {
+    var t = J[k], body = $("st-" + k);
+    body.innerHTML = "";
+    $("st-" + k + "n").textContent = nm;
+    $("st-" + k + "c").textContent = "구간 " + t.rows.length + "개";
+    t.rows.forEach(function (r) {
+      var tr = el("tr");
+      if (r[2] >= 10000) tr.className = "eok";
+      var a = el("td"); a.textContent = (r[0] ? r[0] + "만" : "0") + " ~ " + (r[1] === null ? "" : r[1] + "만");
+      var b = el("td"); b.className = "p"; b.textContent = kfmt(r[2] * 1e4);
+      var c = el("td"); c.textContent = r[1] === null ? "" : kfmt((r[1] - r[0]) * 1e4 / t.step * r[2] * 1e4);
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+      body.appendChild(tr);
+    });
+  });
+  calcStat();
+}
+function calcStat() {
+  var t = STAT[ST.j][ST.k], lab = ST.k === "hp" ? "체력" : "마력";
+  var a = stParse($("st-from").value), b = stParse($("st-to").value), out = $("st-res");
+  document.querySelectorAll(".st-t tr.hit").forEach(function (r) { r.classList.remove("hit"); });
+  if (a !== null) {
+    var idx = -1;
+    t.rows.forEach(function (r, i) { if (a >= r[0] * 1e4 && (r[1] === null || a < r[1] * 1e4)) idx = i; });
+    if (idx >= 0) { var row = $("st-" + ST.k).children[idx]; if (row) row.classList.add("hit"); }
+  }
+  if (a === null || b === null) { out.textContent = "지금 값과 목표 값을 넣어 보세요. 「120만」처럼 만 단위로 써도 됩니다."; return; }
+  if (b <= a) { out.textContent = "목표 값이 지금 값보다 커야 합니다."; return; }
+  var top = stTop(t);
+  if (b > top) { out.textContent = "표가 " + (top / 1e4) + "만까지만 있어서 그 위는 계산할 수 없습니다."; return; }
+  var exp = stCost(t, a, b), sib = Math.ceil(exp / 1e9);
+  out.innerHTML = "";
+  out.appendChild(document.createTextNode(lab + " " + a.toLocaleString("ko-KR") + " → " + b.toLocaleString("ko-KR") + " (+" + (b - a).toLocaleString("ko-KR") + "): "));
+  var bb = el("b"); bb.textContent = "경험치 " + kfmt(exp); out.appendChild(bb);
+  out.appendChild(document.createTextNode(" · 십억경으로는 " + sib.toLocaleString("ko-KR") + "개"));
+}
+document.querySelectorAll("#c-stat .chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    ST.j = c.dataset.j;
+    document.querySelectorAll("#c-stat .chip").forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+    renderStat();
+  });
+});
+document.querySelectorAll("#c-statk .chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    ST.k = c.dataset.k;
+    document.querySelectorAll("#c-statk .chip").forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+    calcStat();
+  });
+});
+$("st-from").addEventListener("input", calcStat);
+$("st-to").addEventListener("input", calcStat);
+renderStat();
+
 /* ---------- 전체 검색 ---------- */
 var INDEX = [];
 function buildIndex() {
   INDEX.push({ type: "도구", view: "tools", title: "봉황 쿨타임 바", text: "쿨타임 스킬 단축키 오버레이 exe 다운로드 버전 업데이트 내역 전사 도사 직업 선택 백호의희원 마력 설정 메시지 창 영역 상태창 필살기 버프 진백호령 파력무참진" });
+  INDEX.push({ type: "체마표", view: "stat", title: "체력 · 마력 구매 경험치표", text: "체마표 체력 마력 구매 경험치 영혼사 부여영혼사 도호귀인의집 십억경 순수 체력 마력 구간 승급 상한 계산기" });
   GROUNDS.forEach(function (g) { INDEX.push({ type: "사냥터", view: "grounds", title: g.name, text: g.text + " " + g.where }); });
   DEX.forEach(function (r) { INDEX.push({ type: "도감", view: "items", target: "dex", title: r[0], text: r[2] }); });
   ITEMS.forEach(function (r) { INDEX.push({ type: "아이템", view: "items", title: r.n, text: r.t }); });

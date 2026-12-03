@@ -1,7 +1,7 @@
 {
-    "version": "1.5.0",
-    "date": "2026-12-03",
-    "url": "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256": "c06e80510141f1bd42641de010cae80761803616c47a51ae36a4be238e194ee1",
-    "notes": "- 경험치 바: 경험치 통(40억 기준)을 체력바처럼 길게 보여 줍니다\n- 십억경 개수 표시 (40억이 십억경으로 바뀌면 자동으로 늘어남)\n- ▶ 사냥 시작 / ■ 끝: 시간당 경험치와 사냥 기록\n- 설정 → 게임 연동에서 경험치 영역을 지정하면 켜집니다"
+    "version":  "1.5.1",
+    "date":  "2026-12-03",
+    "url":  "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
+    "sha256":  "036964213b0c4f7521d1ed3d95a78f721ae2bed1c998ef381000a2f52b9eda43",
+    "notes":  "- 도사가 정식으로 들어갔습니다\n- 익명 사용 통계(선택): 허락한 경우에만 판정 성공·실패 횟수와 오류만 보냅니다. 화면·채팅·캐릭터 이름은 보내지 않습니다"
 }

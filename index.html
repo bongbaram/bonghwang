@@ -524,7 +524,7 @@ details.older > .ver:first-of-type { border-top: 0; }
   </div>
 
   <div class="panel" id="cdlog">
-    <h3>업데이트 내역 <span class="sub2">· 최신 v1.5.7 (2026-12-03)</span></h3>
+    <h3>업데이트 내역 <span class="sub2">· 최신 v1.5.8 (2026-12-03)</span></h3>
     <div class="chips" id="c-cdlog" role="group" aria-label="직업별 업데이트 내역" style="margin-top:8px">
       <button type="button" class="chip" data-j="all" aria-pressed="true">공통</button>
       <button type="button" class="chip" data-j="war" aria-pressed="false">전사</button>
@@ -532,6 +532,15 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="cdj" data-j="all">
       <div class="ver first">
+        <p><b>v1.5.8</b> <span class="sub2">2026-12-03</span></p>
+        <ul class="plain" style="margin-top:6px">
+          <li><b>쿨타임이 안 돌던 문제</b>: Shift 같은 조합키와 함께 눌러 스킬이 나간 경우에도, 「외웠습니다」 글을 보고 그 스킬의 쿨타임을 시작합니다.</li>
+          <li>남은 초가 두 자리일 때처럼 긴 「N초 후에 쓸 수 있습니다」 글을 놓쳐 쿨타임을 되돌리던 문제를 고쳤습니다.</li>
+          <li><b>경험치 바</b>: 채널을 옮기거나 로딩 화면이 나올 때 숫자가 잘못 읽혀 <b>십억경이 저절로 늘던 문제</b>를 고쳤습니다. 숫자가 크게 바뀌면 12초 동안 지켜보고, 원래 값으로 돌아오면 무시합니다. 이미 잘못 늘어난 개수는 경험치 바 오른쪽 클릭 → 「십억경 개수 맞추기」로 고쳐 주세요.</li>
+          <li>설정창을 적용하면 사용 통계 동의가 「끔」으로 저장되던 문제를 고쳤습니다. 이 문제로 꺼진 분께는 동의 창이 한 번 더 뜹니다.</li>
+        </ul>
+      </div>
+      <div class="ver">
         <p><b>v1.5.7</b> <span class="sub2">2026-12-03</span></p>
         <ul class="plain" style="margin-top:6px">
           <li>도사 5차 스킬 <b>조화선기'첨 · 금강결계 · 도화의기원</b>을 스킬 목록에 넣을 수 있습니다. 자세한 내용은 「도사」 탭을 보세요.</li>
@@ -654,6 +663,10 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="cdj" data-j="war" hidden>
       <div class="ver first">
+        <p><b>v1.5.8</b> <span class="sub2">2026-12-03</span></p>
+        <ul class="plain" style="margin-top:6px"><li>Shift와 함께 눌러 나간 멸혼비무 등도 쿨타임이 돌고, 긴 「N초 후에 쓸 수 있습니다」 글을 놓치지 않습니다. 채널 이동 때 십억경이 저절로 늘던 문제도 고쳤습니다(공통 내역 참고).</li></ul>
+      </div>
+      <div class="ver">
         <p><b>v1.5.5</b> <span class="sub2">2026-12-03</span></p>
         <ul class="plain" style="margin-top:6px"><li><b>진백호령</b>을 쓰면 바 아래에 남은 버프 시간(10초)이 푸른 막대로 나옵니다. 설정 「화면·모양」 → 「지속시간 표시」에서 끌 수 있습니다.</li></ul>
       </div>
@@ -731,7 +744,7 @@ details.older > .ver:first-of-type { border-top: 0; }
     <div class="dl" id="toolDl">
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
-    <p style="margin-top:10px"><b>현재 버전 v1.5.7</b> <span class="sub2">· 2026-12-03 · 윈도우용 · 전사 · 도사</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.5.8</b> <span class="sub2">· 2026-12-03 · 윈도우용 · 전사 · 도사</span></p>
     <div class="alert" style="margin-top:12px">
       <b class="t">잘못 도는 스킬이 있으면 알려 주세요.</b>
       <p style="margin-top:4px">쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 설정에서 <b>익명 사용 통계 보내기</b>를 켜 두면 판정 성공 · 실패 횟수가 자동으로 모여 더 빨리 고칠 수 있습니다. 자세히 봐야 할 때는 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적 · 주술사용은 추후 업데이트 예정</b>입니다.</p>

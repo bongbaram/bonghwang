@@ -1,7 +1,7 @@
 {
-    "version": "1.5.9",
+    "version": "1.6.0",
     "date": "2026-12-03",
     "url": "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256": "d961fd7ccf21f7aab2c0072937d3a225e0bc7e07749e872882862182e9a0ae77",
-    "notes": "- 십억경 개수를 켤 때마다 0부터 셉니다 (이번에 켠 뒤 바뀐 개수)\n- 경험치 바 오른쪽 클릭 → '십억경 개수 0으로'로 중간에 다시 0으로 할 수 있습니다"
+    "sha256": "4400f25a734375ac7035dd3b6f8683ced1d5202691c3aa8a155fdc57be7a3381",
+    "notes": "- 채팅을 칠 때 글자 키(D=ㅇ, S=ㄴ 등)가 스킬로 잡혀 쿨타임이 돌던 문제를 고쳤습니다\n- 채팅을 보낸 뒤 스킬 키가 한동안 무시되던 문제를 고쳤습니다"
 }

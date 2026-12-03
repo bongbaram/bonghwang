@@ -1,7 +1,7 @@
 {
-    "version": "1.5.4",
+    "version": "1.5.5",
     "date": "2026-12-03",
     "url": "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256": "d90efc86e4e2441e9e390b538ad211fe7e09c34e76e7bc81de6c3137a0130255",
-    "notes": "- 버프 반짝임을 버프마다 따로 켜고 끌 수 있습니다 (설정 → 화면·모양 → 버프 반짝임 옆 버프 이름을 눌러 바꿈)"
+    "sha256": "dad58ae7766d6dad7c38b7c985b0afb95b2020ec112d1b2a50a4fceb93a70d4f",
+    "notes": "- 지속시간 표시(오기조원·삼화취정·호신기·진백호령 등)를 스킬마다 따로 켜고 끌 수 있습니다\n- 전사 진백호령도 바 아래에 남은 버프 시간이 나옵니다"
 }

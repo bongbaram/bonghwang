@@ -1,7 +1,7 @@
 {
-    "version":  "1.5.1",
+    "version":  "1.5.2",
     "date":  "2026-12-03",
     "url":  "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256":  "036964213b0c4f7521d1ed3d95a78f721ae2bed1c998ef381000a2f52b9eda43",
-    "notes":  "- 도사가 정식으로 들어갔습니다\n- 익명 사용 통계(선택): 허락한 경우에만 판정 성공·실패 횟수와 오류만 보냅니다. 화면·채팅·캐릭터 이름은 보내지 않습니다"
+    "sha256":  "c2ed44b6ef597d1f8feca9c6b2add043ae3763e9c9c9e8b7cb387a23f5187c7d",
+    "notes":  "- 버프를 받았을 때 쿨타임 바 테두리가 색으로 반짝이는 효과를 설정 → 화면·모양에서 끌 수 있습니다"
 }

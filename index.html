@@ -907,6 +907,7 @@ details.older > .ver:first-of-type { border-top: 0; }
   <div style="display:grid;gap:10px" id="preList"></div>
 </section>
 
+<p class="src" style="text-align:center;margin:28px 0 0">방문 수를 세기 위해 브라우저에 무작위 번호 하나만 저장합니다. 이름·IP 같은 개인 정보는 모으지 않습니다.</p>
 </main>
 
 <script>
@@ -1159,6 +1160,26 @@ function route() {
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
+
+/* ---------- 방문 집계 (무작위 번호 + 지금 보는 탭 이름만 보냄) ---------- */
+function visitPing() {
+  try {
+    if (location.hostname !== "bongbaram.github.io") return;          // 실제 사이트에서만 셈
+    var vid = localStorage.getItem("bh_vid");
+    if (!/^[0-9a-f]{32}$/.test(vid || "")) {
+      var a = new Uint8Array(16); crypto.getRandomValues(a);
+      vid = Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      localStorage.setItem("bh_vid", vid);
+    }
+    var p = (location.hash || "#home").slice(1);
+    if (VIEWS.indexOf(p) < 0) p = "home";
+    var body = JSON.stringify({ vid: vid, p: p }), url = "https://bonghwang-telemetry.bongbaram.workers.dev/v1/visit";
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "text/plain" }))))
+      fetch(url, { method: "POST", body: body, mode: "no-cors", keepalive: true });
+  } catch (e) {}
+}
+window.addEventListener("hashchange", visitPing);
+setTimeout(visitPing, 800);
 
 document.addEventListener("click", function (e) { if (!$("top").contains(e.target)) { $("gres").hidden = true; } });
 

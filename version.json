@@ -1,7 +1,7 @@
 {
-    "version":  "1.4.2",
-    "date":  "2026-12-03",
-    "url":  "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256":  "4267ded03d49603e2c3f407130509994adcca3ff7a8d700f46f5c40c2a5e04cb",
-    "notes":  "- 단축키가 없는 스킬과 빈 키 칸은 쿨타임 바에 보이지 않습니다\n- 스킬 추가·바꾸기에서 이미 목록에 있는 스킬은 고를 수 없습니다\n- 설정창 메뉴·버튼을 글자 위를 눌러도 잘 눌리게 고쳤습니다"
+    "version": "1.5.0",
+    "date": "2026-12-03",
+    "url": "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
+    "sha256": "c06e80510141f1bd42641de010cae80761803616c47a51ae36a4be238e194ee1",
+    "notes": "- 경험치 바: 경험치 통(40억 기준)을 체력바처럼 길게 보여 줍니다\n- 십억경 개수 표시 (40억이 십억경으로 바뀌면 자동으로 늘어남)\n- ▶ 사냥 시작 / ■ 끝: 시간당 경험치와 사냥 기록\n- 설정 → 게임 연동에서 경험치 영역을 지정하면 켜집니다"
 }

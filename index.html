@@ -524,7 +524,7 @@ details.older > .ver:first-of-type { border-top: 0; }
   </div>
 
   <div class="panel" id="cdlog">
-    <h3>업데이트 내역 <span class="sub2">· 최신 v1.7.1 (2026-12-04)</span></h3>
+    <h3>업데이트 내역 <span class="sub2">· 최신 v1.7.2 (2026-12-04)</span></h3>
     <div class="chips" id="c-cdlog" role="group" aria-label="직업별 업데이트 내역" style="margin-top:8px">
       <button type="button" class="chip" data-j="all" aria-pressed="true">공통</button>
       <button type="button" class="chip" data-j="war" aria-pressed="false">전사</button>
@@ -532,6 +532,14 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="cdj" data-j="all">
       <div class="ver first">
+        <p><b>v1.7.2</b> <span class="sub2">2026-12-04 · 두 번 켜짐 막기</span></p>
+        <ul class="plain" style="margin-top:6px">
+          <li>쿨타임바를 <b>두 번 켜면</b> 두 개가 함께 돌면서 같은 키를 서로 다르게 판정하고 설정을 덮어써 쿨타임이 엉키던 문제를 고쳤습니다. 이제 <b>하나만</b> 켜지고, 또 켜면 이미 켜져 있는 바를 8초 동안 보여 줍니다.</li>
+          <li>켠 직후 몇 초 동안은 게임 창이 맨 앞이 아니어도 바가 보여, 켜졌는지 바로 알 수 있습니다.</li>
+          <li>금강불체처럼 쿨타임이 없는 스킬을 연타해도 「상태창 글이 읽히지 않아요」 안내가 잘못 뜨지 않습니다.</li>
+        </ul>
+      </div>
+      <div class="ver">
         <p><b>v1.7.1</b> <span class="sub2">2026-12-04 · 12/4 패치 · 창 위치 · 게임 창에서만 보이기</span></p>
         <ul class="plain" style="margin-top:6px">
           <li>12월 4일 4차승급 마법 패치를 반영했습니다. 직업별 내용은 「전사」·「도사」 탭을 보세요.</li>
@@ -663,6 +671,12 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="cdj" data-j="dos" hidden>
       <div class="ver first">
+        <p><b>v1.7.2</b> <span class="sub2">2026-12-04</span></p>
+        <ul class="plain" style="margin-top:6px">
+          <li>파력무참'극 힐격 감소가, 바에 패치 전 이름 <b>「파력무참」</b>으로 둔 칸에도 적용됩니다. 아이콘을 붉은 불꽃빛으로 보려면 설정에서 「파력무참'극」으로 바꿔 주세요.</li>
+        </ul>
+      </div>
+      <div class="ver">
         <p><b>v1.7.1</b> <span class="sub2">2026-12-04 · 12/4 패치</span></p>
         <ul class="plain" style="margin-top:6px">
           <li><b>파력무참'극</b>(4차, 쿨타임 120초)을 넣었습니다. 아이콘은 파력무참을 <b>붉은 불꽃빛</b>으로 구분합니다.</li>
@@ -722,7 +736,7 @@ details.older > .ver:first-of-type { border-top: 0; }
     <div class="dl" id="toolDl">
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
-    <p style="margin-top:10px"><b>현재 버전 v1.7.1</b> <span class="sub2">· 2026-12-04 · 윈도우용 · 전사 · 도사</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.7.2</b> <span class="sub2">· 2026-12-04 · 윈도우용 · 전사 · 도사</span></p>
     <div class="alert" style="margin-top:12px">
       <b class="t">잘못 도는 스킬이 있으면 알려 주세요.</b>
       <p style="margin-top:4px">쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 설정에서 <b>익명 사용 통계 보내기</b>를 켜 두면 판정 성공 · 실패 횟수가 자동으로 모여 더 빨리 고칠 수 있습니다. 자세히 봐야 할 때는 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적 · 주술사용은 추후 업데이트 예정</b>입니다.</p>

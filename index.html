@@ -226,6 +226,46 @@ details.older { margin-top: 10px; border-top: 1px dashed var(--sheet-line); padd
 details.older > summary { cursor: pointer; color: var(--leaf); font-weight: 700; font-size: 0.92rem; }
 details.older > .ver:first-of-type { border-top: 0; }
 .warn { background: #fff6e5; border: 1px solid #e3b866; border-radius: 8px; padding: 12px 14px; font-size: 0.93rem; }
+/* ---- 2026-12-05 개편: 모바일 머리글 축소·가로 스크롤 메뉴·홈 요약 타일·바로 쓰는 도구·맨 위로 ---- */
+nav.main a.soon { opacity: .62; font-weight: 500; font-size: 0.92rem; }
+nav.main a.soon::after { content: "준비 중"; font-size: 0.62rem; margin-left: 5px; border: 1px solid rgba(255,230,170,.55); border-radius: 3px; padding: 0 4px; vertical-align: 1px; }
+nav.main .sep { width: 1px; background: rgba(255,220,140,.35); margin: 7px 4px; align-self: stretch; }
+.today { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.today .tile { display: grid; align-content: start; gap: 2px; background: #ecd29a; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 12px 14px; text-decoration: none; color: var(--ink); min-height: 86px; }
+.today a.tile:hover { background: #f1dba6; }
+.today .k { font-size: 0.8rem; color: var(--muted); }
+.today .v { font-size: 1.12rem; font-weight: 900; }
+.today .s { font-size: 0.86rem; color: var(--muted); }
+.today .evs { display: grid; gap: 3px; font-size: 0.9rem; margin-top: 2px; }
+.today .evs span { display: flex; justify-content: space-between; gap: 8px; }
+.today .evs small { color: var(--seal); font-weight: 700; white-space: nowrap; }
+.quick { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+.quick a { display: block; padding: 10px 12px; border: 1px solid var(--sheet-line); border-radius: 8px; background: #fff; text-decoration: none; color: var(--ink); }
+.quick a:hover { background: var(--pick); }
+.quick a b { display: block; font-size: 1rem; }
+.quick a span { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.feed .t { font-size: 1.02rem; }
+.chips.dates { margin-top: -4px; }
+.chips.dates .chip { padding: 3px 10px; font-size: 0.84rem; }
+.ytlink { display: inline-block; margin-top: 8px; font-weight: 700; }
+details.patch summary .cnt { color: var(--muted); font-weight: 500; }
+details.patch summary .tg { font-weight: 500; }
+.totop { position: fixed; right: 16px; bottom: 18px; z-index: 40; border: 2px solid var(--gold-dk); background: #f3e0b0; color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 700 0.85rem var(--font); box-shadow: 0 6px 16px rgba(0,0,0,.35); cursor: pointer; }
+.totop:hover { background: var(--pick); }
+@media (max-width: 680px) {
+  .hero .wrap { padding-top: 8px; padding-bottom: 8px; }
+  .hero .plate { padding: 10px 14px; gap: 12px; }
+  .hero .seal { width: 44px; height: 44px; font-size: 1.4rem; }
+  .hero h1 { font-size: 1.45rem; }
+  .hero .sub { display: none; }
+  .bar .wrap:first-child { padding-top: 8px; }
+  .badge { display: none; }
+  nav.main { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 2px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  nav.main::-webkit-scrollbar { display: none; }
+  nav.main a { white-space: nowrap; padding: 6px 12px; font-size: 0.96rem; }
+  nav.main .sep { margin: 7px 2px; }
+  .today .tile { min-height: 0; }
+}
 </style>
 </head>
 <body>
@@ -258,18 +298,19 @@ details.older > .ver:first-of-type { border-top: 0; }
     </div>
     <div class="wrap">
       <nav class="main" id="nav" aria-label="주 메뉴">
-        <a href="#home" data-v="home">서버 소개</a>
-        <a href="#maps" data-v="maps">지도</a>
-        <a href="#grounds" data-v="grounds">사냥터</a>
-        <a href="#items" data-v="items">아이템</a>
-        <a href="#magic" data-v="magic">마법</a>
-        <a href="#quests" data-v="quests">퀘스트</a>
-        <a href="#herb" data-v="herb">한약방</a>
-        <a href="#stat" data-v="stat">체마표</a>
-        <a href="#tools" data-v="tools">편의성 도구</a>
-        <a href="#events" data-v="events">이벤트</a>
-        <a href="#notice" data-v="notice">공지</a>
+        <a href="#home" data-v="home">홈</a>
         <a href="#patch" data-v="patch">패치노트</a>
+        <a href="#notice" data-v="notice">공지</a>
+        <a href="#events" data-v="events">이벤트</a>
+        <a href="#items" data-v="items">아이템</a>
+        <a href="#stat" data-v="stat">체마표</a>
+        <a href="#herb" data-v="herb">한약방</a>
+        <a href="#maps" data-v="maps">지도</a>
+        <a href="#tools" data-v="tools">편의성 도구</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a href="#grounds" data-v="grounds" class="soon">사냥터</a>
+        <a href="#magic" data-v="magic" class="soon">마법</a>
+        <a href="#quests" data-v="quests" class="soon">퀘스트</a>
       </nav>
     </div>
   </div>
@@ -283,14 +324,26 @@ details.older > .ver:first-of-type { border-top: 0; }
     <h2>신바람: 봉황 서버 정보</h2>
     <p class="lede">메이플스토리 월드의 바람의나라 봉황 서버입니다. 사냥터, 아이템, 마법, 퀘스트, 이벤트와 최근 패치를 한곳에 모았습니다.</p>
   </div>
-  <div class="now" aria-live="polite">
-    <strong id="nextTitle">다음 정기 일정</strong>
-    <span id="nextWhen"></span>
-    <span class="sub">한국 시간 기준</span>
+  <div class="today" aria-live="polite">
+    <a class="tile" href="#patch" id="homePatch"><span class="k">최신 패치</span><b class="v" id="hpDate"></b><span class="s" id="hpSum"></span></a>
+    <div class="tile"><span class="k">다음 정기 일정</span><b class="v" id="nextTitle"></b><span class="s"><span id="nextWhen"></span> · 한국 시간</span></div>
+    <a class="tile" href="#events"><span class="k">진행 중 이벤트</span><span class="evs" id="homeEvents"></span></a>
   </div>
   <div>
-    <h3 style="margin-bottom:8px">최근 소식</h3>
+    <h3 style="margin-bottom:8px">바로 쓰는 도구</h3>
+    <div class="quick">
+      <a href="#tools"><b>쿨타임 바</b><span>스킬 쿨타임·경험치 계산 프로그램 받기</span></a>
+      <a href="#stat"><b>체마 계산기</b><span>지금 값 → 목표 값에 드는 경험치</span></a>
+      <a href="#items" data-pane="sim"><b>강화 시뮬레이션</b><span>무기 강화 확률·금전 계산</span></a>
+      <a href="#herb"><b>한약방</b><span>약재·침통·승급 한눈에</span></a>
+      <a href="#maps"><b>지도</b><span>성·사냥터 지도와 NPC 위치</span></a>
+      <a href="#items"><b>아이템 도감</b><span>무기·방어구 능력치 검색</span></a>
+    </div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:8px">최근 소식 <span class="sub2">· 패치노트에서 뽑은 최근 8건</span></h3>
     <div class="feed" id="feed"></div>
+    <p style="margin-top:8px"><a href="#patch">패치노트 전체 보기 ›</a></p>
   </div>
   <div class="grid g2">
     <div class="panel">
@@ -1022,6 +1075,7 @@ details.older > .ver:first-of-type { border-top: 0; }
     <p class="lede">2026년 11월~12월 패치 요약입니다.</p>
   </div>
   <div class="chips" id="c-patch" role="group" aria-label="분류"></div>
+  <div class="chips dates" id="c-pdate" role="group" aria-label="날짜로 가기"></div>
   <div style="display:grid;gap:10px" id="pList"></div>
   <div style="margin-top:8px">
     <h3>패치 예고</h3>
@@ -1032,11 +1086,13 @@ details.older > .ver:first-of-type { border-top: 0; }
 
 <p class="src" style="text-align:center;margin:28px 0 0">방문 수를 세기 위해 브라우저에 무작위 번호 하나만 저장합니다. 이름·IP 같은 개인 정보는 모으지 않습니다.</p>
 </main>
+<button type="button" id="totop" class="totop" aria-label="맨 위로" hidden>▲ 맨 위로</button>
 
 <script>
 /* ---------- 데이터 ---------- */
 
 var NOTICES = [
+  { d: "12월 5일", tag: "영상", title: "남북무한대전 개편 적용 · 소개 영상", text: "12월 5일부터 개편된 남북무한대전이 진행됩니다. 바뀐 규칙은 패치노트 12월 3일과 이벤트 탭의 「남북 무한대전」을 보세요. 소개 영상 「남북무한대전 개편, 정글 추가」가 공식 유튜브 채널에 올라왔습니다.", yt: "De-v3VNdXXI" },
   { d: "12월 2일", tag: "점검", title: "12월 3일 정기 점검 (오전 8시~10시)", text: "12월 3일 메이플스토리 월드 정기 점검이 오전 8시부터 10시까지 있었고, 오전 7시 45분부터 리붓이 함께 진행되었습니다. 점검 동안 반영된 내용은 패치노트 탭의 12월 3일을 보세요." },
   { d: "11월 29일", tag: "보상", title: "한약방 패치 시세 변동 사과와 보상 안내", text: "한약방 패치의 부수효과를 충분히 고려하지 못했다며 운영팀이 사과했습니다. 빙심옥, 도화향낭, 반도옥패 시세 변동으로 손해를 본 98명에게 포인트 전표로 보상합니다. 계산 방식은 (패치 이전 평균 시세)-(패치 이후 평균 시세)의 차액을 포인트 전표로 바꾼 것이며, 최소 3,800장에서 최대 19,078장입니다. 당시 떨어진 거래소 판매와 정당한 값을 받은 교환만 대상이고, 외부 현금거래나 타계정으로 아이템만 넘긴 경우, 싸게 사서 시세차익으로 되판 경우, 실수로 싸게 올라온 물건(21만전)을 사서 되판(210만전) 경우는 제외됩니다. 11월 30일 패치노트에 따라 대상자에게는 전표가 모두 지급되었고, 전표 상점의 월드 보상에서 받으면 됩니다. 앞으로 예정된 5차 승급 전용 사냥터, 낚시터, 6차 승급 콘텐츠는 출시를 서두르지 않고 더 신중히 준비하겠다고 밝혔습니다." },
   { d: "11월 10일", tag: "이벤트", title: "혼례복 대여 이벤트 시작 (11/10~12/9)", text: "부여예식장에서 혼례복 짓기를 시작한 부부에게 7일간 입는 대여 혼례복을 줍니다. 레벨 제한 없음, 무장 -25, 교환 불가. 같은 날 「5차 승급 전체 마법 개편」 영상도 공개되었습니다." },
@@ -1109,7 +1165,7 @@ var EVENTS = [
   { n: "혼례복 대여", c: "기간한정", yt: { id: "LFhG3JVVbO8", title: "바람의나라 봉황: 전통 혼례식 + 혼례복 이벤트", img: "icons/yt_wedding.jpg" }, from: "2026-11-10", to: "2026-12-09", t: "부여예식장에서 혼례복 짓기를 시작한 부부에게 7일 동안 입을 수 있는 이벤트 혼례복을 줍니다. 대여 혼례복은 레벨 제한이 없고 무장 -25이며 교환할 수 없습니다. 7일간 혼례복 짓기를 완성하면 교환 가능하고 외형 추출이 가능한 무제한 활옷과 관복을 받습니다.", d: "11/10~12/9" },
   { n: "새 옷 짓기", c: "기간한정", from: "2026-11-07", to: "2026-11-20", t: "비단실이 11월 20일까지 나오고 보상은 11월 27일까지 받을 수 있었습니다. 레벨에 맞는 몬스터를 잡으면 비단실이 나오고(평일 4%, 주말 6%, 최대 60개 소지), 주막 주모 7곳의 「새 옷 짓기」 메뉴에서 도장 보상을 받았습니다. 비단실 30개는 복주머니 1개로 바꿨습니다(하루 2번).", d: "11/7~11/20" },
   { n: "공성전", c: "PvP", t: "점수제 승리 규칙입니다. 옥좌 자리 점유 시간과 팀의 킬을 합산하고, 지급되는 공성 자금이 3배입니다. 직업별 새 마법으로 대인전이 더 다양해졌습니다.", d: "목·금·토·일 21:00" },
-  { n: "남북 무한대전", c: "PvP", t: "정기 진행되는 대규모 PvP입니다. 12월 3일 개편으로 한 판이 20분이 되었고, 선봉장·수문장·대장을 차례로 쓰러뜨리거나(대장을 잡으면 완승) 20분 뒤 점수가 높은 편이 이깁니다. 자세한 규칙은 패치노트 12월 3일을 보세요. 남북무한승리패로 빙룡검, 쌍극천창, 도룡보도, 만년한철검, 남만곤봉, 엽전추봉, 자원추봉, 태극곤봉을 교환합니다.", d: "토·일 16:00" },
+  { n: "남북 무한대전", c: "PvP", yt: { id: "De-v3VNdXXI", title: "바람의나라 봉황: 남북무한대전 개편, 정글 추가" }, t: "정기 진행되는 대규모 PvP입니다. 12월 5일부터 개편이 적용되어 한 판이 20분이 되었고, 선봉장·수문장·대장을 차례로 쓰러뜨리거나(대장을 잡으면 완승) 20분 뒤 점수가 높은 편이 이깁니다. 자세한 규칙은 패치노트 12월 3일을 보세요. 남북무한승리패로 빙룡검, 쌍극천창, 도룡보도, 만년한철검, 남만곤봉, 엽전추봉, 자원추봉, 태극곤봉을 교환합니다.", d: "토·일 16:00" },
   { n: "깃털 모으기", c: "일일", t: "캐릭터마다 그날 학의깃털 20개를 모으면 공진단 2개를 받습니다. 계정 단위에서 캐릭터 단위로 바뀌었습니다.", d: "매일" },
   { n: "오로라상자", c: "보상", t: "무기 또는 약방칼을 직접 9강으로 만든 캐릭터가 받습니다. 주모 「계정 보관함」에 맡기면 같은 계정의 다른 캐릭터가 꺼낼 수 있습니다(11/29). 이전에 직접 9강을 만든 적이 있는 캐릭터도 도호귀인의집이나 부여영혼사의 백룡장에게 받을 수 있습니다. 교환, 거래소 판매, 계정 간 이동은 안 됩니다.", d: "상시" }
 ];
@@ -1162,6 +1218,14 @@ var ITEMS = [
 ];
 
 var PATCHES = [
+  { d: "12월 5일", iso: "2026-12-05", items: [
+    ["사냥터", "도화촌 1~20지: 도화촌 사냥터가 1~10지에서 1~20지로 늘었습니다. 11~20지에 도화림·도원정·도원계곡·남천문·반도원이 새로 생기고, 사냥터 입구의 지 선택창에서 고릅니다. 11~20지의 도원정·남천문에도 도원시녀·성황할머니·영혼사·남천문수문장이 있습니다."],
+    ["직업", "주술사 「화룡업화'진」: 범위가 상하좌우와 네 대각선, 모두 8방향으로 바뀌었습니다. 피해량과 딜레이는 그대로입니다."],
+    ["콘텐츠", "5차 승급 「신수의 방」 입장 규칙: 석상 앞 그룹원이 모두 동의해야 들어갑니다. 한 명이라도 「아니오」를 누르거나 창을 닫거나 15초 안에 대답하지 않으면 아무도 들어가지 않고 입장료도 나가지 않습니다. 들어갈 수 없는 그룹원이 있으면 방을 열지 않고 그룹장에게는 이름을, 본인에게는 이유(쓰러짐, 다른 대화·거래 중, 소지품 빈칸 없음 등)를 알려 줍니다. 그룹장을 포함해 6명을 넘으면 열리지 않습니다."],
+    ["콘텐츠", "보스토벌 신청: 다른 채널에서 오늘 이미 그 우두머리를 잡은 사람이 그룹에 있으면 「오늘 이미 그 우두머리를 쓰러뜨린 사람이 있소」 안내가 나오고 신청이 되지 않습니다. (전에는 입장하자마자 그 사람이 튕기고 그룹장의 참가비만 빠졌습니다)"],
+    ["시스템", "탭 테마: 테두리가 캐릭터를 가리지 않게 기본 두께를 5도트에서 4도트로 얇게 바꿨습니다. Shift+V 창의 「TAB」 탭에서 「굵게」를 켜면 예전 두께로 볼 수 있습니다."],
+    ["시스템", "외형추출비서 창의 「바꿀 장비」를 「적용할 장비」로 바꿨습니다."],
+  ] },
   { d: "12월 4일", iso: "2026-12-04", items: [
     ["직업", "4차·5차 마법 교체: 이미 승급한 캐릭터는 접속할 때 무료로 한 번 바뀌고, 마법 칸·남은 딜레이·프리셋·연계 동작은 그대로 이어집니다. 전사 4차 포효검황 → 「포효검황'극」(거리에 따라 피해가 줄지 않고 화면 안의 적 모두에게 현재 체력만큼 피해, 화면 네 모서리 칸 제외). 도적 4차 이기어검'진 → 「이기어검'극」(피해 계수 0.5 → 0.75). 주술사 4차 지폭지술 → 「지폭지술'진」(마력 계수 1.5 → 1.8). 주술사 5차 빙정쇄 → 「화룡업화'진」. 도사 4차 파력무참 → 「파력무참'극」(내 회복 마법의 힐격이 터질 때마다 남은 딜레이가 1초씩 줄어듦, 최소 80초)."],
     ["직업", "새 마법: 도적 4차 「비도낙하」는 나를 중심으로 7×7 범위의 적에게 현재 체력 + 마력(최대 2만)만큼 피해를 줍니다(체력 40%, 마력 120, 딜레이 45초). 주술사 4차 「화룡업화」는 상하좌우 7칸의 몬스터에게 마력에 비례한 피해를 주고 불씨를 4초 남기며, 불씨가 남은 몬스터를 내 공격 마법으로 맞히면 같은 피해가 한 번 더 들어갑니다(마력 100을 남기고 모두 사용, 딜레이 60초). 주술사 5차 「화룡업화'진」은 화룡업화 범위에 15×15 테두리까지 더해 80칸을 태웁니다. 화령술'첨으로 앞뒤좌우 몬스터를 셋 이상 맞히면 화룡업화·화룡업화'진 딜레이도 1초씩 줄어듭니다. 이미 승급한 캐릭터는 천상계 수호천녀 「승급마법」에서 경험치 1억에 배웁니다."],
@@ -1317,7 +1381,8 @@ function route() {
   if (VIEWS.indexOf(h) < 0) h = "home";
   VIEWS.forEach(function (v) { $("v-" + v).classList.toggle("on", v === h); });
   document.querySelectorAll("#nav a").forEach(function (a) {
-    if (a.dataset.v === h) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (a.dataset.v === h) { a.setAttribute("aria-current", "page"); if (a.scrollIntoView && window.innerWidth <= 680) a.scrollIntoView({ inline: "center", block: "nearest" }); }
+    else a.removeAttribute("aria-current");
   });
   window.scrollTo(0, 0);
   if (h === "patch" && window.__pFocus) focusPatch();
@@ -1445,12 +1510,13 @@ function renderAny(id) {
   if (id === "dex") renderDex();
   if (id === "items") renderTable("items", ITEMS, function (r) { return r.c; }, function (r) { return rowOf(r, r.c); });
   if (id === "quests") renderTable("quests", QUESTS, function (r) { return r.c; }, function (r) { return rowOf(r, Q_LABEL[r.c]); });
-  if (id === "events") renderTable("events", EVENTS, function (r) { return r.c; }, function (r) {
+  if (id === "events") renderTable("events", eventsSorted(), function (r) { return r.c; }, function (r) {
     var tr = rowOf(r, r.c === "기간한정" ? "기간 한정" : r.c);
     if (r.from) {
       var today = kstNow().toISOString().slice(0, 10);
       var st = today < r.from ? "예정" : (today > r.to ? "종료" : "진행 중");
-      var tag = el("span", st === "진행 중" ? "tg red" : "tg", st);
+      if (st === "진행 중") { var dl = daysLeft(r.to); st = dl === 0 ? "오늘까지" : "진행 중 · D-" + dl; }
+      var tag = el("span", st.indexOf("종료") < 0 && st.indexOf("예정") < 0 ? "tg red" : "tg", st);
       tr.firstChild.insertBefore(tag, tr.firstChild.firstChild);
       tr.firstChild.insertBefore(document.createTextNode(" "), tag.nextSibling);
     }
@@ -1458,11 +1524,12 @@ function renderAny(id) {
       var url = r.yt.id === "azW5k4Rlzko" ? "https://youtu.be/azW5k4Rlzko?si=39va8ENGW1a-lYzp" : "https://www.youtube.com/watch?v=" + r.yt.id;
       var a = el("a"); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
       a.style.cssText = "display:block;margin-top:10px;max-width:320px;border:1px solid var(--sheet-line);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;background:#fff";
-      var im = el("img"); im.src = r.yt.img; im.alt = r.yt.title; im.style.cssText = "display:block;width:100%;height:auto";
+      var im = null;
+      if (r.yt.img) { im = el("img"); im.src = r.yt.img; im.alt = r.yt.title; im.style.cssText = "display:block;width:100%;height:auto"; }
       var cap = el("div"); cap.style.cssText = "padding:8px 10px;font-size:0.88rem";
       var t1 = el("b", null, "▶ " + r.yt.title); t1.style.display = "block";
       var t2 = el("span", null, "신바람: 봉황 공식 채널 · " + url.replace("https://", "")); t2.style.cssText = "display:block;margin-top:3px;color:#59705e;word-break:break-all;font-size:0.8rem";
-      cap.appendChild(t1); cap.appendChild(t2); a.appendChild(im); a.appendChild(cap);
+      cap.appendChild(t1); cap.appendChild(t2); if (im) a.appendChild(im); a.appendChild(cap);
       tr.children[2].appendChild(a);
     }
     return tr;
@@ -1519,10 +1586,15 @@ function renderPatches() {
     var rows = p.items.filter(function (r) { return pCat === "all" || r[0] === pCat; });
     if (!rows.length) return;
     var d = el("details", "patch");
-    if (idx === 0 || pCat !== "all") d.open = true;
+    d.id = "pd-" + p.iso;
+    if (idx < 2 || pCat !== "all") d.open = true;
     var s = el("summary");
     s.appendChild(el("span", "d", p.d));
-    s.appendChild(el("span", null, rows.length + "건"));
+    s.appendChild(el("span", "cnt", rows.length + "건"));
+    if (pCat === "all") {                                   // 어떤 분류가 들었는지 한눈에
+      var cats = []; rows.forEach(function (r) { if (cats.indexOf(r[0]) < 0) cats.push(r[0]); });
+      cats.forEach(function (c) { s.appendChild(el("span", "tg", c)); });
+    }
     d.appendChild(s);
     var ul = el("ul", "plain");
     rows.forEach(function (r) {
@@ -1537,11 +1609,54 @@ function renderPatches() {
   });
   if (!box.children.length) box.appendChild(el("p", "empty", "이 분류의 패치가 없습니다."));
 }
+function renderPatchDates() {                              // 날짜 단추: 누르면 그 날짜를 펼치고 그 자리로
+  var box = $("c-pdate"); if (!box) return;
+  PATCHES.forEach(function (p) {
+    var b = el("button", "chip", p.d);
+    b.type = "button";
+    b.addEventListener("click", function () {
+      var d = $("pd-" + p.iso); if (!d) return;
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    box.appendChild(b);
+  });
+}
+function eventsSorted() {                                 // 진행 중 → 예정 → 상시 → 끝난 순서
+  var today = kstNow().toISOString().slice(0, 10);
+  function rank(r) { if (!r.from) return 2; if (today < r.from) return 1; if (today > r.to) return 3; return 0; }
+  return EVENTS.map(function (r, i) { return { r: r, i: i }; })
+    .sort(function (a, b) { return rank(a.r) - rank(b.r) || a.i - b.i; })
+    .map(function (x) { return x.r; });
+}
+function daysLeft(to) {
+  var today = kstNow(); var t0 = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(to); if (!m) return null;
+  return Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - t0) / 86400000);
+}
+function renderHomeToday() {
+  var p = PATCHES[0];
+  if (p && $("hpDate")) {
+    $("hpDate").textContent = p.d + " 패치 · " + p.items.length + "건";
+    var cats = []; p.items.forEach(function (r) { if (cats.indexOf(r[0]) < 0) cats.push(r[0]); });
+    $("hpSum").textContent = cats.join(" · ") + " › 자세히";
+  }
+  var box = $("homeEvents"); if (!box) return;
+  var today = kstNow().toISOString().slice(0, 10), n = 0;
+  EVENTS.forEach(function (e) {
+    if (!e.from || today < e.from || today > e.to) return;
+    var dl = daysLeft(e.to);
+    var row = el("span"); row.appendChild(el("span", null, e.n));
+    row.appendChild(el("small", null, dl === 0 ? "오늘까지" : "D-" + dl + " · " + e.to.slice(5).replace("-", "/") + "까지"));
+    box.appendChild(row); n++;
+  });
+  if (!n) box.appendChild(el("span", null, "진행 중인 기간 한정 이벤트가 없습니다"));
+}
 function renderFeed() {
   var box = $("feed");
   var rows = [];
   PATCHES.forEach(function (p) { p.items.forEach(function (r, i) { rows.push({ tag: r[0], text: r[1], iso: p.iso, id: "p-" + p.iso + "-" + i }); }); });
-  rows.slice(0, 10).forEach(function (r) {
+  rows.slice(0, 8).forEach(function (r) {
     var h = feedHead(r.text);
     var a = el("a");
     a.href = "#patch";
@@ -1591,6 +1706,7 @@ function renderNotices(tag) {
     s.appendChild(el("span", null, n.title));
     d.appendChild(s);
     d.appendChild(el("p", null, n.text));
+    if (n.yt) { var y = el("a", "ytlink", "▶ 영상 보기 (유튜브)"); y.href = "https://www.youtube.com/watch?v=" + n.yt; y.target = "_blank"; y.rel = "noopener noreferrer"; d.appendChild(y); }
     box.appendChild(d);
   });
   if (!box.children.length) box.appendChild(el("p", "empty", "이 분류의 공지가 없습니다."));
@@ -1642,7 +1758,7 @@ function nextEvent() {
   var diff = best.t.getTime() - now.getTime();
   var hh = Math.floor(diff / 3600000), mm = Math.floor((diff % 3600000) / 60000);
   var days = ["일","월","화","수","목","금","토"];
-  $("nextTitle").textContent = "다음 정기 일정: " + best.name;
+  $("nextTitle").textContent = best.name;
   $("nextWhen").textContent = (best.t.getUTCMonth() + 1) + "월 " + best.t.getUTCDate() + "일(" + days[best.t.getUTCDay()] + ") " +
     ("0" + best.t.getUTCHours()).slice(-2) + ":00, " + (hh >= 24 ? Math.floor(hh / 24) + "일 " + (hh % 24) : hh) + "시간 " + mm + "분 뒤";
 }
@@ -1791,6 +1907,19 @@ renderDday();
 nextEvent();
 setInterval(nextEvent, 60000);
 renderFeed();
+renderHomeToday();
+renderPatchDates();
+document.querySelectorAll(".quick a[data-pane]").forEach(function (a) {   // 홈 「강화 시뮬레이션」 → 아이템 탭의 그 보기로
+  a.addEventListener("click", function () {
+    var b = document.querySelector('#c-pane .chip[data-pane="' + a.dataset.pane + '"]');
+    if (b) setTimeout(function () { b.click(); }, 0);
+  });
+});
+(function () {                                             // 맨 위로 단추: 한 화면 넘게 내려가면 보임
+  var b = $("totop"); if (!b) return;
+  window.addEventListener("scroll", function () { b.hidden = window.scrollY < 600; }, { passive: true });
+  b.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
 renderChain();
 renderHomeNotice();
 renderPreviews();

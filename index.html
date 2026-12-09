@@ -1272,6 +1272,8 @@ function $(id) { return document.getElementById(id); }
 var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch"];
 function route() {
   var h = (location.hash || "#home").slice(1);
+  var toGuide = h === "guide";                         // #guide: 쿨타임 바 「처음 설정, 그림으로 따라 하기」로 바로 감 (프로그램 안의 안내 링크)
+  if (toGuide) h = "tools";
   if (VIEWS.indexOf(h) < 0) h = "home";
   VIEWS.forEach(function (v) { $("v-" + v).classList.toggle("on", v === h); });
   document.querySelectorAll("#nav a").forEach(function (a) {
@@ -1279,6 +1281,7 @@ function route() {
     else a.removeAttribute("aria-current");
   });
   window.scrollTo(0, 0);
+  if (toGuide && $("guide-first")) $("guide-first").scrollIntoView();
   if (h === "patch" && window.__pFocus) focusPatch();
 }
 window.addEventListener("hashchange", route);

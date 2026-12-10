@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>봉황도구</title>
+<link rel="icon" type="image/png" href="ui/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
@@ -272,13 +273,93 @@ details.patch summary .tg { font-weight: 500; }
 .gstep img { display: block; max-width: 100%; height: auto; border: 3px double var(--gold-dk); border-radius: 6px; background: #1d1209; }
 .gstep p { margin: 8px 0 0; max-width: 80ch; }
 .gopt { font-weight: normal; font-size: 0.88rem; color: #6b4a2a; }
+
+/* ---- 2026-12-10 개편: 쿨타임기 설정창과 같은 결 — 원작 OPTION 창의 나무 봉 · 양피지 · 모서리 소용돌이 · 나무 단추 · 두루마리 (ui/ 그림) ---- */
+:root { --ink: #33150a; --ink-title: #3a0e04; --ink-sub: #5c280c; --muted: #6a4420; --leaf: #7e2410; --sheet-line: #a9742e;
+  --parch: url(ui/parch.jpg); --rod: url(ui/rod.png); --wood: url(ui/wood.png); }
+body { background:
+    repeating-linear-gradient(45deg, rgba(255, 200, 120, 0.03) 0 2px, transparent 2px 7px),
+    radial-gradient(ellipse at 50% -10%, #4a2410 0, #2a1208 50%, #150a05 100%) fixed;
+  background-color: #1c0d06; }
+
+/* 배너: 두루마리 한 장 (위아래 나무 봉 + 양피지 + 네 모서리 소용돌이 + 원작 봉황) */
+.hero { background: none; border-bottom: 0; }
+.hero .wrap { padding-top: 20px; padding-bottom: 18px; }
+.hero .plate { gap: 20px; margin: 0 12px; padding: 20px 76px; border: 0; border-radius: 0;
+  background:
+    url(ui/corner_tl.png) left top / 62px no-repeat, url(ui/corner_tr.png) right top / 62px no-repeat,
+    url(ui/corner_bl.png) left bottom / 62px no-repeat, url(ui/corner_br.png) right bottom / 62px no-repeat,
+    var(--parch);
+  box-shadow: inset 0 0 26px rgba(122, 54, 8, .55), 0 10px 24px rgba(0, 0, 0, .5); }
+.hero .plate::before, .hero .plate::after { left: -12px; right: -12px; width: auto; height: 14px; border: 0; background: var(--rod) left center / auto 100% repeat-x; box-shadow: 0 3px 6px rgba(0, 0, 0, .45); }
+.hero .plate::before { top: -7px; bottom: auto; }
+.hero .plate::after { top: auto; bottom: -7px; }
+.hero .phx { flex: none; width: 88px; height: 105px; filter: drop-shadow(0 3px 3px rgba(60, 20, 0, .45)); }
+.hero h1 { color: var(--ink-title); text-shadow: 0 1px 0 rgba(255, 226, 160, .7); letter-spacing: 0.06em; }
+.hero .sub { color: var(--ink-sub); font-weight: 500; }
+.hero .orn { color: var(--ink-sub); }
+.hero .orn i { background: linear-gradient(90deg, transparent, var(--ink-sub)); }
+
+/* 머리글: 어두운 나무 판 + 아래 나무 봉, 지금 메뉴는 두루마리 단추 */
+.bar { position: relative; background: linear-gradient(180deg, #5a2c14 0, #3c1b0b 58%, #2a1208 100%); border-bottom: 0; box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
+.bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 12px; background: var(--rod) left center / auto 100% repeat-x; pointer-events: none; }
+.logo { color: #ffe682; text-shadow: 1px 1px 0 #1e0a03; }
+.logo .mark { width: 36px; height: 36px; background: none; border: 0; border-radius: 0; }
+.logo .mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+nav.main { padding-bottom: 12px; column-gap: 10px; }
+nav.main a { position: relative; z-index: 0; color: #f6dca0; padding: 6px 10px; }
+nav.main a:hover { background: none; color: #fff3c8; }
+nav.main a[aria-current="page"] { color: var(--ink-title); background: none; box-shadow: none; }
+nav.main a[aria-current="page"]::before { content: ""; position: absolute; z-index: -1; inset: 0 -12px; border: solid transparent; border-width: 0 30px; border-image: url(ui/scroll.png) 0 40 fill / 0 30px / 0 stretch; }
+nav.main a.soon::after { border-color: rgba(246, 220, 160, .5); }
+
+/* 본문: 두루마리 (위 나무 봉 + 양피지 + 위쪽 모서리 소용돌이 + 그을린 가장자리) */
+main.sheet { position: relative; margin-top: 28px; margin-bottom: 34px; border: 0; border-radius: 0; padding: 62px 26px 58px;
+  background:
+    url(ui/corner_tl.png) left top / 58px no-repeat, url(ui/corner_tr.png) right top / 58px no-repeat,
+    url(ui/corner_bl.png) left bottom / 58px no-repeat, url(ui/corner_br.png) right bottom / 58px no-repeat,
+    linear-gradient(rgba(255, 238, 196, .3), rgba(255, 238, 196, .3)), var(--parch);
+  box-shadow: inset 0 0 64px rgba(122, 54, 8, .5), 0 12px 34px rgba(0, 0, 0, .55); }
+main.sheet::before, main.sheet::after { content: ""; position: absolute; left: -12px; right: -12px; height: 16px; background: var(--rod) left center / auto 100% repeat-x; box-shadow: 0 3px 6px rgba(0, 0, 0, .45); }
+main.sheet::before { top: -8px; }
+main.sheet::after { bottom: -8px; }
+h2 { color: var(--ink-title); text-shadow: 0 1px 0 rgba(255, 226, 160, .6); }
+
+/* 양피지 무늬가 비치는 칸 */
+.panel, .feed, .fact { background: rgba(255, 244, 212, .6); }
+.today .tile, .now { background: rgba(240, 204, 132, .55); }
+.today a.tile:hover, .feed a:hover { background: rgba(255, 232, 170, .75); }
+.quick a, .links a, details.patch { background: rgba(255, 250, 234, .74); }
+.quick a:hover, .links a:hover { background: var(--pick); }
+th, .tbl th { background: rgba(190, 132, 52, .3); color: var(--ink-sub); }
+tbody tr:hover { background: rgba(255, 236, 180, .6); }
+.st-t tr.eok { background: rgba(255, 246, 220, .5); }
+.chip { background: rgba(255, 242, 206, .72); }
+
+/* 나무 단추 (원작 OK 단추) */
+.dl a, .chip[aria-pressed="true"], .totop { background: #6a3212 var(--wood) left top / auto 100% repeat-x; border: 1px solid #2e1206; border-radius: 3px; color: #ffe682; font-weight: 700;
+  text-shadow: 1px 1px 0 #280e04; box-shadow: inset 0 1px 0 rgba(255, 214, 150, .45), 0 2px 5px rgba(0, 0, 0, .35); }
+.dl a { padding: 9px 18px; }
+.dl a.sub { color: #f3d9a0; filter: saturate(.7); }
+.dl a:hover, .totop:hover, .chip[aria-pressed="true"]:hover { filter: brightness(1.12); background-color: #6a3212; }
+.totop { padding: 8px 14px; }
+footer.foot { position: relative; background: #24100a; border-top: 0; margin-top: 0; }
+footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px; background: var(--rod) left center / auto 100% repeat-x; }
+
+@media (max-width: 680px) {
+  .hero .wrap { padding-top: 14px; padding-bottom: 12px; }
+  .hero .plate { margin: 0 6px; padding: 12px 44px; gap: 12px; background-size: 40px, 40px, 40px, 40px, auto; }
+  .hero .phx { width: 50px; height: 60px; }
+  main.sheet { margin-top: 20px; padding: 44px 12px 32px; background-size: 40px, 40px, 40px, 40px, auto, auto; }
+  nav.main { padding: 2px 12px 10px; }
+}
 </style>
 </head>
 <body>
 <div class="hero" role="banner">
   <div class="wrap">
     <div class="plate">
-      <div class="seal" aria-hidden="true">鳳</div>
+      <img class="phx" src="ui/phoenix.png" width="88" height="105" alt="" aria-hidden="true">
       <div>
         <h1>봉황도구</h1>
         <p class="sub">신바람의나라 · 봉황 서버 정보와 편의 도구</p>
@@ -291,9 +372,7 @@ details.patch summary .tg { font-weight: 500; }
   <div class="bar">
     <div class="wrap">
       <a class="logo" href="#home" aria-label="봉황도구 홈">
-        <span class="mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4a1409" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 8-5 10-10 1 3 3 4 6 4-1-5-4-9-9-11-1 4-3 6-7 7 0 4 0 7 0 10z"/></svg>
-        </span>봉황도구
+        <span class="mark" aria-hidden="true"><img src="ui/favicon.png" width="36" height="36" alt=""></span>봉황도구
       </a>
       <div class="badge">정식 오픈 <b id="dday">D+0</b></div>
       <div class="searchbox">

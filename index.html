@@ -662,7 +662,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   </div>
 
   <div class="panel" id="cdlog">
-    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.8 (2026-12-10)</span></h3>
+    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.9 (2026-12-10)</span></h3>
     <div class="chips" id="c-cdlog" role="group" aria-label="직업별 업데이트 내역" style="margin-top:8px">
       <button type="button" class="chip" data-j="all" aria-pressed="true">공통</button>
       <button type="button" class="chip" data-j="war" aria-pressed="false">전사</button>
@@ -677,7 +677,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
           <li><b>게임 쿨타임 패널로 맞추기</b>: 게임 화면 왼쪽 위 패널의 쿨타임 줄을 읽어 바를 맞춥니다. <b>v1.9.6부터 처음부터 켜져 있습니다</b>(설정 → 쿨타임 판정에서 끌 수 있음). 게임 설정에서 「마법 쿨타임 표시」와 「쿨타임 끝 알림」의 표시를 켜 주세요. 게임 창 높이가 1080이 아니면 패널은 읽지 않고 전처럼 키 · 메시지 창으로 계산합니다.</li>
           <li>패널의 초와 「N초 후에 쓸 수 있습니다」 숫자를 더 정확하게 읽고, 경험치 바가 몰이 사냥에서 통이 넘어간 것을 놓치던 문제를 고쳤습니다(v1.9.6).</li>
           <li>설정창을 <b>원작 OPTION 창 모양</b>으로 바꾸고, 봉황 그림을 원작 봉황의기원의 봉황으로 바꿨습니다(v1.9.7).</li>
-          <li><b>주술사</b>는 게임 쿨타임 패널을 먼저 믿고 계속 맞춥니다. 여러 키를 빠르게 같이 누를 때 쿨타임이 되돌려지거나 줄어들던 문제를 고쳤고, 노도성황은 일반 스킬 칸으로 옮겼습니다(v1.9.8).</li>
+          <li><b>주술사</b>는 게임 쿨타임 패널을 먼저 믿고 계속 맞춥니다. 여러 키를 빠르게 같이 누를 때 쿨타임이 되돌려지거나 줄어들던 문제를 고쳤고, 노도성황 · 마기지체는 필살기에서 뺐습니다. 패널은 0.1초마다 읽어 쿨타임 감소로 남은 시간이 바뀌면 바로 따라갑니다(v1.9.8~1.9.9).</li>
           <li>전사 스킬 아이콘을 <b>새 픽셀아트 그림</b>으로 바꿨습니다(설정 → 화면 · 모양에서 끌 수 있음).</li>
           <li>처음 받은 분은 실행이 안 되던 문제와, 게임에 들어와도 바가 안 보이던 문제를 고쳤습니다.</li>
         </ul>
@@ -805,7 +805,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
     <p style="margin-top:8px">처음 쓰신다면 → <a href="#tools" onclick="document.getElementById('guide-first').scrollIntoView({behavior:'smooth'});return false;"><b>처음 설정, 그림으로 따라 하기</b></a> (7단계)</p>
-    <p style="margin-top:10px"><b>현재 버전 v1.9.8</b> <span class="sub2">· 2026-12-10 · 윈도우용 · 전사 · 도사 · 주술사</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.9.9</b> <span class="sub2">· 2026-12-10 · 윈도우용 · 전사 · 도사 · 주술사</span></p>
     <div class="alert" style="margin-top:12px">
       <b class="t">잘못 도는 스킬이 있으면 알려 주세요.</b>
       <p style="margin-top:4px">쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 설정에서 <b>익명 사용 통계 보내기</b>를 켜 두면 판정 성공 · 실패 횟수가 자동으로 모여 더 빨리 고칠 수 있습니다. 자세히 봐야 할 때는 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적용은 추후 업데이트 예정</b>입니다.</p>

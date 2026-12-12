@@ -662,7 +662,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   </div>
 
   <div class="panel" id="cdlog">
-    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.14 (2026-12-12)</span></h3>
+    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.15 (2026-12-12)</span></h3>
     <div class="chips" id="c-cdlog" role="group" aria-label="직업별 업데이트 내역" style="margin-top:8px">
       <button type="button" class="chip" data-j="all" aria-pressed="true">공통</button>
       <button type="button" class="chip" data-j="war" aria-pressed="false">전사</button>
@@ -679,7 +679,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
           <li>설정창을 <b>원작 OPTION 창 모양</b>으로 바꾸고, 봉황 그림을 원작 봉황의기원의 봉황으로 바꿨습니다(v1.9.7).</li>
           <li><b>주술사</b>는 게임 쿨타임 패널을 먼저 믿고 계속 맞춥니다. 여러 키를 빠르게 같이 누를 때 쿨타임이 되돌려지거나 줄어들던 문제를 고쳤고, 노도성황 · 마기지체는 필살기에서 뺐습니다. 패널은 0.1초마다 읽어 쿨타임 감소로 남은 시간이 바뀌면 바로 따라가고, 패널이 읽히는 동안에는 메시지 창 글을 쓰지 않습니다. 도사의 파력무참'극 · 백호의희원 · 귀염추혼소도 같은 방식으로 빠르게 따라갑니다. 게임에서 패널 글자색을 바꿔 쓰거나 맵이 달라도 패널을 읽고, 누르는 순간 바가 시작됩니다. 마기지체처럼 쿨타임이 빨리 줄어드는 스킬도 바로 따라갑니다(v1.9.8~1.9.13).</li>
           <li>게임 쿨타임 표시창의 <b>크기(50~150%)를 바꿨거나 게임 창 크기가 달라도</b> 패널을 읽습니다. 읽을 수 없는 크기면 바 아래에 어떤 크기로 바꾸면 되는지 알려 줍니다. 백호의희원'첨은 필살기 칸에서 뺐고, 「한 줄로」 배치에서 필살기 · 버프 따로 보기를 꺼도 따로 나오던 문제를 고쳤습니다(v1.9.14).</li>
-          <li>전사 스킬 아이콘을 <b>새 픽셀아트 그림</b>으로 바꿨습니다(설정 → 화면 · 모양에서 끌 수 있음).</li>
+          <li>전사 스킬 아이콘을 <b>새 픽셀아트 그림</b>으로 바꿨고, 도사도 18종까지 바꿨습니다(v1.9.15 · 설정 → 화면 · 모양에서 끌 수 있음).</li>
           <li>처음 받은 분은 실행이 안 되던 문제와, 게임에 들어와도 바가 안 보이던 문제를 고쳤습니다.</li>
         </ul>
       </div>
@@ -754,7 +754,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <ul class="plain" style="margin-top:6px">
           <li><b>백호의희원 · 귀염추혼소 · 파력무참</b>: 「게임 쿨타임 패널로 맞추기」를 켜 두면, 그 스킬을 한 번 써서 패널의 이름 모양을 배운 뒤로는 게임 패널의 초로만 쿨타임을 정합니다(마력 계산식 · 키 누름 시작 · 힐격 차감은 쓰지 않음).</li>
           <li>도사의 쿨타임 줄(회복 · 버프 · 저주 표시)도 읽습니다.</li>
-          <li>봉황의기원 · 귀염추혼소 · 반탄공 · 백호의희원 · 파력무참'극 아이콘을 새 픽셀아트 그림으로 바꿨습니다. 나머지는 차례로 바꿉니다(v1.9.6).</li>
+          <li>도사 스킬 <b>18종</b>의 아이콘을 새 픽셀아트 그림으로 바꿨습니다(봉황의기원 · 귀염추혼소 · 반탄공 · 백호의희원 · 파력무참 · 파력무참'극 · 신령지익 · 선원장 · 신원장 · 천원장 · 조화선기 · 조화선기'첨 · 혼마술 등). 나머지는 차례로 바꿉니다(v1.9.6~1.9.15).</li>
         </ul>
       </div>
       <div class="ver">
@@ -806,7 +806,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
     <p style="margin-top:8px">처음 쓰신다면 → <a href="#tools" onclick="document.getElementById('guide-first').scrollIntoView({behavior:'smooth'});return false;"><b>처음 설정, 그림으로 따라 하기</b></a> · <a href="#tools" onclick="document.getElementById('guide-job').scrollIntoView({behavior:'smooth'});return false;"><b>직업별로 다른 설정</b></a></p>
-    <p style="margin-top:10px"><b>현재 버전 v1.9.14</b> <span class="sub2">· 2026-12-12 · 윈도우용 · 전사 · 도사 · 주술사</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.9.15</b> <span class="sub2">· 2026-12-12 · 윈도우용 · 전사 · 도사 · 주술사</span></p>
     <div class="alert" style="margin-top:12px">
       <b class="t">잘못 도는 스킬이 있으면 알려 주세요.</b>
       <p style="margin-top:4px">쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 설정에서 <b>익명 사용 통계 보내기</b>를 켜 두면 판정 성공 · 실패 횟수가 자동으로 모여 더 빨리 고칠 수 있습니다. 자세히 봐야 할 때는 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적용은 추후 업데이트 예정</b>입니다.</p>

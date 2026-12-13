@@ -1476,6 +1476,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     <div class="chips" id="c-hunt" role="group" aria-label="기간">
       <button type="button" class="chip" data-p="day">일간</button><button type="button" class="chip" data-p="week">주간</button><button type="button" class="chip" data-p="month">월간</button>
     </div>
+    <div class="chips" id="c-htier" role="group" aria-label="승급 차수"><button type="button" class="chip" data-t="1">1차</button><button type="button" class="chip" data-t="2">2차</button><button type="button" class="chip" data-t="3">3차</button><button type="button" class="chip" data-t="4">4차</button><button type="button" class="chip" data-t="5">5차</button></div>
     <label class="hu-map">사냥터 <select id="hu-map" aria-label="사냥터"><option value="">모든 사냥터</option></select></label>
     <span class="hu-from" id="hu-from"></span>
   </div>
@@ -2881,7 +2882,7 @@ setInterval(nextEvent, 60000);
 })();
 (function () {   // 사냥 효율: 쿨타임바 경험치 계산기 기록 (통계 서버 /v1/hunt_stats)
   var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8799" : "https://bonghwang-telemetry.bongbaram.workers.dev";
-  var JOBS = ["전사", "도적", "도사", "주술사"], data = null, per = "week", busy = false, map = "", cache = {};
+  var JOBS = ["전사", "도적", "도사", "주술사"], data = null, per = "week", busy = false, map = "", cache = {}, tsel = 0;   // tsel: 고른 승급 차수 (0 = 아직 안 고름 → 기록 많은 차수)
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function ex(n) {
     if (n >= 1e12) return (n / 1e12).toFixed(2).replace(/\.?0+$/, "") + "조";
@@ -2902,12 +2903,16 @@ setInterval(nextEvent, 60000);
     function hm(t) { var d = new Date((t + 9 * 3600) * 1000); return d.getUTCHours() + ":" + String(d.getUTCMinutes()).padStart(2, "0"); }
     $("hu-from").textContent = (per === "day" ? "오늘" : per === "week" ? "이번 주" : "이번 달") + " (" + Number(f.slice(5, 7)) + "월 " + Number(f.slice(8)) + "일 0시부터)" +
       (data.updated ? " · " + hm(data.updated) + " 갱신, 다음 " + hm(data.next) : "");
-    var g = P.groups.slice().sort(function (a, b) { return JOBS.indexOf(a.job) - JOBS.indexOf(b.job) || a.tier - b.tier; });
+    var tt = tsel;
+    if (!tt) { var cnt = {}; P.groups.forEach(function (r) { if (r.tier) cnt[r.tier] = (cnt[r.tier] || 0) + r.users; }); tt = Number(Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a] || b - a; })[0]) || 5; }
+    document.querySelectorAll("#c-htier .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.t) === tt)); });
+    var g = P.groups.filter(function (r) { return r.tier === tt; }).sort(function (a, b) { return JOBS.indexOf(a.job) - JOBS.indexOf(b.job); });
+    var rk = P.rank.filter(function (r) { return r.tier === tt; });
     $("hu-avg").innerHTML = g.length ? g.map(function (r) {
       return '<tr class="' + (r.users < 3 ? "few" : "") + (r.tier ? "" : " all") + '"><td>' + esc(r.job) + "</td><td>" + tier(r.tier) + "</td><td><b>" + ex(r.median) + "</b></td><td>" +
         (r.users >= 3 ? ex(r.low) + " ~ " + ex(r.high) : "—") + "</td><td>" + r.users + "명</td><td>" + hrs(r.hours) + "</td></tr>";
-    }).join("") : '<tr><td colspan="6" class="hu-empty">' + (map ? "이 기간에 이 사냥터 기록이 아직 없습니다." : "이 기간에 모인 기록이 아직 없습니다. 쿨타임바 v1.9.21 부터 모입니다.") + "</td></tr>";
-    $("hu-rank").innerHTML = P.rank.length ? P.rank.map(function (r, i) {
+    }).join("") : '<tr><td colspan="6" class="hu-empty">' + (map ? "이 기간에 이 사냥터 " + tt + "차 기록이 아직 없습니다." : "이 기간에 모인 " + tt + "차 기록이 아직 없습니다. 쿨타임바 v1.9.21 부터 모입니다.") + "</td></tr>";
+    $("hu-rank").innerHTML = rk.length ? rk.map(function (r, i) {
       return "<tr" + (i < 3 ? ' class="top r' + (i + 1) + '"' : "") + "><td>" + (i < 3 ? medal(i) : i + 1) + "</td><td>" + esc(r.nick) + "</td><td>" + esc(r.job) + (r.tier ? " " + r.tier + "차" : "") + "</td><td><b>" + ex(r.rate) + "</b></td><td>" + hrs(r.hours) + "</td><td>" + ex(r.gained) + "</td></tr>";
     }).join("") : '<tr><td colspan="6" class="hu-empty">아직 랭킹에 오른 분이 없습니다.</td></tr>';
   }
@@ -2928,6 +2933,7 @@ setInterval(nextEvent, 60000);
   }
   document.querySelectorAll("#c-hunt .chip").forEach(function (b) { b.addEventListener("click", function () { per = b.dataset.p; render(); }); });
   $("hu-map").addEventListener("change", function () { map = this.value; load(); });
+  document.querySelectorAll("#c-htier .chip").forEach(function (b) { b.addEventListener("click", function () { tsel = Number(b.dataset.t); render(); }); });
   render();
   window.__huntShow = function () { if (!data || (data.next && data.next * 1000 <= Date.now())) load(); };
 })();

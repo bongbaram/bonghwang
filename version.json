@@ -1,7 +1,7 @@
 {
-    "version": "1.9.16",
+    "version": "1.9.17",
     "date": "2026-12-13",
     "url": "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256": "ac6c3f8ea56f6c7e7bb9f58b0a64149b2c4119dacb11eabe66dab1d4e43a990e",
-    "notes": "- 경험치 바: 몰이가 0.5초 간격으로 잇달아 들어올 때 40억 넘김(십억경 4개)을 놓치던 문제 고침"
+    "sha256": "33954cb0cb8b682da22dd4886f6c81e88b31b76ffe4627ed6d9c2c6c973594e3",
+    "notes": "- 도사 스킬 아이콘 10개를 새 픽셀아트 그림으로 바꿈: 지진1~4성 · 신령의기원 · 신령의기원'첨 · 신령의기원'진 · 금강결계 · 부활 · 백호의희원'첨"
 }

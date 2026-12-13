@@ -269,6 +269,9 @@ nav.main .sep { width: 1px; background: rgba(255,220,140,.35); margin: 7px 4px; 
 .chips.mcats { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #c9a063; }
 .chips.mcats .chip { padding: 3px 12px; font-size: 0.86rem; }
 .chips.mcats .chip small { opacity: .7; margin-left: 4px; }
+.chips.evst { margin: 4px 0 10px; padding-bottom: 10px; border-bottom: 1px dashed #c9a063; }
+.chips.evst .chip { padding: 6px 16px; font-size: 0.95rem; }
+.chips.evst .chip small { opacity: .75; margin-left: 6px; font-size: 0.8rem; }
 .chips.mlist { gap: 5px; }
 .chips.mlist .chip { padding: 3px 10px; font-size: 0.84rem; }
 .ytlink { display: inline-block; margin-top: 8px; font-weight: 700; }
@@ -1152,6 +1155,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     <h2>이벤트</h2>
     <p class="lede">기간 한정 이벤트와 정기 PvP, 일일 콘텐츠입니다. 진행 상태는 오늘 날짜 기준으로 표시됩니다.</p>
   </div>
+  <div class="chips evst" id="c-evst" role="group" aria-label="진행 상태"></div>
   <div class="filter">
     <div class="chips" id="c-events" role="group" aria-label="이벤트 구분"></div>
     <input id="q-events" type="search" placeholder="이벤트 검색" aria-label="이벤트 검색">
@@ -1701,7 +1705,7 @@ function renderAny(id) {
   if (id === "dex") renderDex();
   if (id === "items") renderTable("items", ITEMS, function (r) { return r.c; }, function (r) { return rowOf(r, r.c); });
   if (id === "quests") renderTable("quests", QUESTS, function (r) { return r.c; }, function (r) { return rowOf(r, Q_LABEL[r.c]); });
-  if (id === "events") renderTable("events", eventsSorted(), function (r) { return r.c; }, function (r) {
+  if (id === "events") renderTable("events", eventsSorted().filter(function (r) { return evEnded(r) === (EVST === "end"); }), function (r) { return r.c; }, function (r) {
     var tr = rowOf(r, r.c === "기간한정" ? "기간 한정" : r.c);
     if (r.from) {
       var today = kstNow().toISOString().slice(0, 10);
@@ -1810,6 +1814,20 @@ function renderPatchDates() {                              // 날짜 단추: 누
       d.open = true;
       d.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    box.appendChild(b);
+  });
+}
+var EVST = "now";                                          // 이벤트 탭: now = 진행 중 · 예정 · 상시, end = 종료
+function evEnded(r) { return !!(r.from && kstNow().toISOString().slice(0, 10) > r.to); }
+function renderEvSt() {
+  var box = $("c-evst"); if (!box) return;
+  box.textContent = "";
+  var nEnd = EVENTS.filter(evEnded).length;
+  [["now", "진행 중인 이벤트", EVENTS.length - nEnd], ["end", "종료된 이벤트", nEnd]].forEach(function (x) {
+    var b = el("button", "chip"); b.type = "button";
+    b.appendChild(document.createTextNode(x[1])); b.appendChild(el("small", null, String(x[2])));
+    b.setAttribute("aria-pressed", EVST === x[0] ? "true" : "false");
+    b.addEventListener("click", function () { EVST = x[0]; renderEvSt(); renderAny("events"); });
     box.appendChild(b);
   });
 }
@@ -2121,6 +2139,7 @@ makeChips("items", [["all","전체"],["방어구","방어구"],["무기","무기
 makeChips("magic", [["all","전체"],["전사","전사"],["도적","도적"],["주술사","주술사"],["도사","도사"],["공통","공통"]]);
 makeChips("quests", [["all","전체"],["1","1차"],["2","2차"],["3","3차"],["4","4차"],["5","5차"],["x","기타"]]);
 makeChips("events", [["all","전체"],["기간한정","기간 한정"],["PvP","PvP"],["일일","일일"],["보상","보상"]]);
+renderEvSt();
 ["grounds","items","dex","magic","quests","events"].forEach(function (id) {
   $("q-" + id).addEventListener("input", function () { renderAny(id); });
   if (id === "dex") ["s-dex", "g-dex", "h-dex", "j-dex"].forEach(function (x) { $(x).addEventListener("change", function () { renderDex(); }); });

@@ -1,7 +1,7 @@
 {
-    "version": "1.9.15",
-    "date": "2026-12-12",
+    "version": "1.9.16",
+    "date": "2026-12-13",
     "url": "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256": "d4bcf36d4e4b8c73f817cfe8b89b6c1e885e538738c97b14f03f4ac745501cab",
-    "notes": "- 도사 스킬 아이콘 8개를 새 픽셀아트 그림으로 바꿈: 신령지익 · 선원장 · 신원장 · 천원장 · 조화선기 · 조화선기'첨 · 혼마술 · 파력무참"
+    "sha256": "ac6c3f8ea56f6c7e7bb9f58b0a64149b2c4119dacb11eabe66dab1d4e43a990e",
+    "notes": "- 경험치 바: 몰이가 0.5초 간격으로 잇달아 들어올 때 40억 넘김(십억경 4개)을 놓치던 문제 고침"
 }

@@ -476,8 +476,8 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <button type="button" class="chip" id="map-in" aria-label="확대">+</button>
       <button type="button" class="chip" id="map-out" aria-label="축소">−</button>
     </div>
-    <div id="map-stage" style="position:relative;margin-top:6px;background:#163a35;border-radius:6px;min-height:320px;height:min(70vh,640px);overflow:auto;cursor:grab">
-      <div id="map-wrap" style="position:relative;display:inline-block;margin:24px auto"></div>
+    <div id="map-stage" style="position:relative;margin:6px auto 0;background:#163a35;border-radius:6px;min-height:120px;max-width:100%;overflow:auto;cursor:grab">
+      <div id="map-wrap" style="position:relative;display:block;width:max-content"></div>
       <p id="map-empty" class="empty" style="color:#cfe;padding:24px;margin:0" hidden></p>
     </div>
     <p class="note" id="map-info" style="margin-top:8px"></p>
@@ -2814,7 +2814,22 @@ var MAPS = [
     cur.npcs.forEach(function (p) { var d = mark(p.n, "n", p.x, p.y, p.c); d.style.display = $("mo-npc").checked ? "" : "none"; wrap.appendChild(d); });
     apply();
   }
-  function apply() { var im = wrap.querySelector("img"); if (im && im.naturalWidth) im.style.width = Math.round(im.naturalWidth * zoom) + "px"; }
+  function apply() {
+    var im = wrap.querySelector("img");
+    if (!im || !im.naturalWidth) { stage.style.width = ""; stage.style.height = ""; return; }
+    var r = im.naturalHeight / im.naturalWidth;
+    var maxW = stage.parentNode.clientWidth;
+    var maxH = Math.max(240, window.innerHeight * (document.fullscreenElement ? 0.85 : 0.8));
+    var fit = Math.floor(Math.min(maxW, maxH / r));
+    var w = Math.round(fit * zoom);
+    im.style.width = w + "px";
+    var sw = Math.min(fit, w);
+    stage.style.width = sw + "px";
+    stage.style.height = Math.round(Math.min(fit, w) * r) + "px";
+    stage.style.overflow = zoom > 1 ? "auto" : "hidden";
+  }
+  window.addEventListener("resize", apply);
+  document.addEventListener("fullscreenchange", function () { setTimeout(apply, 50); });
   $("map-in").addEventListener("click", function () { zoom = Math.min(4, zoom * 1.25); apply(); });
   $("map-out").addEventListener("click", function () { zoom = Math.max(0.3, zoom / 1.25); apply(); });
   $("map-full").addEventListener("click", function () { var e = $("map-box"); if (e.requestFullscreen) e.requestFullscreen(); });

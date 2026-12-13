@@ -269,6 +269,15 @@ nav.main .sep { width: 1px; background: rgba(255,220,140,.35); margin: 7px 4px; 
 .chips.mcats { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #c9a063; }
 .chips.mcats .chip { padding: 3px 12px; font-size: 0.86rem; }
 .chips.mcats .chip small { opacity: .7; margin-left: 4px; }
+details.route { margin: 0 0 10px; padding: 8px 12px; border: 1px solid #c9a063; border-radius: 8px; background: rgba(255,248,230,.55); }
+details.route summary { cursor: pointer; font-weight: 700; }
+details.route summary small { font-weight: 400; opacity: .7; margin-left: 6px; }
+details.route input { flex: 1 1 160px; min-width: 0; }
+ol.rt-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 6px 0 0; padding: 0; counter-reset: rt; }
+ol.rt-steps li { position: relative; counter-increment: rt; }
+ol.rt-steps li .chip::before { content: counter(rt) ". "; opacity: .6; }
+ol.rt-steps li + li::before { content: "→"; position: absolute; left: -17px; top: 50%; transform: translateY(-50%); color: #8a5a1c; }
+.map-mk.nx { box-shadow: 0 0 0 3px #ffd84a, 0 0 10px 4px rgba(255,216,74,.8) !important; z-index: 3; width: 15px !important; height: 15px !important; margin: -7.5px 0 0 -7.5px !important; }
 .chips.evst { margin: 4px 0 10px; padding-bottom: 10px; border-bottom: 1px dashed #c9a063; }
 .chips.evst .chip { padding: 6px 16px; font-size: 0.95rem; }
 .chips.evst .chip small { opacity: .75; margin-left: 6px; font-size: 0.8rem; }
@@ -506,6 +515,17 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <input id="q-map" type="search" placeholder="지도 이름 검색 (초성 ㅅㅅㄱ 가능)" aria-label="지도 검색">
       <input id="q-mnpc" type="search" placeholder="NPC 이름 검색 (초성 가능)" aria-label="NPC 검색">
     </div>
+    <details class="route" id="map-route">
+      <summary>길찾기 <small>출발 · 도착 지도를 고르면 포탈로 가는 가장 짧은 길</small></summary>
+      <div class="filter" style="margin-top:8px">
+        <input id="rt-from" list="rt-names" placeholder="출발 지도 (초성 가능)" aria-label="출발 지도">
+        <button type="button" class="chip" id="rt-swap" title="출발 · 도착 바꾸기" aria-label="출발 · 도착 바꾸기">⇄</button>
+        <input id="rt-to" list="rt-names" placeholder="도착 지도 (초성 가능)" aria-label="도착 지도">
+        <button type="button" class="chip" id="rt-go">길찾기</button>
+        <datalist id="rt-names"></datalist>
+      </div>
+      <div class="rt-out" id="rt-out" aria-live="polite"></div>
+    </details>
     <div class="chips" id="c-town" role="group" aria-label="지역"></div>
     <div class="chips mcats" id="c-mcat" role="group" aria-label="지도 종류"></div>
     <div class="chips mlist" id="c-maps" role="group" aria-label="지도 목록"></div>
@@ -2980,7 +3000,8 @@ var MAPS = [
     im.style.cssText = "display:block;image-rendering:pixelated;max-width:none";
     im.addEventListener("load", function () { apply(); });
     wrap.appendChild(im);
-    cur.portals.forEach(function (p) { var d = mark(p.n, "p", p.x, p.y, p.c, target(p.n)); d.style.display = $("mo-portal").checked ? "" : "none"; wrap.appendChild(d); });
+    var nxt = null; if (route) { var ri = route.indexOf(cur); if (ri >= 0 && ri < route.length - 1) nxt = route[ri + 1]; }
+    cur.portals.forEach(function (p) { var t = target(p.n), d = mark(p.n, "p", p.x, p.y, p.c, t); d.style.display = $("mo-portal").checked ? "" : "none"; if (nxt && t === nxt) { d.classList.add("nx"); d.title = "다음 길 → " + d.title; } wrap.appendChild(d); });
     cur.npcs.forEach(function (p) { var d = mark(p.n, "n", p.x, p.y, p.c); d.style.display = $("mo-npc").checked ? "" : "none"; wrap.appendChild(d); });
     apply();
   }
@@ -3020,6 +3041,49 @@ var MAPS = [
   stage.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; dn = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; stage.style.cursor = "grabbing"; });
   window.addEventListener("pointermove", function (e) { if (!dn) return; stage.scrollLeft = dn.l - (e.clientX - dn.x); stage.scrollTop = dn.t - (e.clientY - dn.y); });
   window.addEventListener("pointerup", function () { dn = null; stage.style.cursor = "grab"; });
+  /* 길찾기: 포탈 연결을 따라 가장 적게 갈아타는 길 (포탈은 한쪽 방향만 있을 수 있어 방향대로 셈) */
+  var route = null;
+  function byName(t) {
+    t = (t || "").trim(); if (!t) return null;
+    for (var i = 0; i < MAPS.length; i++) if (MAPS[i].name === t || (MAPS[i].alias || []).indexOf(t) >= 0) return MAPS[i];
+    var c = MAPS.filter(function (m) { return qhit(m.name, t); });
+    return c.length === 1 ? c[0] : (c.filter(function (m) { return m.name.indexOf(t) === 0; })[0] || c[0] || null);
+  }
+  function nbrs(m) {
+    var out = [];
+    m.portals.forEach(function (p) { for (var i = 0; i < MAPS.length; i++) if (MAPS[i] !== m && (MAPS[i].name === p.n || (MAPS[i].alias || []).indexOf(p.n) >= 0)) { if (out.indexOf(MAPS[i]) < 0) out.push(MAPS[i]); break; } });
+    return out;
+  }
+  function path(a, b) {
+    var prev = new Map([[a, null]]), q = [a];
+    while (q.length) { var m = q.shift(); if (m === b) break; nbrs(m).forEach(function (n) { if (!prev.has(n)) { prev.set(n, m); q.push(n); } }); }
+    if (!prev.has(b)) return null;
+    var r = []; for (var x = b; x; x = prev.get(x)) r.unshift(x); return r;
+  }
+  function runRoute() {
+    var out = $("rt-out"); out.textContent = "";
+    var a = byName($("rt-from").value), b = byName($("rt-to").value);
+    if (!a || !b) { route = null; out.appendChild(el("p", "note", !a ? "출발 지도를 찾지 못했습니다." : "도착 지도를 찾지 못했습니다.")); draw(); return; }
+    $("rt-from").value = a.name; $("rt-to").value = b.name;
+    var r = path(a, b);
+    if (!r) { route = null; out.appendChild(el("p", "note", a.name + "에서 " + b.name + "(으)로 이어지는 포탈 길이 아직 자료에 없습니다.")); draw(); return; }
+    route = r;
+    out.appendChild(el("p", "note", r.length === 1 ? "같은 지도입니다." : "포탈 " + (r.length - 1) + "번 · 지도를 누르면 그 지도와 다음으로 갈 포탈(금색)이 보입니다."));
+    var ol = el("ol", "rt-steps");
+    r.forEach(function (m, i) {
+      var li = el("li"), b2 = el("button", "chip", m.name); b2.type = "button";
+      b2.addEventListener("click", function () { $("q-map").value = ""; show(m); ol.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b2 ? "true" : "false"); }); });
+      if (i === 0) b2.setAttribute("aria-pressed", "true");
+      li.appendChild(b2); ol.appendChild(li);
+    });
+    out.appendChild(ol);
+    $("q-map").value = ""; show(a);
+  }
+  MAPS.forEach(function (m) { var o = el("option"); o.value = m.name; $("rt-names").appendChild(o); });
+  $("rt-go").addEventListener("click", runRoute);
+  ["rt-from", "rt-to"].forEach(function (id) { $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") runRoute(); }); });
+  $("rt-swap").addEventListener("click", function () { var a = $("rt-from").value; $("rt-from").value = $("rt-to").value; $("rt-to").value = a; if ($("rt-from").value && $("rt-to").value) runRoute(); });
+  window.__mapPath = function (a, b) { var r = path(byName(a), byName(b)); return r && r.map(function (m) { return m.name; }); };
   list(); show(MAPS[0]);
 })();
 

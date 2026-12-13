@@ -1,7 +1,7 @@
 {
-    "version": "1.9.19",
+    "version": "1.9.20",
     "date": "2026-12-13",
     "url": "https://bongbaram.github.io/bonghwang/bonghwang-cooldown.zip",
-    "sha256": "0723024e48e722601ebb1cd6e8389343bf158ed9f325a5e6b6c33cf02ff29c27",
-    "notes": "- 도적 스킬 추가: 이기어검 · 무형검 · 환영분신 · 지옥무영 · 이형환위 · 비도낙하 · 이기어검'극 · 무간절영 · 낙화일섬 · 잔영보 · 분혼경천 · 파천검무 · 풍신보\n- 도적 스킬 아이콘을 게임 이펙트 모양으로 그림"
+    "sha256": "c9b2d13b8c7701b5c8e5ac835f88a12afca902ae9133c07eb30441535d2471b3",
+    "notes": "- 설정창 위쪽과 바 아래 표시에 「인방전사 제작」을 넣음"
 }

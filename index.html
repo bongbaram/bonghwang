@@ -207,6 +207,19 @@ footer.foot a { color: #fff; }
 .cf .nt { font-size: .82rem; color: #6b4a2a; }
 .cf .nt .brk { color: #9a2414; font-weight: 600; }
 @media (max-width: 680px) { .cf { grid-template-columns: 1fr; } .cf .cic { grid-row: auto; } .cf h3 .cc { margin-left: 0; } }
+.dex-t td { vertical-align: top; }
+.dex-t { table-layout: auto; width: 100%; }
+.dex-t td.dn { min-width: 230px; max-width: 290px; }
+.dex-t td.dn .dnm { display: flex; align-items: center; font-weight: 600; }
+.dex-t td.dn .ic { flex: none; }
+.dex-t .dsub { display: block; white-space: normal; overflow-wrap: anywhere; margin: 3px 0 0 44px; font-size: .78rem; color: var(--ink-sub, #7a5a3a); line-height: 1.45; }
+.dex-t .dsub .tg { margin-right: 4px; }
+.dex-t td.dp, .dex-t td.da { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dex-t td.dp span { display: block; }
+.dex-t td.ds { min-width: 150px; font-size: .88rem; white-space: normal; }
+.dex-t td.do { white-space: normal; min-width: 140px; font-size: .85rem; color: #6a2a8a; }
+.dex-t td.dw { white-space: nowrap; font-size: .88rem; }
+.dex-t td .dz { color: var(--ink-sub, #9a8060); opacity: .6; }
 .ic{display:inline-block;width:36px;height:33px;vertical-align:middle;margin-right:8px;background:#100d0a url(icons/weapon.png?v=2) 0 0 no-repeat;border-radius:4px}
 .dn{white-space:nowrap}
 .wip > *:not(.wiph){display:none !important}
@@ -738,7 +751,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     <input id="q-dex" type="search" placeholder="도감 아이템 이름·내용 검색" aria-label="도감 검색">
   </div>
   <div class="scroll panel" style="padding:0">
-    <table><thead><tr><th>이름</th><th>구분</th><th>상세</th></tr></thead><tbody id="b-dex"></tbody></table>
+    <table class="dex-t"><thead><tr><th>이름</th><th>파괴력 S / L</th><th>무장·Hit·Dam</th><th>능력치</th><th>추가 옵션</th><th>착용</th></tr></thead><tbody id="b-dex"></tbody></table>
   </div>
   <p class="lede" id="n-dex"></p>
   <p class="empty" id="e-dex" hidden>조건에 맞는 아이템이 없습니다.</p>
@@ -1942,6 +1955,22 @@ function showPane(k) {
   $("pane-gold").hidden = k !== "gold";
   document.querySelectorAll("#c-pane .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pane === k ? "true" : "false"); });
 }
+function dexParts(d) {                                     // 도감 상세 글을 칸별로 나눔 (파괴력 · 무장/Hit/Dam · 상승 능력치 · 추가 옵션 · 착용 · 그 밖)
+  var P = { pow: "", ahd: "", stat: "", opt: "", wear: [], etc: [] }, m;
+  d.split(" · ").forEach(function (g) {
+    g = g.trim(); if (!g) return;
+    if (/^(무기|방어구|장신구|소모품|기타)$/.test(g)) return;
+    if ((m = /^파괴력\s+(.*)$/.exec(g))) { P.pow = m[1]; return; }
+    if ((m = /^무장\/Hit\/Dam\s+(-?\d+)\s*\/\s*(-?\d+)\s*\/\s*(-?\d+)/.exec(g)) || (m = /^무장\s+(-?\d+)\s*\/\s*Hit\s+(-?\d+)\s*\/\s*Dam\s+(-?\d+)/.exec(g))) { P.ahd = [m[1], m[2], m[3]].map(function (v) { return v === "-0" ? "0" : v; }).join(" / "); return; }
+    if ((m = /^상승\s+(.*)$/.exec(g))) { P.stat = m[1]; return; }
+    if ((m = /^추가 옵션\s+(.*)$/.exec(g))) { P.opt = m[1]; return; }
+    if (/^(한손|양손) 무기$/.test(g)) { P.wear.push(g.slice(0, 2)); return; }
+    if (/^(남자|여자)용$/.test(g)) { P.wear.push(g); return; }
+    if (/^(전사|도적|주술사|도사)용,|^직업제한 없음,/.test(g)) { P.wear.unshift(g.replace(/^(전사|도적|주술사|도사)용,/, "$1,").replace(/^직업제한 없음/, "공용").replace(/ 이상/g, "↑").replace(/,\s*/g, " · ").replace(/레벨 /, "Lv")); return; }
+    P.etc.push(g);
+  });
+  return P;
+}
 function renderDex(more) {
   if (!more) DEXLIM = 100;
   var q = $("q-dex").value.trim().toLowerCase();
@@ -1963,19 +1992,29 @@ function renderDex(more) {
   }
   var n = list.length;
   list.slice(0, DEXLIM).forEach(function (r) {
-    var tr = el("tr");
-    var nt = el("td", "dn");
+    var tr = el("tr"), P = dexParts(r[2] || "");
+    var nt = el("td", "dn"), nm = el("div", "dnm");
     var SPR = {"기타": "etc", "방어구": "armor", "장신구": "acc", "소모품": "cons"};
     if ((r[1] === "무기" || SPR[r[1]]) && r[4] !== undefined && r[4] !== null) {
       var ic = el("span", "ic");
       if (SPR[r[1]]) ic.style.backgroundImage = "url(icons/" + SPR[r[1]] + ".png?v=2)";
       ic.style.backgroundPosition = (-(r[4] % 20) * 36) + "px " + (-Math.floor(r[4] / 20) * 33) + "px";
-      nt.appendChild(ic);
+      nm.appendChild(ic);
     }
-    nt.appendChild(document.createTextNode(r[0] + (r[3] ? " (임시 표기)" : "")));
+    nm.appendChild(document.createTextNode(r[0] + (r[3] ? " (임시 표기)" : "")));
+    nt.appendChild(nm);
+    var sub = el("span", "dsub"); sub.appendChild(el("span", "tg", r[1]));
+    sub.appendChild(document.createTextNode(P.etc.length ? P.etc.join(" · ") : (r[2] ? "" : "상세 정보 준비 중")));
+    nt.appendChild(sub);
     tr.appendChild(nt);
-    var td = el("td"); td.appendChild(el("span", "tg", r[1])); tr.appendChild(td);
-    tr.appendChild(el("td", null, r[2] || "상세 정보 준비 중"));
+    function cell(cls, v) { var td = el("td", cls); if (v) td.textContent = v; else td.appendChild(el("span", "dz", "—")); return td; }
+    var tp = el("td", "dp");
+    if (P.pow) P.pow.split(" / ").forEach(function (x) { tp.appendChild(el("span", null, x)); }); else tp.appendChild(el("span", "dz", "—"));
+    tr.appendChild(tp);
+    tr.appendChild(cell("da", P.ahd));
+    tr.appendChild(cell("ds", P.stat));
+    tr.appendChild(cell("do", P.opt));
+    tr.appendChild(cell("dw", P.wear.join(" · ")));
     body.appendChild(tr);
   });
   var shown = Math.min(n, DEXLIM);

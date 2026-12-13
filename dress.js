@@ -1,0 +1,187 @@
+/* 의상실: 게임 아이템 도감 「미리 입어보기」로 찍은 그림을 겹쳐 입혀 봄.
+   dress/dress.json = { w, h, erase:[r,g,b], hair:[이름…], items:{ w:[무기 이름…], a:[방어구…], d:[꾸밈…] } }
+   시트 PNG 는 아이템마다 한 줄, 한 줄에 4방향(앞 · 왼쪽 · 뒤 · 오른쪽). 머리 시트는 몸까지 그린 전체 그림,
+   아이템 시트는 맨몸과 달라진 칸만 (erase 색 칸 = 원래 몸을 지움: 무기를 들면 팔 모양이 바뀜) */
+(function () {
+  var BASE = "dress/";
+  var DIRS = ["앞모습", "왼쪽", "뒷모습", "오른쪽"];
+  var BGS = [["", "없음"], ["#000000", "검정"], ["#ffffff", "흰색"], ["#808080", "회색"], ["#00b140", "초록"],
+             ["#1e6fe0", "파랑"], ["#ff6fb5", "분홍"], ["#ffd400", "노랑"], ["#23206b", "남색"]];
+  var TABS = [["h", "머리"], ["w", "무기"], ["a", "방어구"], ["d", "꾸밈"]];
+  var M = null, SH = {}, started = false;
+  var cur = { h: 0, w: -1, a: -1, d: -1, s: -1, dir: 0, bg: "", tab: "h", q: "" };
+
+  function $(id) { return document.getElementById(id); }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function hairName(i) {
+    var n = M.hair[i];
+    var sp = n.indexOf("특수 ") === 0;
+    return (sp ? "특수 머리 " : "머리 ") + (sp ? i - M.hairSp0 + 1 : i + 1);
+  }
+  function nameOf(k, i) { return k === "h" ? hairName(i) : M.items[k === "s" ? "a" : k][i]; }
+  function isShield(k, i) { return k === "a" && /방패$/.test(M.items.a[i]); }   // 방패는 방어구 시트에 있지만 옷과 함께 드는 따로 칸
+  function slotOf(k, i) { return isShield(k, i) ? "s" : k; }
+
+  function loadSheet(k, file) {
+    return new Promise(function (ok, bad) {
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
+        var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0);
+        SH[k] = x; ok();
+      };
+      im.onerror = bad;
+      im.src = BASE + file + "?v=1";
+    });
+  }
+  // 한 방향 그림 하나를 만듦: 머리(몸 포함) → 옷(방어구 또는 꾸밈) → 무기
+  function compose(sel, d) {
+    var W = M.w, H = M.h, er = M.erase;
+    var out = SH.h.getImageData(d * W, sel.h * H, W, H);
+    var o = out.data;
+    [["a", sel.a], ["d", sel.d], ["a", sel.s], ["w", sel.w]].forEach(function (p) {
+      if (p[1] == null || p[1] < 0 || !SH[p[0]]) return;
+      var L = SH[p[0]].getImageData(d * W, p[1] * H, W, H).data;
+      for (var i = 0; i < L.length; i += 4) {
+        if (!L[i + 3]) continue;
+        if (L[i] === er[0] && L[i + 1] === er[1] && L[i + 2] === er[2]) { o[i + 3] = 0; continue; }
+        o[i] = L[i]; o[i + 1] = L[i + 1]; o[i + 2] = L[i + 2]; o[i + 3] = 255;
+      }
+    });
+    return out;
+  }
+  function paint(canvas, img, bg, sx, sy, sw, sh) {
+    var t = document.createElement("canvas"); t.width = M.w; t.height = M.h; t.getContext("2d").putImageData(img, 0, 0);
+    var x = canvas.getContext("2d");
+    x.imageSmoothingEnabled = false;
+    x.clearRect(0, 0, canvas.width, canvas.height);
+    if (bg) { x.fillStyle = bg; x.fillRect(0, 0, canvas.width, canvas.height); }
+    x.drawImage(t, sx || 0, sy || 0, sw || M.w, sh || M.h, 0, 0, canvas.width, canvas.height);
+  }
+
+  function drawStage() {
+    paint($("dr-stage"), compose(cur, cur.dir), cur.bg);
+    $("dr-dir").textContent = DIRS[cur.dir];
+    var box = $("dr-dirs"); box.textContent = "";
+    for (var d = 0; d < 4; d++) {
+      var b = mk("button", "dr-mini"); b.type = "button"; b.title = DIRS[d];
+      b.setAttribute("aria-pressed", d === cur.dir ? "true" : "false");
+      var c = mk("canvas"); c.width = M.w; c.height = M.h; paint(c, compose(cur, d), cur.bg);
+      b.appendChild(c);
+      (function (dd) { b.addEventListener("click", function () { cur.dir = dd; drawStage(); }); })(d);
+      box.appendChild(b);
+    }
+    var wear = $("dr-wear"); wear.textContent = "";
+    [["h", "머리"], ["a", "방어구"], ["d", "꾸밈"], ["s", "방패"], ["w", "무기"]].forEach(function (p) {
+      var i = cur[p[0]];
+      if (p[0] !== "h" && i < 0) return;
+      var li = mk("li"); li.appendChild(mk("span", "k", p[1])); li.appendChild(mk("span", "v", nameOf(p[0], i)));
+      if (p[0] !== "h") {
+        var x = mk("button", "dr-off", "벗기"); x.type = "button";
+        x.addEventListener("click", function () { cur[p[0]] = -1; drawStage(); drawGrid(); });
+        li.appendChild(x);
+      }
+      wear.appendChild(li);
+    });
+  }
+
+  // 목록 그림: 앞모습을 가운데 폭 110칸만 잘라 그림 (높이는 그대로라 무기 끝이 남음)
+  function thumb(k, i) {
+    var sel = { h: k === "h" ? i : cur.h, w: -1, a: -1, d: -1, s: -1 };
+    if (k !== "h") sel[slotOf(k, i)] = i;
+    var c = mk("canvas"); c.width = 110; c.height = M.h;
+    paint(c, compose(sel, 0), "", (M.w - 110) / 2, 0, 110, M.h);
+    return c;
+  }
+  function drawGrid() {
+    var k = cur.tab, box = $("dr-grid"); box.textContent = "";
+    if (!SH[k]) { box.appendChild(mk("p", "empty", "그림을 불러오는 중입니다…")); return; }
+    var n = k === "h" ? M.hair.length : M.items[k].length, shown = 0;
+    for (var i = 0; i < n; i++) {
+      var nm = nameOf(k, i);
+      if (cur.q && !(window.qhit ? window.qhit(nm, cur.q) : nm.indexOf(cur.q) >= 0)) continue;
+      var b = mk("button", "dr-cell"); b.type = "button"; b.title = nm;
+      b.setAttribute("aria-pressed", cur[slotOf(k, i)] === i ? "true" : "false");
+      b.appendChild(thumb(k, i)); b.appendChild(mk("span", null, nm.replace(/^\[꾸밈\]/, "")));
+      (function (ii) {
+        b.addEventListener("click", function () {
+          if (k === "h") cur.h = ii;
+          else {
+            var sl = slotOf(k, ii);
+            cur[sl] = cur[sl] === ii ? -1 : ii;                   // 다시 누르면 벗음
+            if (sl === "a" && cur.a >= 0) cur.d = -1;             // 옷은 하나만: 방어구와 꾸밈 가운데 나중에 고른 것
+            if (sl === "d" && cur.d >= 0) cur.a = -1;
+          }
+          drawStage(); drawGrid();
+        });
+      })(i);
+      box.appendChild(b); shown++;
+    }
+    $("dr-n").textContent = shown === n ? n + "가지" : n + "가지 중 " + shown + "가지";
+    if (!shown) box.appendChild(mk("p", "empty", "맞는 이름이 없습니다."));
+  }
+  function setTab(k) {
+    cur.tab = k;
+    document.querySelectorAll("#c-dress .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); });
+    drawGrid();
+  }
+
+  function save(all) {
+    var S = 4, W = M.w, H = M.h, n = all ? 4 : 1;
+    var c = document.createElement("canvas"); c.width = W * S * n; c.height = H * S;
+    var x = c.getContext("2d"); x.imageSmoothingEnabled = false;
+    if (cur.bg) { x.fillStyle = cur.bg; x.fillRect(0, 0, c.width, c.height); }
+    for (var k = 0; k < n; k++) {
+      var d = all ? k : cur.dir;
+      var t = document.createElement("canvas"); t.width = W; t.height = H; t.getContext("2d").putImageData(compose(cur, d), 0, 0);
+      x.drawImage(t, 0, 0, W, H, k * W * S, 0, W * S, H * S);
+    }
+    var a = document.createElement("a");
+    a.download = "의상실_" + (all ? "4방향" : DIRS[cur.dir]) + ".png";
+    a.href = c.toDataURL("image/png");
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function start() {
+    if (started) return; started = true;
+    fetch(BASE + "dress.json?v=1").then(function (r) { return r.json(); }).then(function (m) {
+      M = m;
+      M.hairSp0 = M.hair.findIndex(function (n) { return n.indexOf("특수 ") === 0; });
+      var bgb = $("dr-bg");
+      BGS.forEach(function (b) {
+        var s = mk("button", "dr-sw"); s.type = "button"; s.title = b[1]; s.setAttribute("aria-label", "배경 " + b[1]);
+        if (b[0]) s.style.background = b[0]; else s.classList.add("none");
+        s.setAttribute("aria-pressed", b[0] === cur.bg ? "true" : "false");
+        s.addEventListener("click", function () {
+          cur.bg = b[0];
+          bgb.querySelectorAll(".dr-sw").forEach(function (z) { z.setAttribute("aria-pressed", z === s ? "true" : "false"); });
+          drawStage();
+        });
+        bgb.appendChild(s);
+      });
+      var cb = $("c-dress");
+      TABS.forEach(function (t) {
+        var b = mk("button", "chip", t[1]); b.type = "button"; b.dataset.k = t[0];
+        b.addEventListener("click", function () { setTab(t[0]); });
+        cb.appendChild(b);
+      });
+      $("dr-prev").addEventListener("click", function () { cur.dir = (cur.dir + 3) % 4; drawStage(); });
+      $("dr-next").addEventListener("click", function () { cur.dir = (cur.dir + 1) % 4; drawStage(); });
+      $("dr-save1").addEventListener("click", function () { save(false); });
+      $("dr-save4").addEventListener("click", function () { save(true); });
+      $("dr-reset").addEventListener("click", function () { cur.h = 0; cur.w = cur.a = cur.d = cur.s = -1; cur.dir = 0; drawStage(); drawGrid(); });
+      $("q-dress").addEventListener("input", function () { cur.q = this.value.trim(); drawGrid(); });
+      setTab("h");
+      return loadSheet("h", "hair.png").then(function () {
+        drawStage(); drawGrid();
+        return Promise.all([["w", "weapon.png"], ["a", "armor.png"], ["d", "deco.png"]].map(function (p) {
+          return loadSheet(p[0], p[1]).then(function () { if (cur.tab === p[0]) drawGrid(); });
+        }));
+      });
+    }).catch(function () {
+      $("dr-grid").textContent = "";
+      $("dr-grid").appendChild(mk("p", "empty", "의상실 그림을 불러오지 못했습니다. 새로 고침해 주세요."));
+    });
+  }
+  window.__dressShow = start;
+})();

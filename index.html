@@ -548,6 +548,39 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   main.sheet { margin-top: 20px; padding: 44px 12px 32px; background-size: 40px, 40px, 40px, 40px, auto, auto; }
   nav.main { padding: 2px 12px 10px; }
 }
+/* 의상실 */
+.dr-wrap { display: grid; grid-template-columns: minmax(280px, 340px) 1fr; gap: 18px; align-items: start; margin-top: 12px; }
+.dr-left { position: sticky; top: 120px; display: grid; gap: 10px; }
+.dr-frame { position: relative; border: 3px solid var(--gold-dk); outline: 1px solid var(--frame-dk); border-radius: 4px;
+  background: repeating-conic-gradient(#e6cf9c 0 25%, #f0dcae 0 50%) 0 0 / 16px 16px; }
+#dr-stage { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.dr-turn { position: absolute; top: 50%; left: 6px; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--gold-dk); background: rgba(243, 224, 176, .9); color: var(--ink); font-size: 1rem; cursor: pointer; }
+.dr-turn.r { left: auto; right: 6px; }
+.dr-turn:hover { background: var(--pick); }
+.dr-dir { position: absolute; left: 8px; bottom: 6px; font: 700 .8rem var(--font); color: var(--ink-sub); background: rgba(243,224,176,.85); padding: 1px 8px; border-radius: 4px; }
+.dr-dirs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.dr-mini { padding: 0; border: 1px solid #c9a063; background: #f7e8c0; border-radius: 4px; cursor: pointer; }
+.dr-mini canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.dr-mini[aria-pressed="true"] { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf); }
+.dr-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dr-lab { font: 700 .85rem var(--font); color: var(--ink-sub); margin-right: 4px; }
+.dr-bg { display: flex; flex-wrap: wrap; gap: 5px; }
+.dr-sw { width: 24px; height: 24px; border-radius: 4px; border: 1px solid var(--frame-dk); cursor: pointer; padding: 0; }
+.dr-sw.none { background: repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
+.dr-sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--leaf); }
+.dr-wear { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; }
+.dr-wear li { display: flex; gap: 8px; align-items: center; border-bottom: 1px dashed #c9a063; padding: 3px 0; }
+.dr-wear .k { width: 3.5em; color: var(--muted); font-size: .82rem; }
+.dr-wear .v { flex: 1; font-weight: 700; }
+.dr-off { border: 1px solid #c9a063; background: #f7e8c0; border-radius: 4px; font: .78rem var(--font); padding: 1px 8px; cursor: pointer; }
+.dr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-top: 8px; }
+.dr-cell { display: grid; justify-items: center; gap: 2px; padding: 4px 2px 6px; border: 1px solid #c9a063; background: #f7e8c0; border-radius: 6px; cursor: pointer; font: .78rem var(--font); color: var(--ink); }
+.dr-cell canvas { width: 88px; height: auto; image-rendering: pixelated; }
+.dr-cell span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+.dr-cell:hover { background: var(--pick); }
+.dr-cell[aria-pressed="true"] { border-color: var(--leaf); box-shadow: inset 0 0 0 2px var(--leaf); background: var(--pick); }
+@media (max-width: 760px) { .dr-wrap { grid-template-columns: 1fr; } .dr-left { position: static; } }
 </style>
 </head>
 <body>
@@ -590,7 +623,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       </nav>
       <nav class="subnav" id="subnav" aria-label="하위 메뉴" hidden>
         <div data-g="news"><a href="#patch" data-v="patch">패치노트</a><a href="#notice" data-v="notice">공지</a><a href="#events" data-v="events">이벤트</a></div>
-        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a></div>
+        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a><a href="#dress" data-v="dress">의상실</a></div>
         <div data-g="hunt"><a href="#maps" data-v="maps">지도</a><a href="#hunt" data-v="hunt">사냥터 랭킹</a><span class="sep" aria-hidden="true"></span><a href="#grounds" data-v="grounds" class="soon">사냥터</a><a href="#magic" data-v="magic" class="soon">마법</a><a href="#quests" data-v="quests" class="soon">퀘스트</a></div>
         <div data-g="cont"><a href="#herb" data-v="herb">한약방</a></div>
         <div data-g="calc"><a href="#stat" data-v="stat">체마표</a><a href="#tools" data-v="tools">편의성 도구</a></div>
@@ -716,6 +749,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
 
 <!-- 아이템 -->
 <script src="craft.js?v=1"></script>
+<script src="dress.js?v=1"></script>
 <section class="view" id="v-craft">
   <div>
     <h2>아이템 조합</h2>
@@ -728,6 +762,40 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   <p class="note" id="craft-n"></p>
   <div id="craft-list" class="cf-list"></div>
   <p class="note">명명·기간제 아이템은 재료로 쓸 수 없습니다. 「5강 이상 무기는 N% 확률로 파괴」는 재료로 넣은 무기가 5강 이상일 때의 이야기입니다. 성공 확률과 재료는 게임 조합창 기준이며, 게임이 바뀌면 조합창이 맞습니다.</p>
+</section>
+
+<section class="view" id="v-dress">
+  <div>
+    <h2>의상실</h2>
+    <p class="lede">게임 아이템 도감의 「미리 입어보기」로 찍은 그림입니다. 머리 · 방어구 · 꾸밈 · 무기를 골라 겹쳐 입히고, 네 방향을 돌려 보고, 그림으로 저장합니다.</p>
+  </div>
+  <div class="dr-wrap">
+    <div class="dr-left">
+      <div class="dr-frame">
+        <canvas id="dr-stage" width="300" height="270" aria-label="입혀 본 캐릭터"></canvas>
+        <button type="button" class="dr-turn" id="dr-prev" aria-label="왼쪽으로 돌리기">◁</button>
+        <button type="button" class="dr-turn r" id="dr-next" aria-label="오른쪽으로 돌리기">▷</button>
+        <span class="dr-dir" id="dr-dir"></span>
+      </div>
+      <div class="dr-dirs" id="dr-dirs"></div>
+      <div class="dr-row"><span class="dr-lab">배경</span><div class="dr-bg" id="dr-bg"></div></div>
+      <ul class="dr-wear" id="dr-wear"></ul>
+      <div class="dr-row btns">
+        <button type="button" class="chip" id="dr-save1">이 방향 저장</button>
+        <button type="button" class="chip" id="dr-save4">4방향 한 장 저장</button>
+        <button type="button" class="chip" id="dr-reset">처음으로</button>
+      </div>
+    </div>
+    <div class="dr-right">
+      <div class="filter">
+        <div class="chips" id="c-dress" role="group" aria-label="의상 분류"></div>
+        <input id="q-dress" type="search" placeholder="이름 검색 (초성 가능)" aria-label="의상 검색">
+      </div>
+      <p class="note" id="dr-n"></p>
+      <div class="dr-grid" id="dr-grid"></div>
+    </div>
+  </div>
+  <p class="note">투구, 「여자용」 옷, 다른 직업 무기는 도감에서 미리 입어보기가 안 되어 빠져 있습니다. 옷은 방어구와 꾸밈 가운데 하나만 입고(방패는 옷과 함께 듦), 고른 것을 한 번 더 누르면 벗습니다. 꾸밈 가운데 손에 드는 것은 무기 칸에 있습니다.</p>
 </section>
 
 <section class="view" id="v-items">
@@ -1902,7 +1970,7 @@ function qhit(text, q) {                                    // 보통 글자로 
 })();
 
 /* ---------- 라우팅 ---------- */
-var VIEWS = ["home","maps","grounds","items","craft","magic","quests","herb","stat","tools","events","notice","patch","hunt","board"];
+var VIEWS = ["home","maps","grounds","items","craft","dress","magic","quests","herb","stat","tools","events","notice","patch","hunt","board"];
 function route() {
   var h = (location.hash || "#home").slice(1);
   var toGuide = h === "guide";                         // #guide: 쿨타임 바 「처음 설정, 그림으로 따라 하기」로 바로 감 (프로그램 안의 안내 링크)
@@ -1923,6 +1991,7 @@ function route() {
   if (h === "board" && window.__boardShow) window.__boardShow();
   if (h === "maps" && window.__mapsShow) window.__mapsShow();
   if (h === "hunt" && window.__huntShow) window.__huntShow();
+  if (h === "dress" && window.__dressShow) window.__dressShow();
 }
 function showGroup(g) {                                    // 큰 묶음(소식 · 아이템 · 사냥)의 하위 메뉴 줄을 펼침 (g 가 없으면 접음)
   var sub = $("subnav"); if (!sub) return;

@@ -32,14 +32,27 @@
         SH[k] = x; ok();
       };
       im.onerror = bad;
-      im.src = BASE + file + "?v=4";
+      im.src = BASE + file + "?v=5";
     });
   }
   // 한 방향 그림 하나를 만듦: 머리(몸 포함) → 옷(방어구 또는 꾸밈) → 무기
   function compose(sel, d) {
     var W = M.w, H = M.h, er = M.erase;
-    var fem = sel.f != null && sel.f >= 0 && SH.f;              // 여자 옷: 여자 캐릭터 전체 그림 위에 무기만 얹음
-    var out = fem ? SH.f.getImageData(d * W, sel.f * H, W, H) : SH.h.getImageData(d * W, sel.h * H, W, H);
+    var fem = sel.f != null && sel.f >= 0 && SH.f;              // 여자 옷: 여자 캐릭터 그림 위에 무기만 얹음
+    var out;
+    if (!fem) out = SH.h.getImageData(d * W, sel.h * H, W, H);
+    else if (sel.h === M.fhair || !SH.fb || !SH.hb) out = SH.f.getImageData(d * W, sel.f * H, W, H);   // 찍을 때 머리: 찍은 그림 그대로
+    else {                                                      // 다른 머리: 머리는 남녀 같음 → 목 위는 고른 머리, 목 아래는 여자 옷 + 늘어진 머리
+      out = SH.h.getImageData(d * W, sel.h * H, W, H);
+      var hp = out.data, hb = SH.hb.getImageData(d * W, 0, W, H).data, fb = SH.fb.getImageData(d * W, sel.f * H, W, H).data, N = M.neck * W * 4;
+      var keep = new Uint8ClampedArray(hp);
+      for (var j = 0; j < hp.length; j += 4) {
+        var low = j >= N, hair = keep[j + 3] && (keep[j] !== hb[j] || keep[j + 1] !== hb[j + 1] || keep[j + 2] !== hb[j + 2] || !hb[j + 3]);
+        if (low) hp[j + 3] = 0;
+        if (fb[j + 3]) { hp[j] = fb[j]; hp[j + 1] = fb[j + 1]; hp[j + 2] = fb[j + 2]; hp[j + 3] = 255; }
+        if (low && hair) { hp[j] = keep[j]; hp[j + 1] = keep[j + 1]; hp[j + 2] = keep[j + 2]; hp[j + 3] = 255; }
+      }
+    }
     var o = out.data;
     (fem ? [["w", sel.w]] : [["a", sel.a], ["d", sel.d], ["a", sel.s], ["w", sel.w]]).forEach(function (p) {
       if (p[1] == null || p[1] < 0 || !SH[p[0]]) return;
@@ -74,7 +87,7 @@
       box.appendChild(b);
     }
     var wear = $("dr-wear"); wear.textContent = "";
-    (cur.f >= 0 ? [["f", "꾸밈"], ["w", "무기"]] : [["h", "머리"], ["a", "방어구"], ["d", "꾸밈"], ["s", "방패"], ["w", "무기"]]).forEach(function (p) {
+    (cur.f >= 0 ? [["h", "머리"], ["f", "꾸밈"], ["w", "무기"]] : [["h", "머리"], ["a", "방어구"], ["d", "꾸밈"], ["s", "방패"], ["w", "무기"]]).forEach(function (p) {
       var i = cur[p[0]];
       if (p[0] !== "h" && i < 0) return;
       var li = mk("li"); li.appendChild(mk("span", "k", p[1])); li.appendChild(mk("span", "v", nameOf(p[0], i)));
@@ -110,8 +123,8 @@
       b.setAttribute("aria-pressed", cur[slotOf(kk, ii)] === ii ? "true" : "false");
       b.appendChild(thumb(kk, ii)); b.appendChild(mk("span", null, nm.replace(/^\[꾸밈\]/, "")));
       b.addEventListener("click", function () {
-        if (kk === "f") cur.f = cur.f === ii ? -1 : ii;           // 여자 옷은 여자 캐릭터 그림 그대로 혼자 보여 줌
-        else if (kk === "h") { cur.h = ii; cur.f = -1; }
+        if (kk === "f") cur.f = cur.f === ii ? -1 : ii;           // 여자 옷: 머리 · 무기와 함께 입힘
+        else if (kk === "h") cur.h = ii;
         else {
           var sl = slotOf(kk, ii);
           if (sl !== "w") cur.f = -1;                             // 무기는 남녀 공통: 여자 옷을 입은 채로 듦
@@ -150,7 +163,7 @@
 
   function start() {
     if (started) return; started = true;
-    fetch(BASE + "dress.json?v=4").then(function (r) { return r.json(); }).then(function (m) {
+    fetch(BASE + "dress.json?v=5").then(function (r) { return r.json(); }).then(function (m) {
       M = m;
       M.hairSp0 = M.hair.findIndex(function (n) { return n.indexOf("특수 ") === 0; });
       var bgb = $("dr-bg");
@@ -180,8 +193,8 @@
       setTab("h");
       return loadSheet("h", "hair.png").then(function () {
         drawStage(); drawGrid();
-        return Promise.all([["w", "weapon.png"], ["a", "armor.png"], ["d", "deco.png"], ["f", "deco_f.png"]].filter(function (p) { return M.items[p[0]]; }).map(function (p) {
-          return loadSheet(p[0], p[1]).then(function () { if (cur.tab === p[0] || (p[0] === "f" && cur.tab === "d")) drawGrid(); });
+        return Promise.all([["w", "weapon.png"], ["a", "armor.png"], ["d", "deco.png"], ["f", "deco_f.png"], ["fb", "deco_fb.png"], ["hb", "hair_base.png"]].filter(function (p) { return M.items[p[0]] || (M.items.f && (p[0] === "fb" || p[0] === "hb")); }).map(function (p) {
+          return loadSheet(p[0], p[1]).then(function () { if (cur.tab === p[0] || ("f fb hb".indexOf(p[0]) >= 0 && (cur.tab === "d" || cur.f >= 0))) { drawStage(); drawGrid(); } });
         }));
       });
     }).catch(function () {

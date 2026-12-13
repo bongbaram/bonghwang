@@ -58,6 +58,9 @@ header.top { position: sticky; top: 0; z-index: 20; }
 .logo .mark { width: 34px; height: 34px; background: linear-gradient(135deg, #f3d682, #c08a2a); border: 2px solid #4a1409; border-radius: 8px; display: grid; place-items: center; }
 .badge { background: #f3e0b0; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 4px 10px; font-size: 0.82rem; color: var(--ink); }
 .badge b { font-variant-numeric: tabular-nums; }
+.dltop { flex: none; display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 8px; background: linear-gradient(180deg, #fff6dc, #f1d58e); border: 1px solid #4a1409; color: #4a1409; font-weight: 800; text-decoration: none; box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 2px 4px rgba(0,0,0,.3); white-space: nowrap; }
+.dltop:hover { background: linear-gradient(180deg, #fffbe9, #f6df9f); }
+.dltop:focus-visible { outline: 2px solid #fbe9bf; outline-offset: 2px; }
 .searchbox { position: relative; flex: 1 1 240px; max-width: 360px; }
 .searchbox input { width: 100%; height: 38px; padding: 0 64px 0 12px; border: 1px solid var(--sheet-line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 0.95rem; }
 .searchbox kbd { position: absolute; right: 10px; top: 8px; font: 700 0.8rem var(--font); border: 1px solid var(--sheet-line); border-radius: 4px; padding: 0 7px; background: #f3e0b0; }
@@ -85,7 +88,8 @@ nav.main a[aria-current="page"] { background: rgba(58, 15, 6, 0.45); color: #ffe
 /* ---- content sheet ---- */
 main.sheet { margin: 18px auto 0; max-width: 1048px; background: var(--sheet); border: 4px double var(--gold-dk); border-radius: 10px 10px 0 0; box-shadow: 0 0 0 2px var(--frame-dk), 0 12px 34px rgba(0,0,0,.5); padding: 22px 22px 40px; min-height: 60vh; }
 section.view { display: none; }
-section.view.on { display: grid; gap: 18px; }
+section.view.on { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+#v-herb table { display: block; max-width: 100%; overflow-x: auto; }
 .lede { color: var(--muted); max-width: 70ch; margin-top: 6px; }
 .panel { background: #fbf1d6; border: 1px solid var(--sheet-line); border-radius: 8px; padding: 16px; }
 .grid { display: grid; gap: 12px; }
@@ -480,7 +484,7 @@ nav.main button.grp:hover { color: #fff3c8; }
 nav.main button.grp.cur { color: var(--ink-title); }
 nav.main button.grp.cur::before { content: ""; position: absolute; z-index: -1; inset: 0 -12px; border: solid transparent; border-width: 0 30px; border-image: url(ui/scroll.png) 0 40 fill / 0 30px / 0 stretch; }
 nav.main button.grp:focus-visible, nav.subnav a:focus-visible { outline: 2px solid #ffe682; outline-offset: 2px; }
-nav.subnav { margin: -4px auto 10px; padding: 5px 10px; max-width: max-content; background: rgba(20, 8, 2, .45); border: 1px solid rgba(255, 220, 140, .28); border-radius: 6px; }
+nav.subnav { margin: -4px auto 10px; padding: 5px 10px; width: max-content; max-width: 100%; box-sizing: border-box; background: rgba(20, 8, 2, .45); border: 1px solid rgba(255, 220, 140, .28); border-radius: 6px; }
 nav.subnav > div { display: none; flex-wrap: wrap; justify-content: center; gap: 2px 4px; }
 nav.subnav > div.on { display: flex; }
 nav.subnav a { text-decoration: none; color: #f6dca0; font-weight: 600; font-size: .95rem; padding: 4px 12px; border-radius: 4px; white-space: nowrap; }
@@ -572,6 +576,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <kbd aria-hidden="true">/</kbd>
         <div class="results" id="gres" hidden></div>
       </div>
+      <a class="dltop" href="bonghwang-cooldown.zip" download="봉황쿨타임바.zip" title="봉황쿨타임바 최신판을 바로 받습니다">쿨타임기 다운로드</a>
     </div>
     <div class="wrap">
       <nav class="main" id="nav" aria-label="주 메뉴">
@@ -579,13 +584,16 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <button type="button" class="grp" data-g="news" aria-expanded="false" aria-controls="subnav">소식</button>
         <button type="button" class="grp" data-g="item" aria-expanded="false" aria-controls="subnav">아이템</button>
         <button type="button" class="grp" data-g="hunt" aria-expanded="false" aria-controls="subnav">사냥</button>
-        <a href="#tools" data-v="tools">편의성 도구</a>
+        <button type="button" class="grp" data-g="cont" aria-expanded="false" aria-controls="subnav">콘텐츠</button>
+        <button type="button" class="grp" data-g="calc" aria-expanded="false" aria-controls="subnav">계산 · 도구</button>
         <a href="#board" data-v="board">게시판</a>
       </nav>
       <nav class="subnav" id="subnav" aria-label="하위 메뉴" hidden>
         <div data-g="news"><a href="#patch" data-v="patch">패치노트</a><a href="#notice" data-v="notice">공지</a><a href="#events" data-v="events">이벤트</a></div>
-        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a><a href="#herb" data-v="herb">한약방</a><a href="#stat" data-v="stat">체마표</a></div>
+        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a></div>
         <div data-g="hunt"><a href="#maps" data-v="maps">지도</a><a href="#hunt" data-v="hunt">사냥터 랭킹</a><span class="sep" aria-hidden="true"></span><a href="#grounds" data-v="grounds" class="soon">사냥터</a><a href="#magic" data-v="magic" class="soon">마법</a><a href="#quests" data-v="quests" class="soon">퀘스트</a></div>
+        <div data-g="cont"><a href="#herb" data-v="herb">한약방</a></div>
+        <div data-g="calc"><a href="#stat" data-v="stat">체마표</a><a href="#tools" data-v="tools">편의성 도구</a></div>
       </nav>
     </div>
   </div>

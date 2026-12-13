@@ -269,6 +269,11 @@ nav.main .sep { width: 1px; background: rgba(255,220,140,.35); margin: 7px 4px; 
 .chips.mcats { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #c9a063; }
 .chips.mcats .chip { padding: 3px 12px; font-size: 0.86rem; }
 .chips.mcats .chip small { opacity: .7; margin-left: 4px; }
+.mymaps { margin: 0 0 8px; }
+.mymaps .chips { margin: 0 0 6px; align-items: center; }
+.mymaps .lb { font-size: 0.82rem; font-weight: 700; color: #7a4a14; margin-right: 4px; }
+#c-mfav .chip { border-color: #c9a063; }
+#map-star[aria-pressed="true"] { color: #7a4a14; }
 details.route { margin: 0 0 10px; padding: 8px 12px; border: 1px solid #c9a063; border-radius: 8px; background: rgba(255,248,230,.55); }
 details.route summary { cursor: pointer; font-weight: 700; }
 details.route summary small { font-weight: 400; opacity: .7; margin-left: 6px; }
@@ -526,6 +531,10 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       </div>
       <div class="rt-out" id="rt-out" aria-live="polite"></div>
     </details>
+    <div class="mymaps" id="map-mine" hidden>
+      <div class="chips" id="c-mfav" role="group" aria-label="즐겨찾기 지도"></div>
+      <div class="chips" id="c-mrec" role="group" aria-label="최근 본 지도"></div>
+    </div>
     <div class="chips" id="c-town" role="group" aria-label="지역"></div>
     <div class="chips mcats" id="c-mcat" role="group" aria-label="지도 종류"></div>
     <div class="chips mlist" id="c-maps" role="group" aria-label="지도 목록"></div>
@@ -533,7 +542,8 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <label><input type="checkbox" id="mo-portal" checked> 포탈(파랑)</label>
       <label><input type="checkbox" id="mo-npc" checked> NPC(초록)</label>
     </div>
-    <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:10px">
+    <div style="display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px">
+      <button type="button" class="chip" id="map-star" aria-pressed="false">☆ 즐겨찾기</button>
       <button type="button" class="chip" id="map-full" aria-label="전체 화면">전체 화면</button>
       <button type="button" class="chip" id="map-in" aria-label="확대">+</button>
       <button type="button" class="chip" id="map-out" aria-label="축소">−</button>
@@ -2964,8 +2974,32 @@ var MAPS = [
     if (!box.children.length) box.appendChild(el("span", "empty", "맞는 지도가 없습니다."));
   }
   function show(m) {
-    cur = m; town = m.group; mcat = m.cat; zoom = 1; list(); draw();
+    cur = m; town = m.group; mcat = m.cat; zoom = 1;
+    rec = [m.id].concat(rec.filter(function (x) { return x !== m.id; })).slice(0, 7); save("bh-map-rec", rec);
+    list(); draw(); mine();
   }
+  /* 최근 본 지도 · 즐겨찾기: 보는 사람 브라우저에만 저장 */
+  function load(k) { try { var v = JSON.parse(localStorage.getItem(k) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var rec = load("bh-map-rec"), fav = load("bh-map-fav");
+  function byId(id) { for (var i = 0; i < MAPS.length; i++) if (MAPS[i].id === id) return MAPS[i]; return null; }
+  function mine() {
+    var fb = $("c-mfav"), rb = $("c-mrec"); fb.textContent = ""; rb.textContent = "";
+    var fs = fav.map(byId).filter(Boolean), rs = rec.slice(1).map(byId).filter(Boolean).slice(0, 6);
+    if (fs.length) { fb.appendChild(el("span", "lb", "★ 즐겨찾기")); fs.forEach(function (m) { chip(fb, "", cur === m, function () { $("q-map").value = ""; show(m); }, m.name).textContent = m.name; }); }
+    if (rs.length) { rb.appendChild(el("span", "lb", "최근 본 지도")); rs.forEach(function (m) { chip(rb, "", false, function () { $("q-map").value = ""; show(m); }, m.name).textContent = m.name; }); }
+    fb.hidden = !fs.length; rb.hidden = !rs.length;
+    $("map-mine").hidden = !fs.length && !rs.length;
+    var on = cur && fav.indexOf(cur.id) >= 0, st = $("map-star");
+    st.textContent = on ? "★ 즐겨찾기 됨" : "☆ 즐겨찾기"; st.setAttribute("aria-pressed", on ? "true" : "false");
+    st.title = on ? "눌러서 즐겨찾기에서 빼기" : "이 지도를 즐겨찾기에 넣기";
+  }
+  $("map-star").addEventListener("click", function () {
+    if (!cur) return;
+    var i = fav.indexOf(cur.id);
+    if (i >= 0) fav.splice(i, 1); else fav.push(cur.id);
+    save("bh-map-fav", fav); mine();
+  });
   var canHover = window.matchMedia && window.matchMedia("(hover: hover)").matches;
   function target(n) {
     for (var i = 0; i < MAPS.length; i++) if (MAPS[i] !== cur && (MAPS[i].name === n || (MAPS[i].alias || []).indexOf(n) >= 0)) return MAPS[i];
@@ -3009,6 +3043,7 @@ var MAPS = [
     var im = wrap.querySelector("img");
     if (!im || !im.naturalWidth) { stage.style.width = ""; stage.style.height = ""; return; }
     var r = im.naturalHeight / im.naturalWidth;
+    stage.style.width = "0px";                             // 재기 전에 줄여 둠: 넓어진 지도 칸이 자기 넓이로 재여 줄지 않던 것 고침
     var maxW = stage.parentNode.clientWidth;
     var maxH = Math.max(240, window.innerHeight * (document.fullscreenElement ? 0.85 : 0.8));
     var fit = Math.floor(Math.min(maxW, maxH / r));
@@ -3084,7 +3119,9 @@ var MAPS = [
   ["rt-from", "rt-to"].forEach(function (id) { $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") runRoute(); }); });
   $("rt-swap").addEventListener("click", function () { var a = $("rt-from").value; $("rt-from").value = $("rt-to").value; $("rt-to").value = a; if ($("rt-from").value && $("rt-to").value) runRoute(); });
   window.__mapPath = function (a, b) { var r = path(byName(a), byName(b)); return r && r.map(function (m) { return m.name; }); };
-  list(); show(MAPS[0]);
+  var start = byId(rec[0]) || MAPS[0];
+  rec = rec.filter(function (x) { return x !== start.id; }); rec.unshift(start.id);
+  list(); cur = start; town = start.group; mcat = start.cat; list(); draw(); mine();
 })();
 
 

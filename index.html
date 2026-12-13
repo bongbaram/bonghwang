@@ -619,11 +619,12 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <button type="button" class="grp" data-g="hunt" aria-expanded="false" aria-controls="subnav">사냥</button>
         <button type="button" class="grp" data-g="cont" aria-expanded="false" aria-controls="subnav">콘텐츠</button>
         <button type="button" class="grp" data-g="calc" aria-expanded="false" aria-controls="subnav">계산 · 도구</button>
+        <a href="#dress" data-v="dress">의상실</a>
         <a href="#board" data-v="board">게시판</a>
       </nav>
       <nav class="subnav" id="subnav" aria-label="하위 메뉴" hidden>
         <div data-g="news"><a href="#patch" data-v="patch">패치노트</a><a href="#notice" data-v="notice">공지</a><a href="#events" data-v="events">이벤트</a></div>
-        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a><a href="#dress" data-v="dress">의상실</a></div>
+        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a></div>
         <div data-g="hunt"><a href="#maps" data-v="maps">지도</a><a href="#hunt" data-v="hunt">사냥터 랭킹</a><span class="sep" aria-hidden="true"></span><a href="#grounds" data-v="grounds" class="soon">사냥터</a><a href="#magic" data-v="magic" class="soon">마법</a><a href="#quests" data-v="quests" class="soon">퀘스트</a></div>
         <div data-g="cont"><a href="#herb" data-v="herb">한약방</a></div>
         <div data-g="calc"><a href="#stat" data-v="stat">체마표</a><a href="#tools" data-v="tools">편의성 도구</a></div>
@@ -1985,6 +1986,8 @@ function route() {
   var g = cur ? cur.parentNode.dataset.g : "";
   document.querySelectorAll("#nav button.grp").forEach(function (b) { b.classList.toggle("cur", b.dataset.g === g); });
   showGroup(g);
+  var top = document.querySelector('#nav a[aria-current="page"]'), nv = $("nav");   // 좁은 화면에서 옆으로 넘기는 메뉴: 지금 탭이 보이게
+  if (top && nv.scrollWidth > nv.clientWidth) nv.scrollLeft += top.getBoundingClientRect().left - nv.getBoundingClientRect().left - (nv.clientWidth - top.offsetWidth) / 2;
   window.scrollTo(0, 0);
   if (toGuide && $("guide-first")) $("guide-first").scrollIntoView();
   if (h === "patch" && window.__pFocus) focusPatch();

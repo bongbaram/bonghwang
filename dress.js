@@ -32,16 +32,16 @@
         SH[k] = x; ok();
       };
       im.onerror = bad;
-      im.src = BASE + file + "?v=3";
+      im.src = BASE + file + "?v=4";
     });
   }
   // 한 방향 그림 하나를 만듦: 머리(몸 포함) → 옷(방어구 또는 꾸밈) → 무기
   function compose(sel, d) {
     var W = M.w, H = M.h, er = M.erase;
-    if (sel.f != null && sel.f >= 0 && SH.f) return SH.f.getImageData(d * W, sel.f * H, W, H);   // 여자 옷: 전체 그림 그대로
-    var out = SH.h.getImageData(d * W, sel.h * H, W, H);
+    var fem = sel.f != null && sel.f >= 0 && SH.f;              // 여자 옷: 여자 캐릭터 전체 그림 위에 무기만 얹음
+    var out = fem ? SH.f.getImageData(d * W, sel.f * H, W, H) : SH.h.getImageData(d * W, sel.h * H, W, H);
     var o = out.data;
-    [["a", sel.a], ["d", sel.d], ["a", sel.s], ["w", sel.w]].forEach(function (p) {
+    (fem ? [["w", sel.w]] : [["a", sel.a], ["d", sel.d], ["a", sel.s], ["w", sel.w]]).forEach(function (p) {
       if (p[1] == null || p[1] < 0 || !SH[p[0]]) return;
       var L = SH[p[0]].getImageData(d * W, p[1] * H, W, H).data;
       for (var i = 0; i < L.length; i += 4) {
@@ -74,7 +74,7 @@
       box.appendChild(b);
     }
     var wear = $("dr-wear"); wear.textContent = "";
-    (cur.f >= 0 ? [["f", "꾸밈"]] : [["h", "머리"], ["a", "방어구"], ["d", "꾸밈"], ["s", "방패"], ["w", "무기"]]).forEach(function (p) {
+    (cur.f >= 0 ? [["f", "꾸밈"], ["w", "무기"]] : [["h", "머리"], ["a", "방어구"], ["d", "꾸밈"], ["s", "방패"], ["w", "무기"]]).forEach(function (p) {
       var i = cur[p[0]];
       if (p[0] !== "h" && i < 0) return;
       var li = mk("li"); li.appendChild(mk("span", "k", p[1])); li.appendChild(mk("span", "v", nameOf(p[0], i)));
@@ -113,8 +113,8 @@
         if (kk === "f") cur.f = cur.f === ii ? -1 : ii;           // 여자 옷은 여자 캐릭터 그림 그대로 혼자 보여 줌
         else if (kk === "h") { cur.h = ii; cur.f = -1; }
         else {
-          cur.f = -1;
           var sl = slotOf(kk, ii);
+          if (sl !== "w") cur.f = -1;                             // 무기는 남녀 공통: 여자 옷을 입은 채로 듦
           cur[sl] = cur[sl] === ii ? -1 : ii;                     // 다시 누르면 벗음
           if (sl === "a" && cur.a >= 0) cur.d = -1;               // 옷은 하나만: 방어구와 꾸밈 가운데 나중에 고른 것
           if (sl === "d" && cur.d >= 0) cur.a = -1;
@@ -150,7 +150,7 @@
 
   function start() {
     if (started) return; started = true;
-    fetch(BASE + "dress.json?v=3").then(function (r) { return r.json(); }).then(function (m) {
+    fetch(BASE + "dress.json?v=4").then(function (r) { return r.json(); }).then(function (m) {
       M = m;
       M.hairSp0 = M.hair.findIndex(function (n) { return n.indexOf("특수 ") === 0; });
       var bgb = $("dr-bg");

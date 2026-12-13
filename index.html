@@ -626,7 +626,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <div class="nbr" aria-hidden="true"></div>
       <nav class="subnav" id="subnav" aria-label="하위 메뉴" hidden>
         <div data-g="news"><a href="#patch" data-v="patch">패치노트</a><a href="#notice" data-v="notice">공지</a><a href="#events" data-v="events">이벤트</a></div>
-        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a></div>
+        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a><a href="#enhance" data-v="enhance">강화</a></div>
         <div data-g="hunt"><a href="#maps" data-v="maps">지도</a><a href="#hunt" data-v="hunt">사냥터 랭킹</a><span class="sep" aria-hidden="true"></span><a href="#grounds" data-v="grounds" class="soon">사냥터</a><a href="#magic" data-v="magic" class="soon">마법</a><a href="#quests" data-v="quests" class="soon">퀘스트</a></div>
         <div data-g="cont"><a href="#herb" data-v="herb">한약방</a></div>
         <div data-g="calc"><a href="#stat" data-v="stat">체마표</a><a href="#tools" data-v="tools">편의성 도구</a></div>
@@ -653,7 +653,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     <div class="quick">
       <a href="#tools"><b>쿨타임 바</b><span>스킬 쿨타임·경험치 계산 프로그램 받기</span></a>
       <a href="#stat"><b>체마 계산기</b><span>지금 값 → 목표 값에 드는 경험치</span></a>
-      <a href="#items" data-pane="sim"><b>강화 시뮬레이션</b><span>무기 강화 확률·금전 계산</span></a>
+      <a href="#enhance" data-pane="sim"><b>강화 시뮬레이션</b><span>무기 강화 확률·금전 계산</span></a>
       <a href="#herb"><b>한약방</b><span>약재·침통·승급 한눈에</span></a>
       <a href="#maps"><b>지도</b><span>성·사냥터 지도와 NPC 위치</span></a>
       <a href="#items"><b>아이템 도감</b><span>무기·방어구 능력치 검색</span></a>
@@ -800,6 +800,23 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   <p class="note">투구, 「여자용」 방어구, 다른 직업 무기는 도감에서 미리 입어보기가 안 되어 빠져 있습니다. 꾸밈 가운데 여자 옷(여)도 머리 · 무기와 함께 입힙니다(66번 머리가 아니면 긴 머리에 가려 찍히지 않은 옷 부분을 둘레 색으로 채워 조금 다를 수 있습니다). 옷은 방어구와 꾸밈 가운데 하나만 입고(방패 · 약칼 같은 왼손 보조무기는 「보조무기」 칸에서 옷과 함께 듦), 고른 것을 한 번 더 누르면 벗습니다. 꾸밈 가운데 손에 드는 것은 무기 칸에 있습니다.</p>
 </section>
 
+<section class="view" id="v-enhance">
+  <div>
+    <h2>강화</h2>
+  </div>
+  <div class="chips" id="c-epane" role="group" aria-label="강화 보기">
+    <button type="button" class="chip" data-pane="enh" aria-pressed="true">무기 강화</button>
+    <button type="button" class="chip" data-pane="sim" aria-pressed="false">강화 시뮬레이션</button>
+    <button type="button" class="chip" data-pane="gold" aria-pressed="false">강화 금전 계산</button>
+  </div>
+
+  <div id="pane-enh"><div id="enh-body"></div></div>
+
+  <div id="pane-sim" hidden><div id="sim-body"></div></div>
+
+  <div id="pane-gold" hidden><div id="gold-body"></div></div>
+</section>
+
 <section class="view" id="v-items">
   <div>
     <h2>아이템</h2>
@@ -807,16 +824,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   <div class="chips" id="c-pane" role="group" aria-label="아이템 보기">
     <button type="button" class="chip" data-pane="dex" aria-pressed="true">아이템 도감</button>
     <button type="button" class="chip" data-pane="chg" aria-pressed="false">아이템 변경 사항</button>
-    <button type="button" class="chip" data-pane="enh" aria-pressed="false">무기 강화</button>
-    <button type="button" class="chip" data-pane="sim" aria-pressed="false">강화 시뮬레이션</button>
-    <button type="button" class="chip" data-pane="gold" aria-pressed="false">강화 금전 계산</button>
   </div>
-
-  <div id="pane-gold" hidden><div id="gold-body"></div></div>
-
-  <div id="pane-sim" hidden><div id="sim-body"></div></div>
-
-  <div id="pane-enh" hidden><div id="enh-body"></div></div>
 
   <div id="pane-chg" hidden>
   <p class="lede">패치노트에 나온 장비와 재료 변경입니다. 게임 안에서는 Shift+K 아이템 도감에서 직업별로 걸러 보고, 미리 입어보기로 외형을 비교할 수 있습니다.</p>
@@ -1973,7 +1981,7 @@ function qhit(text, q) {                                    // 보통 글자로 
 })();
 
 /* ---------- 라우팅 ---------- */
-var VIEWS = ["home","maps","grounds","items","craft","dress","magic","quests","herb","stat","tools","events","notice","patch","hunt","board"];
+var VIEWS = ["home","maps","grounds","items","craft","enhance","dress","magic","quests","herb","stat","tools","events","notice","patch","hunt","board"];
 function route() {
   var h = (location.hash || "#home").slice(1);
   var toGuide = h === "guide";                         // #guide: 쿨타임 바 「처음 설정, 그림으로 따라 하기」로 바로 감 (프로그램 안의 안내 링크)
@@ -2073,9 +2081,6 @@ function setCat(id, k) {
 function showPane(k) {
   $("pane-dex").hidden = k !== "dex";
   $("pane-chg").hidden = k !== "chg";
-  $("pane-enh").hidden = k !== "enh";
-  $("pane-sim").hidden = k !== "sim";
-  $("pane-gold").hidden = k !== "gold";
   document.querySelectorAll("#c-pane .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pane === k ? "true" : "false"); });
 }
 function dexParts(d) {                                     // 도감 상세 글을 칸별로 나눔 (파괴력 · 무장/Hit/Dam · 상승 능력치 · 추가 옵션 · 착용 · 그 밖)
@@ -2578,6 +2583,11 @@ document.addEventListener("keydown", function (e) {
 buildIndex();
 renderDex();
 document.querySelectorAll("#c-pane .chip").forEach(function (b) { b.addEventListener("click", function () { showPane(b.dataset.pane); }); });
+function showEPane(k) {                                    // 강화 탭: 무기 강화 · 강화 시뮬레이션 · 강화 금전 계산
+  ["enh", "sim", "gold"].forEach(function (x) { $("pane-" + x).hidden = x !== k; });
+  document.querySelectorAll("#c-epane .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pane === k ? "true" : "false"); });
+}
+document.querySelectorAll("#c-epane .chip").forEach(function (b) { b.addEventListener("click", function () { showEPane(b.dataset.pane); }); });
 $("m-dex").addEventListener("click", function () { DEXLIM += 100; renderDex(true); });
 renderDday();
 nextEvent();
@@ -2948,9 +2958,9 @@ document.querySelectorAll("p.lede.fold").forEach(function (p, i) {   // 긴 설�
 renderFeed();
 renderHomeToday();
 renderPatchDates();
-document.querySelectorAll(".quick a[data-pane]").forEach(function (a) {   // 홈 「강화 시뮬레이션」 → 아이템 탭의 그 보기로
+document.querySelectorAll(".quick a[data-pane]").forEach(function (a) {   // 홈 「강화 시뮬레이션」 → 강화 탭의 그 보기로
   a.addEventListener("click", function () {
-    var b = document.querySelector('#c-pane .chip[data-pane="' + a.dataset.pane + '"]');
+    var b = document.querySelector('#c-epane .chip[data-pane="' + a.dataset.pane + '"], #c-pane .chip[data-pane="' + a.dataset.pane + '"]');
     if (b) setTimeout(function () { b.click(); }, 0);
   });
 });

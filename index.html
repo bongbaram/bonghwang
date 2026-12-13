@@ -118,6 +118,21 @@ th { font-size: 0.8rem; color: var(--muted); font-weight: 500; background: #ecd9
 td.num, th.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 tbody tr:hover { background: #f7e8c4; }
 .scroll { overflow-x: auto; }
+/* 승급 단계별 구매 상한 표: 청동 테두리 · 나무 머리줄 · 직업 칸 묶음 */
+table.captbl { border: 2px solid #8a5a22; box-shadow: inset 0 0 0 1px #e8c98a, 0 1px 3px rgba(60,25,5,.25); background: rgba(255, 244, 214, .55); }
+table.captbl thead th { background: #6a3212 var(--wood) left top / auto 100% repeat-x; color: #ffe682; font-weight: 700; font-size: 0.86rem; text-align: center; border-bottom: 2px solid #2e1206; padding: 8px 10px; }
+table.captbl td { text-align: center; font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; vertical-align: middle; border-bottom: 1px solid rgba(169,116,46,.55); }
+table.captbl td + td { border-left: 1px dashed rgba(169,116,46,.45); }
+table.captbl th.job { background: rgba(190,132,52,.28); color: var(--ink-title); font-size: 0.95rem; text-align: center; vertical-align: middle; width: 76px; line-height: 1.35; border-right: 1px solid #a9742e; border-bottom: 2px solid #a9742e; }
+table.captbl tr.g1 td { background: rgba(255,250,232,.35); }
+table.captbl tr:nth-child(2) td, table.captbl tr:nth-child(4) td { border-bottom: 2px solid #a9742e; }
+table.captbl td.st { width: 70px; font-size: 0.9rem; color: var(--ink-sub); text-align: left; white-space: nowrap; }
+table.captbl td.st::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; vertical-align: 1px; border: 1px solid rgba(0,0,0,.35); }
+table.captbl td.hp::before { background: #d23a22; }
+table.captbl td.mp::before { background: #2f63c8; }
+table.captbl td.free { color: #2f6a1e; font-weight: 600; font-size: 0.9rem; }
+table.captbl td.free::before { content: "∞ "; font-weight: 700; }
+table.captbl td.all { letter-spacing: .02em; background: rgba(120,170,90,.12) !important; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border: 1px solid #c9a063; background: #f7e8c0; color: var(--ink); padding: 5px 14px; border-radius: 6px; font: 500 0.92rem var(--font); cursor: pointer; }
@@ -340,6 +355,21 @@ h2 { color: var(--ink-title); text-shadow: 0 1px 0 rgba(255, 226, 160, .6); }
 th, .tbl th { background: rgba(190, 132, 52, .3); color: var(--ink-sub); }
 tbody tr:hover { background: rgba(255, 236, 180, .6); }
 .st-t tr.eok { background: rgba(255, 246, 220, .5); }
+/* 체력·마력 구간 표: 구매 상한 표와 같은 청동 테두리 · 나무 머리줄 */
+table.st-t { border: 2px solid #8a5a22; box-shadow: inset 0 0 0 1px #e8c98a, 0 1px 3px rgba(60,25,5,.25); background: rgba(255, 244, 214, .55); }
+table.st-t thead th { background: #6a3212 var(--wood) left top / auto 100% repeat-x; color: #ffe682; font-weight: 700; font-size: 0.82rem; border-bottom: 2px solid #2e1206; padding: 8px 10px; }
+table.st-t.hp thead th:first-child { box-shadow: inset 4px 0 0 #d23a22; }
+table.st-t.mp thead th:first-child { box-shadow: inset 4px 0 0 #2f63c8; }
+table.st-t td { border-bottom: 1px solid rgba(169,116,46,.55); }
+table.st-t td + td { border-left: 1px dashed rgba(169,116,46,.45); }
+table.st-t td:first-child { font-weight: 600; color: var(--ink-sub); white-space: nowrap; }
+table.st-t td:last-child { text-align: right; padding-right: 14px; }
+table.st-t thead th:last-child { text-align: right; padding-right: 14px; }
+table.st-t tbody tr:nth-child(even) td { background: rgba(255,250,232,.3); }
+table.st-t tr.eok td { background: rgba(255, 232, 160, .45); }
+table.st-t.hp tr.eok td:first-child { box-shadow: inset 3px 0 0 #d23a22; }
+table.st-t.mp tr.eok td:first-child { box-shadow: inset 3px 0 0 #2f63c8; }
+.st-grid h3 { padding-bottom: 6px; border-bottom: 1px solid #a9742e; }
 .chip { background: rgba(255, 242, 206, .72); }
 
 /* 나무 단추 (원작 OK 단추) */
@@ -645,13 +675,13 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     <div><h3><span class="st-tag mp">마력</span><span id="st-mpn"></span><small id="st-mpc"></small></h3><div class="scroll"><table class="st-t mp"><thead><tr><th>순수 마력 구간</th><th>마력 25당 경험치</th><th>구간을 다 채우는 경험치</th></tr></thead><tbody id="st-mp"></tbody></table></div></div>
   </div>
   <h3 style="margin-top:20px">승급 단계별 구매 상한 <span class="sub2">· 순수 값 기준</span></h3>
-  <div class="scroll"><table>
-    <thead><tr><th></th><th>승급 전</th><th>1차</th><th>2차</th><th>3차부터</th></tr></thead>
+  <div class="scroll"><table class="captbl">
+    <thead><tr><th colspan="2">직업 · 능력치</th><th>승급 전</th><th>1차</th><th>2차</th><th>3차부터</th></tr></thead>
     <tbody>
-      <tr><td><b>전사 · 도적 체력</b></td><td>14만</td><td>30만</td><td>120만</td><td><b>제한 없음</b></td></tr>
-      <tr><td><b>전사 · 도적 마력</b></td><td><b>제한 없음</b></td><td><b>제한 없음</b></td><td><b>제한 없음</b></td><td><b>제한 없음</b></td></tr>
-      <tr><td><b>주술사 · 도사 체력</b></td><td>6만</td><td>20만</td><td>60만</td><td><b>제한 없음</b></td></tr>
-      <tr><td><b>주술사 · 도사 마력</b></td><td>4만</td><td>15만</td><td>70만</td><td><b>제한 없음</b></td></tr>
+      <tr class="g1"><th rowspan="2" scope="rowgroup" class="job">전사<br>도적</th><td class="st hp">체력</td><td>14만</td><td>30만</td><td>120만</td><td class="free">제한 없음</td></tr>
+      <tr class="g1"><td class="st mp">마력</td><td colspan="4" class="free all">모든 단계 제한 없음</td></tr>
+      <tr class="g2"><th rowspan="2" scope="rowgroup" class="job">주술사<br>도사</th><td class="st hp">체력</td><td>6만</td><td>20만</td><td>60만</td><td class="free">제한 없음</td></tr>
+      <tr class="g2"><td class="st mp">마력</td><td>4만</td><td>15만</td><td>70만</td><td class="free">제한 없음</td></tr>
     </tbody>
   </table></div>
   <ul class="plain note" style="margin-top:14px">

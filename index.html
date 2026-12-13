@@ -205,6 +205,13 @@ ol.steps li { margin-bottom: 8px; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 8px; }
 .tbl th, .tbl td { border: 1px solid var(--sheet-line); padding: 6px 10px; text-align: left; vertical-align: top; }
 .tbl th { background: #ecd29a; }
+.hu-t td, .hu-t th { white-space: nowrap; }
+.hu-t tr.few td { opacity: .55; }
+.hu-t tr.all td { background: rgba(190, 132, 52, .12); }
+.hu-t tr.top td:nth-child(2) { font-weight: 700; color: #8e3516; }
+.hu-t td.hu-empty { text-align: center; color: var(--ink-sub); padding: 18px; }
+.hu-note { font-size: .86rem; color: var(--ink-sub); margin-top: 10px; }
+.hu-from { font-size: .9rem; color: var(--ink-sub); align-self: center; }
 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
 /* ---- main banner (Baram-style frame: crimson, gold double line, parchment lettering) ---- */
 .hero { background: linear-gradient(180deg, #7a2a10 0, #5a1c0a 100%); border-bottom: 2px solid var(--frame-dk); }
@@ -483,6 +490,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <a href="#herb" data-v="herb">한약방</a>
         <a href="#maps" data-v="maps">지도</a>
         <a href="#tools" data-v="tools">편의성 도구</a>
+        <a href="#hunt" data-v="hunt">사냥 효율</a>
         <a href="#board" data-v="board">게시판</a>
         <span class="sep" aria-hidden="true"></span>
         <a href="#grounds" data-v="grounds" class="soon">사냥터</a>
@@ -772,7 +780,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   </div>
 
   <div class="panel" id="cdlog">
-    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.20 (2026-12-13)</span></h3>
+    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.21 (2026-12-13)</span></h3>
     <div class="chips" id="c-cdlog" role="group" aria-label="직업별 업데이트 내역" style="margin-top:8px">
       <button type="button" class="chip" data-j="all" aria-pressed="true">공통</button>
       <button type="button" class="chip" data-j="war" aria-pressed="false">전사</button>
@@ -793,6 +801,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
           <li>스킬 아이콘을 <b>새 픽셀아트 그림</b>으로 바꿨습니다. 전사 · 도사 · 주술사 모두 게임 이펙트의 모양과 색을 살려 다시 그렸습니다(v1.9.18 · 설정 → 화면 · 모양에서 끌 수 있음).</li>
           <li><b>도적</b>을 추가했습니다. v1.9.19 에서 도적 스킬 16개를 모두 넣었습니다(v1.9.18~1.9.19).</li>
           <li>설정창 위쪽과 바 아래 표시에 <b>인방전사 제작</b>을 넣었습니다(v1.9.20).</li>
+          <li><b>사냥 효율 · 랭킹</b>: 설정 → 사냥 효율에서 승급 차수와 「사냥 랭킹에 닉네임 공개」를 고를 수 있습니다. 익명 사용 통계를 켠 분의 경험치 계산기 기록이 사이트 「사냥 효율」 탭에 직업 · 차수별로 모입니다(v1.9.21).</li>
           <li>경험치 바: 몰이가 0.5초 간격으로 잇달아 들어올 때 40억 넘김(십억경 4개)을 놓치던 문제를 고쳤습니다(v1.9.16). 한 번에 40억 넘게 들어오는 몰이는 아직 다 세지 못합니다.</li>
           <li>처음 받은 분은 실행이 안 되던 문제와, 게임에 들어와도 바가 안 보이던 문제를 고쳤습니다.</li>
         </ul>
@@ -931,7 +940,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
     <p style="margin-top:8px">처음 쓰신다면 → <a href="#tools" onclick="document.getElementById('guide-first').scrollIntoView({behavior:'smooth'});return false;"><b>처음 설정, 그림으로 따라 하기</b></a> · <a href="#tools" onclick="document.getElementById('guide-job').scrollIntoView({behavior:'smooth'});return false;"><b>직업별로 다른 설정</b></a></p>
-    <p style="margin-top:10px"><b>현재 버전 v1.9.20</b> <span class="sub2">· 2026-12-13 · 윈도우용 · 전사 · 도사 · 주술사 · 도적</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.9.21</b> <span class="sub2">· 2026-12-13 · 윈도우용 · 전사 · 도사 · 주술사 · 도적</span></p>
     <div class="alert" style="margin-top:12px">
       <b class="t">잘못 도는 스킬이 있으면 알려 주세요.</b>
       <p style="margin-top:4px">쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 설정에서 <b>익명 사용 통계 보내기</b>를 켜 두면 판정 성공 · 실패 횟수가 자동으로 모여 더 빨리 고칠 수 있습니다. 자세히 봐야 할 때는 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적용은 추후 업데이트 예정</b>입니다.</p>
@@ -1273,6 +1282,29 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
 </section>
 
 <!-- 게시판 -->
+<section class="view" id="v-hunt">
+  <div>
+    <h2>사냥 효율</h2>
+    <p class="lede">봉황쿨타임바의 경험치 계산기로 잰 시간당 경험치입니다. 쉰 시간은 빼고, 10분 넘게 사냥한 기록만 셉니다. 쿨타임바에서 「익명 사용 통계」를 켠 분의 기록만 모이니 참고값으로 봐 주세요.</p>
+  </div>
+  <div class="filter">
+    <div class="chips" id="c-hunt" role="group" aria-label="기간">
+      <button type="button" class="chip" data-p="day">일간</button><button type="button" class="chip" data-p="week">주간</button><button type="button" class="chip" data-p="month">월간</button>
+    </div>
+    <span class="hu-from" id="hu-from"></span>
+  </div>
+  <div class="panel">
+    <h3>직업 · 승급 차수별 시간당 경험치</h3>
+    <div class="scroll"><table class="tbl hu-t"><thead><tr><th>직업</th><th>차수</th><th>시간당 경험치 <small>(가운데 값)</small></th><th>보통 범위</th><th>인원</th><th>사냥 시간</th></tr></thead><tbody id="hu-avg"></tbody></table></div>
+    <p class="hu-note">한 사람이 표를 좌우하지 않게, 사람마다 시간당 경험치를 낸 뒤 그 가운데 값을 보입니다. 「보통 범위」는 가운데 절반이 드는 범위입니다. 인원이 3명보다 적으면 흐리게 보입니다. 차수를 고르지 않은 기록은 직업 「전체」에만 들어갑니다.</p>
+  </div>
+  <div class="panel">
+    <h3>사냥 랭킹</h3>
+    <div class="scroll"><table class="tbl hu-t"><thead><tr><th>순위</th><th>닉네임</th><th>직업 · 차수</th><th>시간당 경험치</th><th>사냥 시간</th><th>번 경험치</th></tr></thead><tbody id="hu-rank"></tbody></table></div>
+    <p class="hu-note">쿨타임바 설정 → 사냥 탭에서 「사냥 랭킹에 닉네임 공개」를 켠 분만 오릅니다. 기간 안에 쉰 시간 빼고 30분 넘게 사냥해야 오르고, 시간당 경험치 순입니다. 일간은 매일 0시, 주간은 월요일 0시, 월간은 매달 1일 0시(한국 시간)에 새로 시작합니다. 닉네임은 본인이 정한 것이라 게임 캐릭터와 다를 수 있습니다.</p>
+  </div>
+</section>
+
 <section class="view" id="v-board">
   <div>
     <h2>게시판</h2>
@@ -1695,7 +1727,7 @@ function qhit(text, q) {                                    // 보통 글자로 
 }
 
 /* ---------- 라우팅 ---------- */
-var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch","board"];
+var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch","hunt","board"];
 function route() {
   var h = (location.hash || "#home").slice(1);
   var toGuide = h === "guide";                         // #guide: 쿨타임 바 「처음 설정, 그림으로 따라 하기」로 바로 감 (프로그램 안의 안내 링크)
@@ -1710,6 +1742,7 @@ function route() {
   if (toGuide && $("guide-first")) $("guide-first").scrollIntoView();
   if (h === "patch" && window.__pFocus) focusPatch();
   if (h === "board" && window.__boardShow) window.__boardShow();
+  if (h === "hunt" && window.__huntShow) window.__huntShow();
 }
 window.addEventListener("hashchange", route);
 
@@ -2348,6 +2381,42 @@ setInterval(nextEvent, 60000);
   $("bd-prev").addEventListener("click", function () { if (page > 1) { page--; load(); } });
   $("bd-next").addEventListener("click", function () { page++; load(); });
   window.__boardShow = function () { if (!loaded) load(); };
+})();
+(function () {   // 사냥 효율: 쿨타임바 경험치 계산기 기록 (통계 서버 /v1/hunt_stats)
+  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8799" : "https://bonghwang-telemetry.bongbaram.workers.dev";
+  var JOBS = ["전사", "도적", "도사", "주술사"], data = null, per = "week", busy = false;
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function ex(n) {
+    if (n >= 1e12) return (n / 1e12).toFixed(2).replace(/\.?0+$/, "") + "조";
+    if (n >= 1e8) return (n / 1e8).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, "") + "억";
+    if (n >= 1e4) return Math.floor(n / 1e4) + "만";
+    return String(Math.floor(n));
+  }
+  function hrs(h) { return h >= 1 ? (Math.round(h * 10) / 10) + "시간" : Math.round(h * 60) + "분"; }
+  function tier(t) { return t ? t + "차" : "전체"; }
+  function render() {
+    document.querySelectorAll("#c-hunt .chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.p === per)); });
+    if (!data) return;
+    var P = data.periods[per], f = P.from;
+    $("hu-from").textContent = (per === "day" ? "오늘" : per === "week" ? "이번 주" : "이번 달") + " (" + Number(f.slice(5, 7)) + "월 " + Number(f.slice(8)) + "일 0시부터)";
+    var g = P.groups.slice().sort(function (a, b) { return JOBS.indexOf(a.job) - JOBS.indexOf(b.job) || a.tier - b.tier; });
+    $("hu-avg").innerHTML = g.length ? g.map(function (r) {
+      return '<tr class="' + (r.users < 3 ? "few" : "") + (r.tier ? "" : " all") + '"><td>' + esc(r.job) + "</td><td>" + tier(r.tier) + "</td><td><b>" + ex(r.median) + "</b></td><td>" +
+        (r.users >= 3 ? ex(r.low) + " ~ " + ex(r.high) : "—") + "</td><td>" + r.users + "명</td><td>" + hrs(r.hours) + "</td></tr>";
+    }).join("") : '<tr><td colspan="6" class="hu-empty">이 기간에 모인 기록이 아직 없습니다. 쿨타임바 v1.9.21 부터 모입니다.</td></tr>';
+    $("hu-rank").innerHTML = P.rank.length ? P.rank.map(function (r, i) {
+      return "<tr" + (i < 3 ? ' class="top"' : "") + "><td>" + (i + 1) + "</td><td>" + esc(r.nick) + "</td><td>" + esc(r.job) + (r.tier ? " " + r.tier + "차" : "") + "</td><td><b>" + ex(r.rate) + "</b></td><td>" + hrs(r.hours) + "</td><td>" + ex(r.gained) + "</td></tr>";
+    }).join("") : '<tr><td colspan="6" class="hu-empty">아직 랭킹에 오른 분이 없습니다.</td></tr>';
+  }
+  function load() {
+    if (busy) return; busy = true;
+    $("hu-avg").innerHTML = '<tr><td colspan="6" class="hu-empty">불러오는 중…</td></tr>';
+    fetch(API + "/v1/hunt_stats").then(function (r) { return r.json(); }).then(function (d) { busy = false; if (d && d.ok) { data = d; render(); } else throw 0; })
+      .catch(function () { busy = false; $("hu-avg").innerHTML = '<tr><td colspan="6" class="hu-empty">불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</td></tr>'; });
+  }
+  document.querySelectorAll("#c-hunt .chip").forEach(function (b) { b.addEventListener("click", function () { per = b.dataset.p; render(); }); });
+  render();
+  window.__huntShow = function () { if (!data) load(); };
 })();
 document.querySelectorAll("p.lede.fold").forEach(function (p, i) {   // 긴 설명은 접어 두고 제목 옆 「사용법」으로 펼침
   var h = p.parentNode.querySelector("h2"); if (!h) return;

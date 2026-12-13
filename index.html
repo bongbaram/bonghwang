@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script src="maps/castles.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>봉황도구</title>
@@ -3203,7 +3204,7 @@ var MAPS = [
   {id: "buyeo-68", name: "비밀세작의집1", group: "부여", cat: "건물", img: "maps/buyeo-68.webp", size: "", note: "부여성에서 이어지는 곳입니다.", portals: [{n: "부여비밀세작의집2", c: "13~16,1", x: 49.89, y: 5.13}, {n: "부여성", c: "14~15,29", x: 49.89, y: 98.2}], npcs: []},
   {id: "buyeo-70", name: "부여여우굴1", group: "부여", cat: "사냥터", img: "maps/buyeo-70.webp", size: "", note: "부여성에서 이어지는 곳입니다.", portals: [{n: "부여여우굴2", c: "1,6", x: 4.9, y: 21.75}, {n: "부여성", c: "12~15,29", x: 46.57, y: 98.18}], npcs: []},
   {id: "buyeo-75", name: "부여-일본선착장", group: "부여", cat: "이동", img: "maps/buyeo-75.webp", size: "", note: "부여성에서 이어지는 곳입니다.", portals: [{n: "부여성", c: "31~32,0", x: 12.68, y: 5.56}, {n: "부여-고균도선착장", c: "0~10,29", x: 2.08, y: 95.81}], npcs: [{n: "선착행자", c: "26,4", x: 10.45, y: 15.56}, {n: "암표상", c: "41,8", x: 16.47, y: 28.88}, {n: "부여선원", c: "58,16", x: 23.27, y: 55.31}]}
-];
+].concat(window.EXTRA_MAPS || []);
 (function () {
   var cur = null, zoom = 1, stage = $("map-stage"), wrap = $("map-wrap");
   function el2(t, c, x) { return el(t, c, x); }

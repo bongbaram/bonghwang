@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개인정보처리방침 · 봉황도구</title>
+<link rel="icon" href="ui/favicon.png">
+<style>
+  body { margin: 0; background: #3a2414; color: #2b1608; font: 16px/1.75 "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 24px auto; padding: 32px 28px; background: #f6e8c6; border: 3px solid #8a5a1c; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; color: #5a1f0a; }
+  h2 { font-size: 1.1rem; margin: 26px 0 6px; padding-left: 10px; border-left: 4px solid #8e3516; color: #5a1f0a; }
+  p, li { margin: 6px 0; }
+  ul { padding-left: 22px; }
+  .sub { color: #6b4a2a; font-size: .9rem; margin: 0 0 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .93rem; }
+  th, td { border: 1px solid #c9a063; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #ecd3a0; }
+  a { color: #8e3516; }
+  .back { display: inline-block; margin-top: 22px; }
+  @media (max-width: 560px) { main { margin: 0; border-radius: 0; padding: 22px 16px; } table { font-size: .85rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>개인정보처리방침</h1>
+  <p class="sub">봉황도구 (바람의나라 봉황 서버 정보 사이트와 봉황쿨타임바) · 인방전사 제작 · 2026년 12월 13일 시행</p>
+
+  <p>봉황도구는 회원 가입이 없고, 이름 · 전화번호 · 이메일 같은 개인 정보를 받지 않습니다. 아래는 사이트와 프로그램을 운영하는 데 필요해 모으는 정보의 전부입니다.</p>
+
+  <h2>1. 모으는 정보와 쓰는 곳</h2>
+  <table>
+    <tr><th>무엇을</th><th>언제</th><th>왜</th><th>얼마나 보관</th></tr>
+    <tr><td>브라우저마다 만든 무작위 번호, 본 탭 이름, 날짜</td><td>사이트를 볼 때</td><td>하루 방문자 수 · 많이 보는 탭 집계</td><td>집계용으로 계속 보관 (사람을 알아볼 수 없음)</td></tr>
+    <tr><td>닉네임, 글 내용, 글쓴이 IP 주소, 비밀번호(되돌릴 수 없는 값으로 바꿔 저장)</td><td>게시판에 글을 쓸 때</td><td>글 올리기 · 고치기 · 지우기, 도배 · 광고 · 문제 글 막기</td><td>글이 지워질 때까지. 쓴 사람이 지운 글도 문제 글 확인을 위해 관리 기록에 남으며, 요청하면 지웁니다</td></tr>
+    <tr><td>설치마다 만든 무작위 번호, 프로그램 버전, 직업, 스킬별 판정 횟수, 오류 글</td><td>쿨타임바에서 「익명 사용 통계」에 동의했을 때만</td><td>쿨타임 판정 정확도 개선</td><td>계속 보관 (사람을 알아볼 수 없음)</td></tr>
+    <tr><td>판정이 어긋난 순간의 게임 상태창 부분 그림(앞뒤 5초)과 판정 기록</td><td>쿨타임바에서 「문제 순간 보내기」에 동의했을 때만</td><td>잘못된 판정 원인 찾기</td><td>14일 뒤 자동으로 지움</td></tr>
+  </table>
+  <p>게시판 글에는 IP 주소의 앞 두 자리(예: 121.134.*.*)가 함께 보입니다. 전체 IP 주소는 운영자만 봅니다. 상태창 그림에는 그때 상태창에 있던 다른 분의 채팅 · 그룹 글이 섞일 수 있습니다.</p>
+
+  <h2>2. 브라우저에 저장하는 것</h2>
+  <p>방문 집계 번호, 지도 즐겨찾기 · 최근 본 지도, 게시판 닉네임, 강화 계산 값처럼 편의를 위한 값을 브라우저(로컬 저장소)에만 저장합니다. 브라우저의 사이트 데이터 지우기로 언제든 지울 수 있습니다.</p>
+
+  <h2>3. 광고</h2>
+  <p>사이트에 광고가 들어가면, 광고 회사(Google AdSense, 카카오 애드핏 등)가 쿠키를 써서 방문 기록에 맞는 광고를 보여 줄 수 있습니다. 이 쿠키는 광고 회사가 직접 다루며 봉황도구는 그 정보를 받지 않습니다. Google 맞춤 광고는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 끌 수 있습니다.</p>
+
+  <h2>4. 맡기는 곳</h2>
+  <ul>
+    <li>사이트 호스팅: GitHub Pages</li>
+    <li>방문 집계 · 게시판 · 쿨타임바 통계 서버: Cloudflare (Workers, D1)</li>
+  </ul>
+  <p>위 정보를 이 밖의 다른 곳에 팔거나 넘기지 않습니다. 법에 따른 요청이 있을 때는 예외입니다.</p>
+
+  <h2>5. 지우기 요청 · 문의</h2>
+  <p>내 글이나 정보를 지워 달라는 요청, 그 밖의 문의는 사이트 <a href="index.html#board">게시판</a>에 「건의」로 남기거나 봉황 디스코드에서 「인방전사」에게 알려 주세요.</p>
+
+  <h2>6. 바뀔 때</h2>
+  <p>이 방침이 바뀌면 이 페이지의 시행일을 고치고 사이트 공지로 알립니다.</p>
+
+  <a class="back" href="index.html">← 봉황도구로 돌아가기</a>
+</main>
+</body>
+</html>

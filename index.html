@@ -2523,7 +2523,11 @@ function renderHerb() {
     } else if (t === "table") {
       var wrap = el("div", "scroll panel"); wrap.style.padding = "0"; wrap.style.margin = "8px 0";
       var tb = el("table"), th = el("thead"), tr = el("tr");
-      b[1].forEach(function (x) { tr.appendChild(el("th", null, x)); });
+      b[1].forEach(function (x) {  // 제목 칸이 한 글자씩 세로로 꺾이지 않게: 「A · B」는 두 줄로, 줄마다 가로 유지
+        var h = el("th"); h.style.whiteSpace = "nowrap";
+        x.split(" · ").forEach(function (part, i) { if (i) h.appendChild(el("br")); h.appendChild(document.createTextNode((i ? "· " : "") + part)); });
+        tr.appendChild(h);
+      });
       th.appendChild(tr); tb.appendChild(th);
       var body = el("tbody");
       b[2].forEach(function (row) {
@@ -2531,6 +2535,7 @@ function renderHerb() {
         row.forEach(function (x, ci) {
           var td = el("td");
           var hn = b[1][ci], icCat = hn === "한약" ? "기타" : (hn === "침통" || hn === "만들 침통" ? "장신구" : "");
+          if (!icCat && hn === "재료" && DEX.some(function (d) { return d[0] === x && d[1] === "기타"; })) icCat = "기타";  // 재료 이름이 도감에 있으면 아이콘도
           if (icCat) {
             td.className = "dn";                      // 아이콘과 이름을 한 줄에 유지
             var ix = -1;
@@ -2542,7 +2547,7 @@ function renderHerb() {
               td.appendChild(ic);
             }
             td.appendChild(el("b", null, x));
-          } else td.textContent = x;
+          } else { td.textContent = x; if (String(x).length <= 6) td.style.whiteSpace = "nowrap"; }
           r.appendChild(td);
         });
         body.appendChild(r);

@@ -872,7 +872,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   </div>
 
   <div class="alert">
-    <b class="t">꼭 지켜 주세요 — 상태창(메시지 창)이 보여야 합니다 (전사 · 도사).</b>
+    <b class="t">꼭 지켜 주세요 — 상태창(메시지 창)이 보여야 합니다 (전사 · 도적 · 도사).</b>
     <p style="margin-top:6px">이 프로그램은 게임 화면의 <b>상태창에 올라오는 「○○를 외웠습니다.」 글을 읽어서</b> 쿨타임을 시작합니다. 그래서 <b>마법을 쓰는 동안 그 상태창이 화면에 보이는 상태</b>여야 합니다. <b>아이템창 등을 크게 늘려 상태창을 가리면 글을 읽을 수 없어</b> 쿨타임이 돌지 않습니다. 창 배치를 바꿨다면 「메시지 창 영역」도 다시 지정하세요.</p>
   </div>
 
@@ -899,6 +899,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <button type="button" class="chip" data-job="warrior" aria-pressed="true">전사</button>
       <button type="button" class="chip" data-job="dosa" aria-pressed="false">도사</button>
       <button type="button" class="chip" data-job="jusul" aria-pressed="false">주술사</button>
+      <button type="button" class="chip" data-job="doj" aria-pressed="false">도적</button>
     </div>
     <div class="jobset" data-job="warrior" style="margin-top:12px">
       <ul class="plain">
@@ -926,6 +927,16 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <li><b>처음 한 번</b> — 스킬마다 바에 등록한 단축키로 한 번 쓰면 패널의 이름 모양을 배웁니다. 삼매진화 · 홍련업화 · 헬파이어 · 잔화호신 · 지폭지술'진 · 폭류유성 · 마기지체 · 호체주술은 배우지 않아도 바로 알아봅니다.</li>
         <li><b>빙정쇄</b>는 쿨타임이 고정이라 누르면 바로 시작합니다. <b>화령술 · 화령술'첨</b>은 누르면 바로 시작하고, 패널에 줄이 나타나면 그 초로 맞춥니다.</li>
         <li>쿨타임 감소로 남은 시간이 바뀌면 패널을 따라 바로 바뀌고, 줄이 일찍 사라지면 다 돈 것으로 봅니다.</li>
+      </ul>
+    </div>
+    <div class="jobset" data-job="doj" style="margin-top:12px" hidden>
+      <ul class="plain">
+        <li><b>꼭 할 것</b> — 5번 <b>메시지 창(상태창) 영역</b> 지정. 전사와 같은 방식으로 「○○를 외웠습니다.」 글이 뜰 때 쿨타임을 시작합니다.</li>
+        <li><b>켜 두면 좋은 것</b> — 6번 게임 쿨타임 표시.</li>
+        <li><b>안 해도 되는 것</b> — 마력 영역(도사만 씁니다).</li>
+        <li><b>처음 목록</b>은 필살검무 · 분신 · 백호검무 · 분혼경천 · 파천검무입니다. 이기어검 · 무형검 · 환영분신 · 지옥무영 · 무간절영 · 이형환위 · 비도낙하 · 이기어검'극 · 낙화일섬 · 잔영보 · 풍신보는 설정 「스킬과 단축키」의 <b>+스킬 추가</b>에서 넣으세요.</li>
+        <li><b>잔영보</b>는 쓰면 30초 동안 버프로도 표시됩니다.</li>
+        <li>이기어검'극(144초) · 낙화일섬(280초)은 운영자 공지에 쿨타임이 없어 유저 정보로 넣었습니다. 게임과 다르면 알려 주세요.</li>
       </ul>
     </div>
     <script>

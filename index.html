@@ -191,6 +191,21 @@ details.patch li { margin-bottom: 4px; }
 footer.foot { background: #3a0f06; border-top: 3px double var(--gold); color: #f0dcae; padding: 18px 0 28px; font-size: 0.84rem; }
 footer.foot a { color: #fff; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.cf-list { display: grid; gap: 10px; }
+.cf { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 10px 12px; background: rgba(255, 246, 222, .55); border: 1px solid rgba(122, 74, 30, .35); border-left: 4px solid #8a5a2b; border-radius: 6px; }
+.cf .cic { grid-row: span 3; align-self: start; width: 36px; height: 33px; border: 2px solid #b8862f; border-radius: 3px; background: #100d0a 0 0 no-repeat; image-rendering: pixelated; transform-origin: top left; }
+.cf h3 { margin: 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.cf h3 .cr { font-size: .85rem; font-weight: 600; color: #5b3d1e; }
+.cf h3 .cr b { color: #8a2a10; }
+.cf h3 .cc { margin-left: auto; font-size: .85rem; font-weight: 600; color: #5b3d1e; }
+.cf .mats { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.cf .mat { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 2px; background: #241a12; color: #f3dfae; border: 1px solid #5c4226; border-radius: 4px; font: inherit; font-size: .88rem; cursor: pointer; }
+.cf .mat:hover, .cf .mat:focus-visible { border-color: #e9c87a; outline: none; }
+.cf .mat i { display: inline-block; width: 36px; height: 33px; zoom: .7; background: #100d0a 0 0 no-repeat; image-rendering: pixelated; }
+.cf .mat em { font-style: normal; color: #ffd36a; font-weight: 700; }
+.cf .nt { font-size: .82rem; color: #6b4a2a; }
+.cf .nt .brk { color: #9a2414; font-weight: 600; }
+@media (max-width: 680px) { .cf { grid-template-columns: 1fr; } .cf .cic { grid-row: auto; } .cf h3 .cc { margin-left: 0; } }
 .ic{display:inline-block;width:36px;height:33px;vertical-align:middle;margin-right:8px;background:#100d0a url(icons/weapon.png?v=2) 0 0 no-repeat;border-radius:4px}
 .dn{white-space:nowrap}
 .wip > *:not(.wiph){display:none !important}
@@ -210,6 +225,14 @@ ol.steps li { margin-bottom: 8px; }
 .hu-t tr.few td { opacity: .55; }
 .hu-t tr.all td { background: rgba(190, 132, 52, .12); }
 .hu-t tr.top td:nth-child(2) { font-weight: 700; color: #8e3516; }
+.hu-t tr.r1 td { background: linear-gradient(90deg, rgba(232, 184, 48, .38), rgba(232, 184, 48, .08)); }
+.hu-t tr.r2 td { background: linear-gradient(90deg, rgba(170, 178, 190, .42), rgba(170, 178, 190, .08)); }
+.hu-t tr.r3 td { background: linear-gradient(90deg, rgba(196, 120, 60, .34), rgba(196, 120, 60, .07)); }
+.hu-t tr.r1 td:nth-child(2) { font-size: 1.18rem; color: #7a4a00; text-shadow: 0 1px 0 rgba(255, 236, 170, .9); }
+.hu-t tr.r2 td:nth-child(2) { font-size: 1.1rem; color: #4a525e; }
+.hu-t tr.r3 td:nth-child(2) { font-size: 1.05rem; color: #7a3c14; }
+.hu-t .medal { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; }
+.hu-t .medal svg { width: 26px; height: 30px; flex: none; filter: drop-shadow(0 1px 1px rgba(60, 25, 0, .45)); }
 .hu-t td.hu-empty { text-align: center; color: var(--ink-sub); padding: 18px; }
 .hu-note { font-size: .86rem; color: var(--ink-sub); margin-top: 10px; }
 .hu-from { font-size: .9rem; color: var(--ink-sub); align-self: center; }
@@ -306,6 +329,15 @@ details.bd-post summary::-webkit-details-marker { display: none; }
 .bd-body { white-space: pre-wrap; word-break: break-word; padding: 4px 14px 12px; border-top: 1px dashed #d9b97e; margin: 0 12px; padding-left: 2px; padding-top: 10px; }
 .bd-reply { margin: 0 12px 10px; padding: 8px 12px; background: #eef4e6; border: 1px solid #b9cfa4; border-radius: 6px; white-space: pre-wrap; }
 .bd-reply b { display: block; color: #2f6b3a; font-size: 0.85rem; margin-bottom: 2px; }
+.bd-admin { margin-top: 18px; text-align: right; }
+.bd-admin form { justify-content: flex-end; margin-top: 6px; }
+.bd-admin form input { flex: 0 1 220px; width: 220px; }
+.bd-alink { background: none; border: 0; padding: 2px 4px; font: inherit; font-size: 0.8rem; color: var(--ink-sub, #7a5a3a); opacity: .7; cursor: pointer; text-decoration: underline; }
+.bd-alink:hover { opacity: 1; }
+.bd-op { margin: 0 12px 12px; padding: 10px 12px; border: 1px dashed #2f6b3a; border-radius: 6px; background: rgba(238, 244, 230, .6); }
+.bd-op > b { display: block; color: #2f6b3a; font-size: 0.85rem; margin-bottom: 6px; }
+.bd-op textarea { width: 100%; box-sizing: border-box; min-height: 70px; font: inherit; }
+.bd-op .bd-row { margin-top: 6px; }
 .bd-act { padding: 0 12px 12px; }
 .bd-act input { flex: 0 1 170px; padding: 4px 8px; font-size: 0.88rem; }
 .mymaps { margin: 0 0 8px; }
@@ -400,6 +432,24 @@ nav.main a:hover { background: none; color: #fff3c8; }
 nav.main a[aria-current="page"] { color: var(--ink-title); background: none; box-shadow: none; }
 nav.main a[aria-current="page"]::before { content: ""; position: absolute; z-index: -1; inset: 0 -12px; border: solid transparent; border-width: 0 30px; border-image: url(ui/scroll.png) 0 40 fill / 0 30px / 0 stretch; }
 nav.main a.soon::after { border-color: rgba(246, 220, 160, .5); }
+/* 큰 묶음 단추 → 아래 줄에 하위 메뉴 */
+nav.main button.grp { position: relative; z-index: 0; font: inherit; font-weight: 700; font-size: 1.02rem; color: #f6dca0; background: none; border: 0; padding: 6px 10px; cursor: pointer; }
+nav.main button.grp::after { content: ""; display: inline-block; margin-left: 6px; vertical-align: 3px; border: 5px solid transparent; border-top-color: currentColor; border-bottom-width: 0; transition: transform .15s; }
+nav.main button.grp[aria-expanded="true"]::after { transform: rotate(180deg); }
+nav.main button.grp:hover { color: #fff3c8; }
+nav.main button.grp.cur { color: var(--ink-title); }
+nav.main button.grp.cur::before { content: ""; position: absolute; z-index: -1; inset: 0 -12px; border: solid transparent; border-width: 0 30px; border-image: url(ui/scroll.png) 0 40 fill / 0 30px / 0 stretch; }
+nav.main button.grp:focus-visible, nav.subnav a:focus-visible { outline: 2px solid #ffe682; outline-offset: 2px; }
+nav.subnav { margin: -4px auto 10px; padding: 5px 10px; max-width: max-content; background: rgba(20, 8, 2, .45); border: 1px solid rgba(255, 220, 140, .28); border-radius: 6px; }
+nav.subnav > div { display: none; flex-wrap: wrap; justify-content: center; gap: 2px 4px; }
+nav.subnav > div.on { display: flex; }
+nav.subnav a { text-decoration: none; color: #f6dca0; font-weight: 600; font-size: .95rem; padding: 4px 12px; border-radius: 4px; white-space: nowrap; }
+nav.subnav a:hover { color: #fff3c8; background: rgba(255, 220, 140, .14); }
+nav.subnav a[aria-current="page"] { color: #2a1208; background: #e9c87a; }
+nav.subnav a.soon { opacity: .62; font-weight: 500; font-size: .88rem; }
+nav.subnav a.soon::after { content: "준비 중"; font-size: .62rem; margin-left: 5px; border: 1px solid rgba(246,220,160,.5); border-radius: 3px; padding: 0 4px; vertical-align: 1px; }
+nav.subnav .sep { width: 1px; background: rgba(255,220,140,.35); margin: 4px 4px; align-self: stretch; }
+@media (max-width: 680px) { nav.main button.grp { padding: 6px 12px; font-size: .96rem; white-space: nowrap; } nav.subnav { max-width: none; margin: 0 0 8px; } nav.subnav > div { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; } }
 
 /* 본문: 두루마리 (위 나무 봉 + 양피지 + 위쪽 모서리 소용돌이 + 그을린 가장자리) */
 main.sheet { position: relative; margin-top: 28px; margin-bottom: 34px; border: 0; border-radius: 0; padding: 62px 26px 58px;
@@ -486,20 +536,16 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     <div class="wrap">
       <nav class="main" id="nav" aria-label="주 메뉴">
         <a href="#home" data-v="home">홈</a>
-        <a href="#patch" data-v="patch">패치노트</a>
-        <a href="#notice" data-v="notice">공지</a>
-        <a href="#events" data-v="events">이벤트</a>
-        <a href="#items" data-v="items">아이템</a>
-        <a href="#stat" data-v="stat">체마표</a>
-        <a href="#herb" data-v="herb">한약방</a>
-        <a href="#maps" data-v="maps">지도</a>
+        <button type="button" class="grp" data-g="news" aria-expanded="false" aria-controls="subnav">소식</button>
+        <button type="button" class="grp" data-g="item" aria-expanded="false" aria-controls="subnav">아이템</button>
+        <button type="button" class="grp" data-g="hunt" aria-expanded="false" aria-controls="subnav">사냥</button>
         <a href="#tools" data-v="tools">편의성 도구</a>
-        <a href="#hunt" data-v="hunt">사냥 효율</a>
         <a href="#board" data-v="board">게시판</a>
-        <span class="sep" aria-hidden="true"></span>
-        <a href="#grounds" data-v="grounds" class="soon">사냥터</a>
-        <a href="#magic" data-v="magic" class="soon">마법</a>
-        <a href="#quests" data-v="quests" class="soon">퀘스트</a>
+      </nav>
+      <nav class="subnav" id="subnav" aria-label="하위 메뉴" hidden>
+        <div data-g="news"><a href="#patch" data-v="patch">패치노트</a><a href="#notice" data-v="notice">공지</a><a href="#events" data-v="events">이벤트</a></div>
+        <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a><a href="#herb" data-v="herb">한약방</a><a href="#stat" data-v="stat">체마표</a></div>
+        <div data-g="hunt"><a href="#maps" data-v="maps">지도</a><a href="#hunt" data-v="hunt">사냥 효율</a><span class="sep" aria-hidden="true"></span><a href="#grounds" data-v="grounds" class="soon">사냥터</a><a href="#magic" data-v="magic" class="soon">마법</a><a href="#quests" data-v="quests" class="soon">퀘스트</a></div>
       </nav>
     </div>
   </div>
@@ -621,6 +667,21 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
 </section>
 
 <!-- 아이템 -->
+<script src="craft.js?v=1"></script>
+<section class="view" id="v-craft">
+  <div>
+    <h2>아이템 조합</h2>
+    <p class="lede">게임 안 조합창(CREATION SYSTEM)의 조합법 163가지입니다. 재료 이름을 누르면 그 재료가 들어가는 조합을 모아 봅니다.</p>
+  </div>
+  <div class="filter">
+    <div class="chips" id="c-craft" role="group" aria-label="조합 분류"></div>
+    <input id="q-craft" type="search" placeholder="아이템·재료 이름 검색 (초성 가능)" aria-label="조합 검색">
+  </div>
+  <p class="note" id="craft-n"></p>
+  <div id="craft-list" class="cf-list"></div>
+  <p class="note">명명·기간제 아이템은 재료로 쓸 수 없습니다. 「5강 이상 무기는 N% 확률로 파괴」는 재료로 넣은 무기가 5강 이상일 때의 이야기입니다. 성공 확률과 재료는 게임 조합창 기준이며, 게임이 바뀌면 조합창이 맞습니다.</p>
+</section>
+
 <section class="view" id="v-items">
   <div>
     <h2>아이템</h2>
@@ -784,7 +845,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   </div>
 
   <div class="panel" id="cdlog">
-    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.25 (2026-12-13)</span></h3>
+    <h3>업데이트 내역 <span class="sub2">· 최신 v1.9.26 (2026-12-13)</span></h3>
     <div class="chips" id="c-cdlog" role="group" aria-label="직업별 업데이트 내역" style="margin-top:8px">
       <button type="button" class="chip" data-j="all" aria-pressed="true">공통</button>
       <button type="button" class="chip" data-j="war" aria-pressed="false">전사</button>
@@ -805,7 +866,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
           <li>스킬 아이콘을 <b>새 픽셀아트 그림</b>으로 바꿨습니다. 전사 · 도사 · 주술사 모두 게임 이펙트의 모양과 색을 살려 다시 그렸습니다(v1.9.18 · 설정 → 화면 · 모양에서 끌 수 있음).</li>
           <li><b>도적</b>을 추가했습니다. v1.9.19 에서 도적 스킬 16개를 모두 넣었습니다(v1.9.18~1.9.19).</li>
           <li>설정창 위쪽과 바 아래 표시에 <b>인방전사 제작</b>을 넣었습니다(v1.9.20).</li>
-          <li><b>사냥 효율 · 랭킹</b>: 설정 → 사냥 효율에서 승급 차수와 「사냥 랭킹에 캐릭터 이름 공개」를 고를 수 있습니다. 익명 사용 통계를 켠 분의 경험치 계산기 기록이 사이트 「사냥 효율」 탭에 직업 · 차수 · 사냥터별로 모이고 10분마다 갱신됩니다. 랭킹 이름은 게임 화면의 캐릭터 이름과 맞을 때만 오릅니다(v1.9.21~1.9.22). 사냥터 이름을 잘못 읽어 사냥 기록이 짧게 끊겨 랭킹에 오르지 않던 문제를 고쳤습니다(v1.9.24).</li>
+          <li><b>사냥 효율 · 랭킹</b>: 설정 → 사냥 효율에서 승급 차수와 「사냥 랭킹에 캐릭터 이름 공개」를 고를 수 있습니다. 익명 사용 통계를 켠 분의 경험치 계산기 기록이 사이트 「사냥 효율」 탭에 직업 · 차수 · 사냥터별로 모이고 10분마다 갱신됩니다. 랭킹 이름은 게임 화면의 캐릭터 이름과 맞을 때만 오릅니다(v1.9.21~1.9.22). 사냥터 이름을 잘못 읽어 사냥 기록이 짧게 끊겨 랭킹에 오르지 않던 문제를 고쳤습니다(v1.9.24). 「빡」처럼 쌍자음이 든 캐릭터 이름이 확인되지 않아 랭킹에 오르지 않던 문제를 고쳤습니다(v1.9.26).</li>
           <li>경험치 바: 몰이가 0.5초 간격으로 잇달아 들어올 때 40억 넘김(십억경 4개)을 놓치던 문제를 고쳤습니다(v1.9.16). v1.9.23 부터 경험치 숫자를 0.05초마다 읽고, v1.9.25 부터 몰이 중 0.1초 사이에 40억을 넘긴 것도 세어 전체 마법 몰이에서 놓치는 것을 줄였습니다.</li>
           <li>처음 받은 분은 실행이 안 되던 문제와, 게임에 들어와도 바가 안 보이던 문제를 고쳤습니다.</li>
         </ul>
@@ -944,7 +1005,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
       <a href="bonghwang-cooldown.zip" id="dlExe" download="봉황쿨타임바.zip">프로그램 받기 (봉황쿨타임바.zip)</a>
     </div>
     <p style="margin-top:8px">처음 쓰신다면 → <a href="#tools" onclick="document.getElementById('guide-first').scrollIntoView({behavior:'smooth'});return false;"><b>처음 설정, 그림으로 따라 하기</b></a> · <a href="#tools" onclick="document.getElementById('guide-job').scrollIntoView({behavior:'smooth'});return false;"><b>직업별로 다른 설정</b></a></p>
-    <p style="margin-top:10px"><b>현재 버전 v1.9.25</b> <span class="sub2">· 2026-12-13 · 윈도우용 · 전사 · 도사 · 주술사 · 도적</span></p>
+    <p style="margin-top:10px"><b>현재 버전 v1.9.26</b> <span class="sub2">· 2026-12-13 · 윈도우용 · 전사 · 도사 · 주술사 · 도적</span></p>
     <div class="alert" style="margin-top:12px">
       <b class="t">잘못 도는 스킬이 있으면 알려 주세요.</b>
       <p style="margin-top:4px">쿨타임이 안 돌거나 잘못 도는 스킬이 있으면 디스코드로 알려 주세요. 설정에서 <b>익명 사용 통계 보내기</b>를 켜 두면 판정 성공 · 실패 횟수가 자동으로 모여 더 빨리 고칠 수 있습니다. 자세히 봐야 할 때는 프로그램 폴더의 <b>cooldown_log.txt</b>와 <b>cooldown_debug</b> 폴더를 함께 보내 주시면 빨리 고칠 수 있습니다. <b>도적용은 추후 업데이트 예정</b>입니다.</p>
@@ -1343,6 +1404,14 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     <span id="bd-page" class="note"></span>
     <button type="button" class="chip" id="bd-next">다음 ›</button>
   </div>
+  <div class="bd-admin" id="bd-admin">
+    <button type="button" class="bd-alink" id="bd-alogin">운영자</button>
+    <form class="bd-row" id="bd-aform" hidden autocomplete="off">
+      <input id="bd-akey" type="password" placeholder="관리 키" aria-label="관리 키" autocomplete="off">
+      <button type="submit" class="chip">들어가기</button>
+      <span class="bd-msg" id="bd-amsg" role="status"></span>
+    </form>
+  </div>
 </section>
 
 <p class="src" style="text-align:center;margin:28px 0 0">방문 수를 세기 위해 브라우저에 무작위 번호 하나만 저장합니다. 이름·IP 같은 개인 정보는 모으지 않습니다. 게시판에 글을 쓸 때만 그 글에 IP 가 함께 저장됩니다(사이트에는 앞 두 자리만 보임). <a href="privacy.html">개인정보처리방침</a></p>
@@ -1731,24 +1800,92 @@ function qhit(text, q) {                                    // 보통 글자로 
   return tc.indexOf(qc) >= 0;
 }
 
+(function () {   // 아이템 조합 (게임 조합창 163가지, 데이터는 craft.js)
+  if (typeof CRAFT === "undefined") return;
+  var SHEET = { w: "weapon", a: "armor", c: "acc", s: "cons", e: "etc", k: "craft" };
+  var cat = "", CATS = ["", "무기", "방어구", "장신구", "요리", "기타"];
+  function bg(node, name) {
+    var c = CRAFT_IC[name]; if (!c) return;
+    var ix = +c.slice(1), cols = c[0] === "k" ? 10 : 20;
+    node.style.backgroundImage = "url(icons/" + SHEET[c[0]] + ".png?v=2)";
+    node.style.backgroundPosition = (-(ix % cols) * 36) + "px " + (-Math.floor(ix / cols) * 33) + "px";
+  }
+  var cb = $("c-craft");
+  CATS.forEach(function (k) {
+    var b = el("button", "chip", k || "전체"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-pressed", k === cat ? "true" : "false");
+    b.addEventListener("click", function () { cat = k; cb.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); draw(); });
+    cb.appendChild(b);
+  });
+  function won(n) { return n ? n.toLocaleString("ko-KR") + "전" : "금전 없음"; }
+  function draw() {
+    var q = $("q-craft").value.trim(), box = $("craft-list"), n = 0;
+    box.textContent = "";
+    CRAFT.forEach(function (r) {
+      if (cat && r[1] !== cat) return;
+      if (q && !qhit(r[0], q) && !r[3].some(function (m) { return qhit(m[0], q); })) return;
+      n++;
+      var d = el("article", "cf");
+      var ic = el("span", "cic"); ic.setAttribute("aria-hidden", "true"); bg(ic, r[0]); d.appendChild(ic);
+      var h = el("h3"); h.appendChild(el("span", null, r[0]));
+      var cr = el("span", "cr"); cr.appendChild(document.createTextNode(r[1] + " · 성공 ")); cr.appendChild(el("b", null, r[2] + "%")); h.appendChild(cr);
+      h.appendChild(el("span", "cc", won(r[5]))); d.appendChild(h);
+      var ms = el("div", "mats");
+      r[3].forEach(function (m) {
+        var b = el("button", "mat"); b.type = "button"; b.title = m[0] + " 이(가) 들어가는 조합 보기";
+        var i = el("i"); bg(i, m[0]); b.appendChild(i);
+        b.appendChild(document.createTextNode(m[0] + " ")); b.appendChild(el("em", null, "×" + m[1]));
+        b.addEventListener("click", function () { $("q-craft").value = m[0]; draw(); $("q-craft").scrollIntoView({ block: "center" }); });
+        ms.appendChild(b);
+      });
+      d.appendChild(ms);
+      var nt = el("div", "nt");
+      r[4].forEach(function (t, k) { if (k) nt.appendChild(document.createTextNode(" ")); nt.appendChild(el("span", /파괴/.test(t) ? "brk" : null, t)); });
+      d.appendChild(nt);
+      box.appendChild(d);
+    });
+    $("craft-n").textContent = n === CRAFT.length ? "조합 " + n + "가지" : CRAFT.length + "가지 중 " + n + "가지";
+    if (!n) box.appendChild(el("p", "empty", "맞는 조합이 없습니다."));
+  }
+  $("q-craft").addEventListener("input", draw);
+  draw();
+})();
+
 /* ---------- 라우팅 ---------- */
-var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch","hunt","board"];
+var VIEWS = ["home","maps","grounds","items","craft","magic","quests","herb","stat","tools","events","notice","patch","hunt","board"];
 function route() {
   var h = (location.hash || "#home").slice(1);
   var toGuide = h === "guide";                         // #guide: 쿨타임 바 「처음 설정, 그림으로 따라 하기」로 바로 감 (프로그램 안의 안내 링크)
   if (toGuide) h = "tools";
   if (VIEWS.indexOf(h) < 0) h = "home";
   VIEWS.forEach(function (v) { $("v-" + v).classList.toggle("on", v === h); });
-  document.querySelectorAll("#nav a").forEach(function (a) {
-    if (a.dataset.v === h) { a.setAttribute("aria-current", "page"); if (a.scrollIntoView && window.innerWidth <= 680) a.scrollIntoView({ inline: "center", block: "nearest" }); }
+  document.querySelectorAll("#nav a, #subnav a").forEach(function (a) {
+    if (a.dataset.v === h) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
+  var cur = document.querySelector('#subnav a[data-v="' + h + '"]');
+  var g = cur ? cur.parentNode.dataset.g : "";
+  document.querySelectorAll("#nav button.grp").forEach(function (b) { b.classList.toggle("cur", b.dataset.g === g); });
+  showGroup(g);
   window.scrollTo(0, 0);
   if (toGuide && $("guide-first")) $("guide-first").scrollIntoView();
   if (h === "patch" && window.__pFocus) focusPatch();
   if (h === "board" && window.__boardShow) window.__boardShow();
   if (h === "hunt" && window.__huntShow) window.__huntShow();
 }
+function showGroup(g) {                                    // 큰 묶음(소식 · 아이템 · 사냥)의 하위 메뉴 줄을 펼침 (g 가 없으면 접음)
+  var sub = $("subnav"); if (!sub) return;
+  sub.hidden = !g;
+  sub.querySelectorAll(":scope > div").forEach(function (d) { d.classList.toggle("on", d.dataset.g === g); });
+  document.querySelectorAll("#nav button.grp").forEach(function (b) { b.setAttribute("aria-expanded", b.dataset.g === g ? "true" : "false"); });
+}
+document.querySelectorAll("#nav button.grp").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var open = b.getAttribute("aria-expanded") === "true";
+    var curG = (document.querySelector("#nav button.grp.cur") || {}).dataset;
+    showGroup(open ? (curG && curG.g !== b.dataset.g ? curG.g : "") : b.dataset.g);
+    if (!open) { var f = document.querySelector('#subnav > div.on a'); if (f && window.innerWidth <= 680) f.scrollIntoView({ inline: "nearest", block: "nearest" }); }
+  });
+});
 window.addEventListener("hashchange", route);
 
 /* ---------- 방문 집계 (무작위 번호 + 지금 보는 탭 이름만 보냄) ---------- */
@@ -2346,8 +2483,55 @@ setInterval(nextEvent, 60000);
     });
     act.appendChild(pw); act.appendChild(be); act.appendChild(bx); act.appendChild(msg);
     d.appendChild(act);
+    if (akey) d.appendChild(opBox(p));
     return d;
   }
+  /* 운영자: 관리 키로 들어가면 글마다 답변 칸과 숨기기 · 지우기 단추가 붙음 (키는 이 브라우저에만 기억) */
+  var akey = ""; try { akey = localStorage.getItem("bh-bd-admin") || ""; } catch (x) {}
+  function aapi(path, body) {
+    var o = { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + akey } };
+    if (body) { o.headers["content-type"] = "application/json"; o.body = JSON.stringify(body); }
+    return fetch(API + path, o).then(function (r) { return r.status === 401 ? { ok: false, err: "관리 키가 맞지 않습니다" } : r.json().catch(function () { return { ok: false, err: "서버 응답을 읽지 못했습니다" }; }); })
+      .catch(function () { return { ok: false, err: "게시판 서버에 연결하지 못했습니다" }; });
+  }
+  function opBox(p) {
+    var w = el("div", "bd-op"); w.appendChild(el("b", null, "운영자 답변 쓰기"));
+    var ta = el("textarea"); ta.maxLength = 2000; ta.value = p.reply || ""; ta.placeholder = "답변 (비우고 올리면 답변을 지웁니다)"; ta.setAttribute("aria-label", "운영자 답변");
+    var row = el("div", "bd-row"), m = el("span", "bd-msg");
+    var bs = el("button", "chip bd-new", p.reply ? "답변 고치기" : "답변 올리기"); bs.type = "button";
+    var bh = el("button", "chip", "숨기기"); bh.type = "button";
+    var bd = el("button", "chip", "지우기"); bd.type = "button";
+    function go(body, ask) {
+      if (ask && !confirm(ask)) return;
+      m.textContent = "보내는 중…";
+      aapi("/v1/board/" + p.id + "/mod", body).then(function (r) { if (r.ok) load(); else m.textContent = r.err || "실패했습니다"; });
+    }
+    bs.addEventListener("click", function () { go({ act: "reply", reply: ta.value.trim() }, ta.value.trim() ? "" : "답변을 지울까요?"); });
+    bh.addEventListener("click", function () { go({ act: "hide" }, "「" + p.title + "」 글을 숨길까요? (운영자 관리 화면에서 다시 보이게 할 수 있습니다)"); });
+    bd.addEventListener("click", function () { go({ act: "delete" }, "「" + p.title + "」 글을 지울까요?"); });
+    row.appendChild(m); row.appendChild(bh); row.appendChild(bd); row.appendChild(bs); row.style.justifyContent = "flex-end";
+    w.appendChild(ta); w.appendChild(row);
+    return w;
+  }
+  function adminUi() {
+    $("bd-alogin").textContent = akey ? "운영자 나가기" : "운영자";
+    if (akey) $("bd-aform").hidden = true;
+  }
+  $("bd-alogin").addEventListener("click", function () {
+    if (akey) { akey = ""; try { localStorage.removeItem("bh-bd-admin"); } catch (x) {} adminUi(); load(); return; }
+    $("bd-aform").hidden = !$("bd-aform").hidden; if (!$("bd-aform").hidden) $("bd-akey").focus();
+  });
+  $("bd-aform").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var k = $("bd-akey").value.trim(); if (!k) return;
+    akey = k; $("bd-amsg").textContent = "확인 중…";
+    aapi("/v1/board_admin?days=1").then(function (r) {
+      if (!r.ok) { akey = ""; $("bd-amsg").textContent = r.err || "들어가지 못했습니다"; return; }
+      try { localStorage.setItem("bh-bd-admin", k); } catch (x) {}
+      $("bd-akey").value = ""; $("bd-amsg").textContent = ""; adminUi(); load();
+    });
+  });
+  adminUi();
   function openForm(p, pw) {
     editId = p ? p.id : 0;
     $("bd-ftitle").textContent = p ? "글 고치기" : "글쓰기";
@@ -2416,8 +2600,15 @@ setInterval(nextEvent, 60000);
         (r.users >= 3 ? ex(r.low) + " ~ " + ex(r.high) : "—") + "</td><td>" + r.users + "명</td><td>" + hrs(r.hours) + "</td></tr>";
     }).join("") : '<tr><td colspan="6" class="hu-empty">' + (map ? "이 기간에 이 사냥터 기록이 아직 없습니다." : "이 기간에 모인 기록이 아직 없습니다. 쿨타임바 v1.9.21 부터 모입니다.") + "</td></tr>";
     $("hu-rank").innerHTML = P.rank.length ? P.rank.map(function (r, i) {
-      return "<tr" + (i < 3 ? ' class="top"' : "") + "><td>" + (i + 1) + "</td><td>" + esc(r.nick) + "</td><td>" + esc(r.job) + (r.tier ? " " + r.tier + "차" : "") + "</td><td><b>" + ex(r.rate) + "</b></td><td>" + hrs(r.hours) + "</td><td>" + ex(r.gained) + "</td></tr>";
+      return "<tr" + (i < 3 ? ' class="top r' + (i + 1) + '"' : "") + "><td>" + (i < 3 ? medal(i) : i + 1) + "</td><td>" + esc(r.nick) + "</td><td>" + esc(r.job) + (r.tier ? " " + r.tier + "차" : "") + "</td><td><b>" + ex(r.rate) + "</b></td><td>" + hrs(r.hours) + "</td><td>" + ex(r.gained) + "</td></tr>";
     }).join("") : '<tr><td colspan="6" class="hu-empty">아직 랭킹에 오른 분이 없습니다.</td></tr>';
+  }
+  function medal(i) {                                    // 1 · 2 · 3위: 금 · 은 · 동 메달 (리본 + 동전)
+    var c = [["#ffe27a", "#d79a12", "#8a5a00", "#c0392b"], ["#f4f6f8", "#a9b2bd", "#5b6470", "#2f5fa8"], ["#f2b27a", "#b8682e", "#6e3412", "#2f7a46"]][i];
+    return '<span class="medal" title="' + (i + 1) + '위"><svg viewBox="0 0 26 30" aria-hidden="true">' +
+      '<path d="M7 0h5l3 9h-5z" fill="' + c[3] + '"/><path d="M19 0h-5l-3 9h5z" fill="' + c[3] + '" opacity=".8"/>' +
+      '<circle cx="13" cy="19" r="10" fill="' + c[2] + '"/><circle cx="13" cy="19" r="8.6" fill="' + c[1] + '"/><circle cx="13" cy="19" r="6.6" fill="' + c[0] + '"/>' +
+      '<text x="13" y="23" text-anchor="middle" font-size="11" font-weight="800" fill="' + c[2] + '" font-family="sans-serif">' + (i + 1) + '</text></svg>' + (i + 1) + '위</span>';
   }
   function load() {
     if (cache[map] && cache[map].next * 1000 > Date.now()) { data = cache[map]; render(); return; }

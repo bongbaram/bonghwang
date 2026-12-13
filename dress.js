@@ -8,7 +8,7 @@
   var DIRS = ["앞모습", "왼쪽", "뒷모습", "오른쪽"];
   var BGS = [["", "없음"], ["#000000", "검정"], ["#ffffff", "흰색"], ["#808080", "회색"], ["#00b140", "초록"],
              ["#1e6fe0", "파랑"], ["#ff6fb5", "분홍"], ["#ffd400", "노랑"], ["#23206b", "남색"]];
-  var TABS = [["h", "머리"], ["w", "무기"], ["a", "방어구"], ["d", "꾸밈"]];
+  var TABS = [["h", "머리"], ["w", "무기"], ["s", "보조무기"], ["a", "방어구"], ["d", "꾸밈"]];
   var M = null, SH = {}, started = false;
   var cur = { h: 0, w: -1, a: -1, d: -1, s: -1, f: -1, dir: 0, bg: "", tab: "h", q: "" };
 
@@ -20,7 +20,8 @@
     return (sp ? "특수 머리 " : "머리 ") + (sp ? i - M.hairSp0 + 1 : i + 1);
   }
   function nameOf(k, i) { return k === "h" ? hairName(i) : M.items[k === "s" ? "a" : k][i]; }
-  function isShield(k, i) { return k === "a" && /방패$/.test(M.items.a[i]); }   // 방패는 방어구 시트에 있지만 옷과 함께 드는 따로 칸
+  var OFF = ["백옥약칼","비취약칼","신농도","약초칼","연화약칼","은약칼","청동약칼","침향약칼","도화비도","북방표주박","천도등"];   // 왼손에 드는 보조무기(방패 · 한약방 칼 등): 방어구 시트에 있지만 따로 칸
+  function isShield(k, i) { var n = M.items.a[i]; return k === "a" && (/방패$/.test(n) || OFF.indexOf(n) >= 0); }
   function slotOf(k, i) { return isShield(k, i) ? "s" : k; }
 
   function loadSheet(k, file) {
@@ -32,7 +33,7 @@
         SH[k] = x; ok();
       };
       im.onerror = bad;
-      im.src = BASE + file + "?v=5";
+      im.src = BASE + file + "?v=6";
     });
   }
   // 한 방향 그림 하나를 만듦: 머리(몸 포함) → 옷(방어구 또는 꾸밈) → 무기
@@ -54,7 +55,7 @@
       }
     }
     var o = out.data;
-    (fem ? [["w", sel.w]] : [["a", sel.a], ["d", sel.d], ["a", sel.s], ["w", sel.w]]).forEach(function (p) {
+    (fem ? [["a", sel.s], ["w", sel.w]] : [["a", sel.a], ["d", sel.d], ["a", sel.s], ["w", sel.w]]).forEach(function (p) {
       if (p[1] == null || p[1] < 0 || !SH[p[0]]) return;
       var L = SH[p[0]].getImageData(d * W, p[1] * H, W, H).data;
       for (var i = 0; i < L.length; i += 4) {
@@ -87,7 +88,7 @@
       box.appendChild(b);
     }
     var wear = $("dr-wear"); wear.textContent = "";
-    (cur.f >= 0 ? [["h", "머리"], ["f", "꾸밈"], ["w", "무기"]] : [["h", "머리"], ["a", "방어구"], ["d", "꾸밈"], ["s", "방패"], ["w", "무기"]]).forEach(function (p) {
+    (cur.f >= 0 ? [["h", "머리"], ["f", "꾸밈"], ["s", "보조무기"], ["w", "무기"]] : [["h", "머리"], ["a", "방어구"], ["d", "꾸밈"], ["s", "보조무기"], ["w", "무기"]]).forEach(function (p) {
       var i = cur[p[0]];
       if (p[0] !== "h" && i < 0) return;
       var li = mk("li"); li.appendChild(mk("span", "k", p[1])); li.appendChild(mk("span", "v", nameOf(p[0], i)));
@@ -110,10 +111,10 @@
   }
   function drawGrid() {
     var k = cur.tab, box = $("dr-grid"); box.textContent = "";
-    if (!SH[k]) { box.appendChild(mk("p", "empty", "그림을 불러오는 중입니다…")); return; }
+    if (!SH[k === "s" ? "a" : k]) { box.appendChild(mk("p", "empty", "그림을 불러오는 중입니다…")); return; }
     var list = [];                                              // [종류, 번호]: 꾸밈 칸은 남자 꾸밈 다음에 꾸밈(여)를 이어서 보여 줌
-    var n0 = k === "h" ? M.hair.length : M.items[k].length;
-    for (var i = 0; i < n0; i++) list.push([k, i]);
+    var kk0 = k === "s" ? "a" : k, n0 = k === "h" ? M.hair.length : M.items[kk0].length;
+    for (var i = 0; i < n0; i++) if (k === "h" || k === "w" || k === "d" || (k === "s") === isShield("a", i)) list.push([kk0, i]);
     if (k === "d" && SH.f && M.items.f) for (i = 0; i < M.items.f.length; i++) list.push(["f", i]);
     var n = list.length, shown = 0;
     list.forEach(function (e) {
@@ -127,7 +128,7 @@
         else if (kk === "h") cur.h = ii;
         else {
           var sl = slotOf(kk, ii);
-          if (sl !== "w") cur.f = -1;                             // 무기는 남녀 공통: 여자 옷을 입은 채로 듦
+          if (sl !== "w" && sl !== "s") cur.f = -1;                             // 무기는 남녀 공통: 여자 옷을 입은 채로 듦
           cur[sl] = cur[sl] === ii ? -1 : ii;                     // 다시 누르면 벗음
           if (sl === "a" && cur.a >= 0) cur.d = -1;               // 옷은 하나만: 방어구와 꾸밈 가운데 나중에 고른 것
           if (sl === "d" && cur.d >= 0) cur.a = -1;
@@ -163,7 +164,7 @@
 
   function start() {
     if (started) return; started = true;
-    fetch(BASE + "dress.json?v=5").then(function (r) { return r.json(); }).then(function (m) {
+    fetch(BASE + "dress.json?v=6").then(function (r) { return r.json(); }).then(function (m) {
       M = m;
       M.hairSp0 = M.hair.findIndex(function (n) { return n.indexOf("특수 ") === 0; });
       var bgb = $("dr-bg");
@@ -194,7 +195,7 @@
       return loadSheet("h", "hair.png").then(function () {
         drawStage(); drawGrid();
         return Promise.all([["w", "weapon.png"], ["a", "armor.png"], ["d", "deco.png"], ["f", "deco_f.png"], ["fb", "deco_fb.png"], ["hb", "hair_base.png"]].filter(function (p) { return M.items[p[0]] || (M.items.f && (p[0] === "fb" || p[0] === "hb")); }).map(function (p) {
-          return loadSheet(p[0], p[1]).then(function () { if (cur.tab === p[0] || ("f fb hb".indexOf(p[0]) >= 0 && (cur.tab === "d" || cur.f >= 0))) { drawStage(); drawGrid(); } });
+          return loadSheet(p[0], p[1]).then(function () { if (cur.tab === p[0] || (p[0] === "a" && cur.tab === "s") || ("f fb hb".indexOf(p[0]) >= 0 && (cur.tab === "d" || cur.f >= 0))) { drawStage(); drawGrid(); } });
         }));
       });
     }).catch(function () {

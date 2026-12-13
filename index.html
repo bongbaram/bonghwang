@@ -484,7 +484,8 @@ nav.main button.grp:hover { color: #fff3c8; }
 nav.main button.grp.cur { color: var(--ink-title); }
 nav.main button.grp.cur::before { content: ""; position: absolute; z-index: -1; inset: 0 -12px; border: solid transparent; border-width: 0 30px; border-image: url(ui/scroll.png) 0 40 fill / 0 30px / 0 stretch; }
 nav.main button.grp:focus-visible, nav.subnav a:focus-visible { outline: 2px solid #ffe682; outline-offset: 2px; }
-nav.subnav { margin: -4px auto 10px; padding: 5px 10px; width: max-content; max-width: 100%; box-sizing: border-box; background: rgba(20, 8, 2, .45); border: 1px solid rgba(255, 220, 140, .28); border-radius: 6px; }
+nav.subnav { margin: -4px auto 10px 0; padding: 5px 10px; width: max-content; max-width: 100%; box-sizing: border-box; background: rgba(20, 8, 2, .45); border: 1px solid rgba(255, 220, 140, .28); border-radius: 6px; }
+.nbr { flex-basis: 100%; height: 0; }
 nav.subnav > div { display: none; flex-wrap: wrap; justify-content: center; gap: 2px 4px; }
 nav.subnav > div.on { display: flex; }
 nav.subnav a { text-decoration: none; color: #f6dca0; font-weight: 600; font-size: .95rem; padding: 4px 12px; border-radius: 4px; white-space: nowrap; }
@@ -622,6 +623,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <a href="#dress" data-v="dress">의상실</a>
         <a href="#board" data-v="board">게시판</a>
       </nav>
+      <div class="nbr" aria-hidden="true"></div>
       <nav class="subnav" id="subnav" aria-label="하위 메뉴" hidden>
         <div data-g="news"><a href="#patch" data-v="patch">패치노트</a><a href="#notice" data-v="notice">공지</a><a href="#events" data-v="events">이벤트</a></div>
         <div data-g="item"><a href="#items" data-v="items">아이템 도감</a><a href="#craft" data-v="craft">아이템 조합</a></div>
@@ -2000,7 +2002,18 @@ function showGroup(g) {                                    // 큰 묶음(소식 
   sub.hidden = !g;
   sub.querySelectorAll(":scope > div").forEach(function (d) { d.classList.toggle("on", d.dataset.g === g); });
   document.querySelectorAll("#nav button.grp").forEach(function (b) { b.setAttribute("aria-expanded", b.dataset.g === g ? "true" : "false"); });
+  placeSub();
 }
+function placeSub() {                                      // 하위 메뉴 줄을 펼친 큰 묶음 단추 바로 밑에 둠 (좁은 화면은 그대로 왼쪽부터)
+  var sub = $("subnav"), b = document.querySelector('#nav button.grp[aria-expanded="true"]');
+  if (!sub) return;
+  sub.style.marginLeft = "";
+  if (sub.hidden || !b || window.innerWidth <= 680) return;
+  var pr = sub.parentNode.getBoundingClientRect(), br = b.getBoundingClientRect(), w = sub.offsetWidth;
+  var x = br.left + br.width / 2 - w / 2 - pr.left;
+  sub.style.marginLeft = Math.max(0, Math.min(x, pr.width - w)) + "px";
+}
+window.addEventListener("resize", placeSub);
 document.querySelectorAll("#nav button.grp").forEach(function (b) {
   b.addEventListener("click", function () {
     var open = b.getAttribute("aria-expanded") === "true";

@@ -346,12 +346,22 @@ details.bd-post summary::-webkit-details-marker { display: none; }
 .bd-admin { margin-top: 18px; text-align: right; }
 .bd-admin form { justify-content: flex-end; margin-top: 6px; }
 .bd-admin form input { flex: 0 1 220px; width: 220px; }
+.bd-admin form[hidden] { display: none; }
 .bd-alink { background: none; border: 0; padding: 2px 4px; font: inherit; font-size: 0.8rem; color: var(--ink-sub, #7a5a3a); opacity: .7; cursor: pointer; text-decoration: underline; }
 .bd-alink:hover { opacity: 1; }
-.bd-op { margin: 0 12px 12px; padding: 10px 12px; border: 1px dashed #2f6b3a; border-radius: 6px; background: rgba(238, 244, 230, .6); }
-.bd-op > b { display: block; color: #2f6b3a; font-size: 0.85rem; margin-bottom: 6px; }
-.bd-op textarea { width: 100%; box-sizing: border-box; min-height: 70px; font: inherit; }
-.bd-op .bd-row { margin-top: 6px; }
+.bd-op { margin: 0 12px 12px; padding: 6px 12px; border: 1px dashed #2f6b3a; border-radius: 6px; background: rgba(238, 244, 230, .6); justify-content: flex-end; }
+.bd-op > b { margin-right: auto; }
+.bd-cn { font-size: 0.75rem; font-weight: 700; color: #7a4a1a; border: 1px solid #c9a46a; border-radius: 4px; padding: 0 6px; }
+.bd-cmts { margin: 0 12px 10px; display: grid; gap: 6px; }
+.bd-cmt { padding: 6px 10px; border-left: 3px solid #b8884a; background: rgba(255, 248, 230, .7); border-radius: 0 6px 6px 0; }
+.bd-cmt.adm { border-left-color: #2f6b3a; background: #eef4e6; }
+.bd-ch { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+.bd-ch b { color: #7a4a1a; } .bd-cmt.adm .bd-ch b { color: #2f6b3a; }
+.bd-ct { color: var(--ink-sub, #7a5a3a); }
+.bd-cx { margin-left: auto; background: none; border: 0; font: inherit; font-size: 0.75rem; color: #9a2414; cursor: pointer; text-decoration: underline; }
+.bd-cb { white-space: pre-wrap; margin-top: 2px; }
+.bd-cf textarea { width: 100%; box-sizing: border-box; font: inherit; min-height: 44px; }
+.bd-op > b { color: #2f6b3a; font-size: 0.85rem; }
 .bd-act { padding: 0 12px 12px; }
 .bd-act input { flex: 0 1 170px; padding: 4px 8px; font-size: 0.88rem; }
 .mymaps { margin: 0 0 8px; }
@@ -2500,15 +2510,17 @@ setInterval(nextEvent, 60000);
     var sm = el("summary");
     sm.appendChild(el("span", "tg" + (p.cat === "제보" ? " red" : ""), p.cat));
     sm.appendChild(el("b", "bd-t", p.title));
-    if (p.reply) sm.appendChild(el("span", "bd-ans", "답변"));
+    if (p.reply || (p.cmts || []).some(function (c) { return c.who === "admin"; })) sm.appendChild(el("span", "bd-ans", "답변"));
+    if ((p.cmts || []).length) sm.appendChild(el("span", "bd-cn", "댓글 " + p.cmts.length));
     var meta = el("span", "bd-meta");
     meta.appendChild(el("span", "bd-nick", p.nick)); meta.appendChild(el("span", "bd-ip", "(" + p.ip + ")"));
     meta.appendChild(el("span", null, when(p.ts) + (p.edited ? " · 고침" : "")));
     sm.appendChild(meta); d.appendChild(sm);
     d.appendChild(el("div", "bd-body", p.body));
     if (p.reply) { var r = el("div", "bd-reply"); r.appendChild(el("b", null, "운영자 답변")); r.appendChild(el("div", null, p.reply)); d.appendChild(r); }
-    var act = el("div", "bd-row bd-act");
     var pw = el("input"); pw.type = "password"; pw.placeholder = "글 비밀번호"; pw.maxLength = 30; pw.setAttribute("aria-label", "글 비밀번호");
+    d.appendChild(cmtBox(p, pw));
+    var act = el("div", "bd-row bd-act");
     var be = el("button", "chip", "고치기"); be.type = "button";
     var bx = el("button", "chip", "지우기"); bx.type = "button";
     var msg = el("span", "bd-msg");
@@ -2534,23 +2546,56 @@ setInterval(nextEvent, 60000);
     return fetch(API + path, o).then(function (r) { return r.status === 401 ? { ok: false, err: "관리 키가 맞지 않습니다" } : r.json().catch(function () { return { ok: false, err: "서버 응답을 읽지 못했습니다" }; }); })
       .catch(function () { return { ok: false, err: "게시판 서버에 연결하지 못했습니다" }; });
   }
-  function opBox(p) {
-    var w = el("div", "bd-op"); w.appendChild(el("b", null, "운영자 답변 쓰기"));
-    var ta = el("textarea"); ta.maxLength = 2000; ta.value = p.reply || ""; ta.placeholder = "답변 (비우고 올리면 답변을 지웁니다)"; ta.setAttribute("aria-label", "운영자 답변");
-    var row = el("div", "bd-row"), m = el("span", "bd-msg");
-    var bs = el("button", "chip bd-new", p.reply ? "답변 고치기" : "답변 올리기"); bs.type = "button";
-    var bh = el("button", "chip", "숨기기"); bh.type = "button";
-    var bd = el("button", "chip", "지우기"); bd.type = "button";
+  function opBox(p) {                                       // 운영자: 숨기기 · 지우기 (답변은 아래 댓글 칸으로 씀)
+    var row = el("div", "bd-row bd-op"), m = el("span", "bd-msg");
+    row.appendChild(el("b", null, "운영자"));
+    var bh = el("button", "chip", "글 숨기기"); bh.type = "button";
+    var bd = el("button", "chip", "글 지우기"); bd.type = "button";
     function go(body, ask) {
       if (ask && !confirm(ask)) return;
       m.textContent = "보내는 중…";
       aapi("/v1/board/" + p.id + "/mod", body).then(function (r) { if (r.ok) load(); else m.textContent = r.err || "실패했습니다"; });
     }
-    bs.addEventListener("click", function () { go({ act: "reply", reply: ta.value.trim() }, ta.value.trim() ? "" : "답변을 지울까요?"); });
     bh.addEventListener("click", function () { go({ act: "hide" }, "「" + p.title + "」 글을 숨길까요? (운영자 관리 화면에서 다시 보이게 할 수 있습니다)"); });
     bd.addEventListener("click", function () { go({ act: "delete" }, "「" + p.title + "」 글을 지울까요?"); });
-    row.appendChild(m); row.appendChild(bh); row.appendChild(bd); row.appendChild(bs); row.style.justifyContent = "flex-end";
-    w.appendChild(ta); w.appendChild(row);
+    row.appendChild(m); row.appendChild(bh); row.appendChild(bd);
+    return row;
+  }
+  function cmtBox(p, pw) {                                  // 댓글: 글쓴이(글 비밀번호)와 운영자(관리 키)만 씀
+    var w = el("div", "bd-cmts");
+    (p.cmts || []).forEach(function (c) {
+      var it = el("div", "bd-cmt" + (c.who === "admin" ? " adm" : ""));
+      var hd = el("div", "bd-ch");
+      hd.appendChild(el("b", null, c.who === "admin" ? "운영자" : "글쓴이 · " + p.nick));
+      hd.appendChild(el("span", "bd-ct", when(c.ts)));
+      if (akey || c.who === "author") {
+        var x = el("button", "bd-cx", "지우기"); x.type = "button";
+        x.addEventListener("click", function () {
+          if (!akey && !pw.value) { msg.textContent = "아래 칸에 글 비밀번호를 적고 눌러 주세요"; pw.focus(); return; }
+          if (!confirm("이 댓글을 지울까요?")) return;
+          (akey ? aapi("/v1/board/cmt/" + c.id + "/delete", {}) : api("/v1/board/cmt/" + c.id + "/delete", { pw: pw.value }))
+            .then(function (r) { if (r.ok) load(); else msg.textContent = r.err || "지우지 못했습니다"; });
+        });
+        hd.appendChild(x);
+      }
+      it.appendChild(hd); it.appendChild(el("div", "bd-cb", c.body));
+      w.appendChild(it);
+    });
+    var f = el("div", "bd-cf");
+    var ta = el("textarea"); ta.maxLength = 1000; ta.rows = 2;
+    ta.placeholder = akey ? "운영자 댓글" : "글쓴이 댓글 (아래 칸에 글 비밀번호를 적어야 올라갑니다)"; ta.setAttribute("aria-label", "댓글");
+    var row = el("div", "bd-row"), msg = el("span", "bd-msg");
+    var bs = el("button", "chip bd-new", akey ? "운영자 댓글 달기" : "댓글 달기"); bs.type = "button";
+    bs.addEventListener("click", function () {
+      var t = ta.value.trim();
+      if (!t) { msg.textContent = "댓글 내용을 적어 주세요"; ta.focus(); return; }
+      if (!akey && !pw.value) { msg.textContent = "댓글은 글쓴이만 달 수 있습니다. 아래 칸에 글 비밀번호를 적어 주세요"; pw.focus(); return; }
+      bs.disabled = true; msg.textContent = "올리는 중…";
+      (akey ? aapi("/v1/board/" + p.id + "/cmt", { body: t }) : api("/v1/board/" + p.id + "/cmt", { pw: pw.value, body: t }))
+        .then(function (r) { bs.disabled = false; if (r.ok) load(); else msg.textContent = r.err || "올리지 못했습니다"; });
+    });
+    row.appendChild(msg); row.appendChild(bs); row.style.justifyContent = "flex-end";
+    f.appendChild(ta); f.appendChild(row); w.appendChild(f);
     return w;
   }
   function adminUi() {

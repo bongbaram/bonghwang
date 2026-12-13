@@ -3241,7 +3241,8 @@ var MAPS = [
   function towns() { var t = []; MAPS.forEach(function (m) { if (t.indexOf(m.group) < 0) t.push(m.group); }); return t; }
   function short(m) {  // 같은 지역 이름 앞머리는 떼고 보여 줌 (예: 부여사슴굴1 → 사슴굴1), 「부여성…」은 그대로
     var g = m.group, n = m.name;
-    if (n.indexOf(g) === 0 && n.charAt(g.length) !== "성" && n.length > g.length + 1) return n.slice(g.length).replace(/^-/, "");
+    var r = n.slice(g.length).replace(/^-/, "");  // 떼고 남는 이름이 한 글자면(도화림1→림1) 떼지 않음
+    if (n.indexOf(g) === 0 && n.charAt(g.length) !== "성" && r.replace(/\d+$/, "").length >= 2) return r;
     return n;
   }
   function chip(box, label, on, fn, title) {

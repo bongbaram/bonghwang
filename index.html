@@ -459,7 +459,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
 <section class="view" id="v-maps">
   <div>
     <h2>지도</h2>
-    <p class="lede">성과 사냥터의 지도입니다. 지도를 고르고 +/−로 확대하거나 끌어서 움직이세요. 포탈과 NPC 이름표는 표시 옵션에서 켜고 끌 수 있습니다.</p>
+    <p class="lede">성과 사냥터의 지도입니다. 지도를 고르고 +/−로 확대하거나 끌어서 움직이세요. 점에 마우스를 올리거나 누르면 포탈·NPC 이름과 게임 좌표가 나오고, 아래 표시 옵션으로 점을 켜고 끌 수 있습니다.</p>
   </div>
   <div class="panel" id="map-box">
     <div class="filter">
@@ -468,8 +468,8 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
     </div>
     <div class="chips" id="c-maps" role="group" aria-label="지도 목록"></div>
     <div class="filter" style="margin-top:8px">
-      <label><input type="checkbox" id="mo-portal" checked> 포탈 이름</label>
-      <label><input type="checkbox" id="mo-npc" checked> NPC 이름</label>
+      <label><input type="checkbox" id="mo-portal" checked> 포탈(파랑)</label>
+      <label><input type="checkbox" id="mo-npc" checked> NPC(초록)</label>
     </div>
     <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:10px">
       <button type="button" class="chip" id="map-full" aria-label="전체 화면">전체 화면</button>
@@ -2759,7 +2759,9 @@ route();
 
 /* ---------- 지도 ---------- */
 var MAPS = [
-  { id: "buyeo", name: "부여성", group: "부여", img: "maps/buyeo.webp", size: "", note: "부여성 전체 지도입니다. 포탈·NPC 이름표는 채우는 중입니다.", portals: [], npcs: [] }
+  { id: "buyeo", name: "부여성", group: "부여", img: "maps/buyeo.webp", size: "", note: "파란 점은 포탈(출입구), 초록 점은 NPC입니다. 점에 마우스를 올리거나 눌러 이름과 게임 좌표를 봅니다.",
+    portals: [{ n: "부여장터", c: "12~15,0", x: 9.47, y: 1.03 }, { n: "부여성진입로", c: "70~75,0", x: 49.83, y: 1.08 }, { n: "세계지도", c: "112~116,0", x: 78.16, y: 1.07 }, { n: "부여성신전통로", c: "133~136,0", x: 92.22, y: 1.05 }, { n: "부여전사의길", c: "26~27,24", x: 18.37, y: 15.87 }, { n: "부여사슴굴1", c: "42~43,27", x: 29.34, y: 17.84 }, { n: "유령굴1", c: "88~89,25", x: 60.75, y: 16.55 }, { n: "흑령굴1", c: "103~104,21", x: 71.01, y: 14.02 }, { n: "경마장입구", c: "132~133,21", x: 90.83, y: 14.0 }, { n: "부여초급사냥1", c: "31~32,39", x: 21.78, y: 25.55 }, { n: "부여술사의길", c: "126~127,34", x: 86.76, y: 22.32 }, { n: "부여감옥", c: "9~10,47", x: 6.72, y: 30.74 }, { n: "부여돼지굴1", c: "32~33,45", x: 22.48, y: 29.45 }, { n: "전갈굴1", c: "129~130,47", x: 88.75, y: 30.74 }, { n: "부여좌성황", c: "29~30,56", x: 20.41, y: 36.49 }, { n: "부여성왕궁내부", c: "72~74,52", x: 50.16, y: 33.91 }, { n: "부여우성황", c: "125~126,57", x: 86.06, y: 37.09 }, { n: "부여쥐굴1", c: "15~16,77", x: 10.8, y: 49.98 }, { n: "부여무한장", c: "126~127,73", x: 86.78, y: 47.4 }, { n: "동부여부여간통로", c: "0,88~91", x: 0.81, y: 57.99 }, { n: "부여도적의길", c: "21~22,87", x: 14.97, y: 56.4 }, { n: "미궁매표소", c: "145,89~90", x: 98.78, y: 58.02 }, { n: "부여초급사냥터1", c: "68~69,93", x: 47.07, y: 60.27 }, { n: "부여예식장", c: "73~74,100", x: 50.53, y: 64.68 }, { n: "부여도사의길", c: "96~97,100", x: 66.26, y: 64.73 }, { n: "주막연실이네", c: "36~37,104", x: 25.21, y: 67.31 }, { n: "주막연실언니네", c: "43~44,104", x: 30.01, y: 67.32 }, { n: "주막연실이모네", c: "46~47,104", x: 32.03, y: 67.32 }, { n: "초보미궁시작", c: "59~60,107", x: 40.86, y: 69.24 }, { n: "물망동1", c: "99~100,112", x: 68.33, y: 72.48 }, { n: "예쁜이네포목상", c: "19~20,118", x: 13.49, y: 76.31 }, { n: "왕초보사냥1", c: "32~33,116", x: 22.48, y: 75.02 }, { n: "부여한약방", c: "55~56,121", x: 38.19, y: 78.26 }, { n: "부여흉가1", c: "69~70,121", x: 47.65, y: 78.23 }, { n: "부여기원", c: "96~97,121", x: 66.22, y: 78.3 }, { n: "부여영혼사", c: "82~83,130", x: 56.62, y: 84.06 }, { n: "부여놀이방1", c: "96~97,130", x: 66.2, y: 84.06 }, { n: "부여자호굴1", c: "111~112,125", x: 76.69, y: 80.74 }, { n: "부여인형굴1", c: "19~20,140", x: 13.62, y: 90.44 }, { n: "부여소극장", c: "29~30,142", x: 20.42, y: 91.75 }, { n: "부여곰굴1", c: "41~42,143", x: 28.64, y: 92.36 }, { n: "방물장수의집", c: "57~58,135", x: 39.59, y: 87.19 }, { n: "재봉사의집", c: "62~63,135", x: 42.97, y: 87.27 }, { n: "비밀세작의집1", c: "87~88,142", x: 59.96, y: 91.7 }, { n: "부여여우굴1", c: "124~125,143", x: 85.37, y: 92.36 }, { n: "부여-일본선착장", c: "76~77,155", x: 52.57, y: 99.51 }],
+    npcs: [{ n: "부여성북문지기", c: "71,22", x: 48.74, y: 14.5 }, { n: "유령굴도우미", c: "86,26", x: 58.99, y: 17.11 }, { n: "흑령굴굴도우미", c: "105,23", x: 71.95, y: 15.18 }, { n: "초보사냥터도우미", c: "29,40", x: 19.95, y: 26.1 }, { n: "돼지굴도우미", c: "30,46", x: 20.65, y: 30.0 }, { n: "전갈굴도우미", c: "127,48", x: 87.06, y: 31.27 }, { n: "영채", c: "75,54", x: 51.48, y: 35.14 }, { n: "쥐굴도우미", c: "13,78", x: 9.01, y: 50.52 }, { n: "풍선장수", c: "76,89", x: 52.13, y: 57.58 }, { n: "얼음돌이", c: "110,88", x: 75.44, y: 56.95 }, { n: "복순이", c: "20,103", x: 13.86, y: 66.61 }, { n: "흉가토벌대장", c: "71,122", x: 48.69, y: 78.86 }, { n: "물망동도우미", c: "97,113", x: 66.5, y: 73.03 }, { n: "흉가도우미", c: "71,127", x: 48.74, y: 82.0 }, { n: "자호굴도우미", c: "110,126", x: 75.44, y: 81.37 }, { n: "인형굴도우미", c: "17,141", x: 11.81, y: 91.02 }, { n: "세작토벌대장", c: "85,143", x: 58.29, y: 92.34 }, { n: "비밀세작도우미", c: "89,143", x: 61.07, y: 92.32 }, { n: "곰굴도우미", c: "39,144", x: 26.81, y: 92.94 }, { n: "사용자오엑스도우미", c: "70,150", x: 48.0, y: 96.8 }, { n: "여우굴도우미", c: "122,144", x: 83.58, y: 92.99 }, { n: "남북무한", c: "79,136", x: 54.19, y: 87.85 }, { n: "남문행자", c: "79,153", x: 54.16, y: 98.75 }] }
 ];
 (function () {
   var cur = null, zoom = 1, stage = $("map-stage"), wrap = $("map-wrap");
@@ -2779,10 +2781,22 @@ var MAPS = [
   function show(m) {
     cur = m; zoom = 1; list(); draw();
   }
-  function mark(n, kind, x, y) {
-    var d = el("div", null, n);
+  function mark(n, kind, x, y, c) {
+    var d = el("button", null);
+    d.type = "button";
     d.className = "map-mk " + kind;
-    d.style.cssText = "position:absolute;left:" + x + "%;top:" + y + "%;transform:translate(-50%,-50%);padding:1px 6px;font-size:12px;white-space:nowrap;border-radius:3px;color:#fff;pointer-events:none;background:" + (kind === "p" ? "rgba(30,40,130,.9)" : "rgba(20,100,40,.9)");
+    d.title = n + (c ? " (" + c + ")" : "");
+    d.setAttribute("aria-label", d.title);
+    d.style.cssText = "position:absolute;left:" + x + "%;top:" + y + "%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;padding:0;border:1px solid rgba(255,255,255,.85);border-radius:50%;cursor:pointer;background:" + (kind === "p" ? "#2f5fe0" : "#2fa64a");
+    var t = el("span", "map-tip", d.title);
+    t.style.cssText = "position:absolute;left:12px;top:8px;padding:2px 7px;font-size:12px;white-space:nowrap;border-radius:3px;color:#fff;background:rgba(20,24,110,.95);border:1px solid #c9b27a;pointer-events:none;z-index:2;display:none";
+    d.appendChild(t);
+    function on(v) { t.style.display = v ? "" : "none"; d.style.zIndex = v ? "3" : ""; }
+    d.addEventListener("mouseenter", function () { on(true); });
+    d.addEventListener("mouseleave", function () { if (!d.dataset.pin) on(false); });
+    d.addEventListener("focus", function () { on(true); });
+    d.addEventListener("blur", function () { if (!d.dataset.pin) on(false); });
+    d.addEventListener("click", function () { if (d.dataset.pin) { delete d.dataset.pin; on(false); } else { d.dataset.pin = "1"; on(true); } });
     return d;
   }
   function draw() {
@@ -2796,8 +2810,8 @@ var MAPS = [
     im.style.cssText = "display:block;image-rendering:pixelated;max-width:none";
     im.addEventListener("load", function () { apply(); });
     wrap.appendChild(im);
-    cur.portals.forEach(function (p) { var d = mark(p.n, "p", p.x, p.y); d.style.display = $("mo-portal").checked ? "" : "none"; wrap.appendChild(d); });
-    cur.npcs.forEach(function (p) { var d = mark(p.n, "n", p.x, p.y); d.style.display = $("mo-npc").checked ? "" : "none"; wrap.appendChild(d); });
+    cur.portals.forEach(function (p) { var d = mark(p.n, "p", p.x, p.y, p.c); d.style.display = $("mo-portal").checked ? "" : "none"; wrap.appendChild(d); });
+    cur.npcs.forEach(function (p) { var d = mark(p.n, "n", p.x, p.y, p.c); d.style.display = $("mo-npc").checked ? "" : "none"; wrap.appendChild(d); });
     apply();
   }
   function apply() { var im = wrap.querySelector("img"); if (im && im.naturalWidth) im.style.width = Math.round(im.naturalWidth * zoom) + "px"; }
@@ -2808,7 +2822,14 @@ var MAPS = [
   $("q-map").addEventListener("input", list);
   $("q-mnpc").addEventListener("input", function () {
     var q = this.value.trim(); if (!q) return;
-    for (var i = 0; i < MAPS.length; i++) for (var j = 0; j < MAPS[i].npcs.length; j++) if (MAPS[i].npcs[j].n.indexOf(q) >= 0) { show(MAPS[i]); return; }
+    for (var i = 0; i < MAPS.length; i++) for (var j = 0; j < MAPS[i].npcs.length; j++) if (MAPS[i].npcs[j].n.indexOf(q) >= 0) {
+      if (cur !== MAPS[i]) show(MAPS[i]);
+      var ds = wrap.querySelectorAll(".map-mk.n"), d = ds[j];
+      ds.forEach(function (x) { if (x !== d && x.dataset.pin) x.click(); });
+      if (d && !d.dataset.pin) d.click();
+      if (d) { d.style.display = ""; d.scrollIntoView({ block: "center", inline: "center" }); }
+      return;
+    }
   });
   var dn = null;
   stage.addEventListener("pointerdown", function (e) { if (e.target.closest("button")) return; dn = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; stage.style.cursor = "grabbing"; });

@@ -503,8 +503,8 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   </div>
   <div class="panel" id="map-box">
     <div class="filter">
-      <input id="q-map" type="search" placeholder="지도 이름 검색" aria-label="지도 검색">
-      <input id="q-mnpc" type="search" placeholder="NPC 이름 검색" aria-label="NPC 검색">
+      <input id="q-map" type="search" placeholder="지도 이름 검색 (초성 ㅅㅅㄱ 가능)" aria-label="지도 검색">
+      <input id="q-mnpc" type="search" placeholder="NPC 이름 검색 (초성 가능)" aria-label="NPC 검색">
     </div>
     <div class="chips" id="c-town" role="group" aria-label="지역"></div>
     <div class="chips mcats" id="c-mcat" role="group" aria-label="지도 종류"></div>
@@ -1576,6 +1576,18 @@ function el(tag, cls, text) {
   return e;
 }
 function $(id) { return document.getElementById(id); }
+/* 초성 검색: 검색어에 ㄱ~ㅎ 이 있으면 글자를 초성으로 바꿔 견줌 (예: ㅅㅅㄱ → 사슴굴, 부ㅇㅅ → 부여성) */
+var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+function choOf(t) { var o = ""; for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i) - 0xAC00; o += c >= 0 && c < 11172 ? CHO.charAt(Math.floor(c / 588)) : t.charAt(i); } return o; }
+function hasCho(q) { return /[ㄱ-ㅎ]/.test(q); }
+function qhit(text, q) {                                    // 보통 글자로 찾고, 초성이 섞이면 초성끼리도 견줌
+  if (!q) return true;
+  text = String(text).toLowerCase(); q = q.toLowerCase();
+  if (text.indexOf(q) >= 0) return true;
+  if (!hasCho(q)) return false;
+  var qc = choOf(q).replace(/\s+/g, ""), tc = choOf(text).replace(/\s+/g, "");
+  return tc.indexOf(qc) >= 0;
+}
 
 /* ---------- 라우팅 ---------- */
 var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch"];
@@ -1656,7 +1668,7 @@ function renderDex(more) {
   body.textContent = "";
   var list = DEX.filter(function (r) {
     if (STATE.dex !== "all" && r[1] !== STATE.dex) return false;
-    if (q && (r[0] + " " + r[2]).toLowerCase().indexOf(q) < 0) return false;
+    if (q && !qhit(r[0] + " " + r[2], q)) return false;
     if (sk && !(r[5] && r[5][sk] > 0)) return false;
     if (fg && !(r[5] && r[5].g === fg)) return false;
     if (fh && !(r[5] && r[5].h === fh)) return false;
@@ -1697,7 +1709,7 @@ function renderTable(id, data, catOf, cells) {
   var n = 0;
   data.forEach(function (r) {
     if (STATE[id] !== "all" && catOf(r) !== STATE[id]) return;
-    if (q && (r.n + " " + r.t).toLowerCase().indexOf(q) < 0) return;
+    if (q && !qhit(r.n + " " + r.t, q)) return;
     n++;
     body.appendChild(cells(r));
   });
@@ -1756,7 +1768,7 @@ function renderGrounds() {
   var n = 0;
   GROUNDS.forEach(function (g) {
     if (STATE.grounds !== "all" && g.tiers.indexOf(STATE.grounds) < 0) return;
-    if (q && (g.name + " " + g.text + " " + g.where).toLowerCase().indexOf(q) < 0) return;
+    if (q && !qhit(g.name + " " + g.text + " " + g.where, q)) return;
     n++;
     var c = el("div", "panel ground");
     var head = el("div");
@@ -2089,8 +2101,8 @@ function gsearch() {
   var box = $("gres");
   box.textContent = "";
   if (!q) { box.hidden = true; return; }
-  var hits = INDEX.filter(function (r) { return (r.title + " " + r.text).toLowerCase().indexOf(q) >= 0; });
-  hits.sort(function (a, b) { return (b.title.toLowerCase().indexOf(q) >= 0) - (a.title.toLowerCase().indexOf(q) >= 0); });
+  var hits = INDEX.filter(function (r) { return qhit(r.title + " " + r.text, q); });
+  hits.sort(function (a, b) { return qhit(b.title, q) - qhit(a.title, q); });
   hits.slice(0, 8).forEach(function (r) {
     var b = el("button");
     b.type = "button";
@@ -2787,7 +2799,7 @@ route();
     sel.textContent = "";
     var n = 0;
     weapons.forEach(function (d, i) {
-      if (keyw && d[0].toLowerCase().indexOf(keyw) < 0) return;
+      if (keyw && !qhit(d[0], keyw)) return;
       var o = el("option", null, d[0]); o.value = i; sel.appendChild(o); n++;
     });
     if (!n) { var o = el("option", null, "(없음)"); o.value = ""; sel.appendChild(o); }
@@ -2916,7 +2928,7 @@ var MAPS = [
     var pool;
     if (q) {
       cb.hidden = true;
-      pool = MAPS.filter(function (m) { return m.name.indexOf(q) >= 0; });
+      pool = MAPS.filter(function (m) { return qhit(m.name, q) || (m.alias || []).some(function (a) { return qhit(a, q); }); });
     } else {
       cb.hidden = false;
       CATS.forEach(function (c) {
@@ -2995,7 +3007,7 @@ var MAPS = [
   $("q-map").addEventListener("input", list);
   $("q-mnpc").addEventListener("input", function () {
     var q = this.value.trim(); if (!q) return;
-    for (var i = 0; i < MAPS.length; i++) for (var j = 0; j < MAPS[i].npcs.length; j++) if (MAPS[i].npcs[j].n.indexOf(q) >= 0) {
+    for (var i = 0; i < MAPS.length; i++) for (var j = 0; j < MAPS[i].npcs.length; j++) if (qhit(MAPS[i].npcs[j].n, q)) {
       if (cur !== MAPS[i]) show(MAPS[i]);
       var ds = wrap.querySelectorAll(".map-mk.n"), d = ds[j];
       ds.forEach(function (x) { if (x !== d && x.dataset.pin) x.click(); });

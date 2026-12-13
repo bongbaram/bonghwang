@@ -272,6 +272,29 @@ nav.main .sep { width: 1px; background: rgba(255,220,140,.35); margin: 7px 4px; 
 h2 .chip.howto { font-size: 0.8rem; padding: 3px 10px; margin-left: 10px; vertical-align: middle; font-weight: 700; }
 h2 .chip.howto[aria-expanded="true"] { background: #f3dfb4; }
 p.lede.fold { margin-top: 8px; padding: 10px 14px; border-left: 4px solid #c9a063; background: rgba(255,248,230,.6); border-radius: 0 6px 6px 0; }
+.bd-form { display: grid; gap: 8px; margin: 10px 0; }
+.bd-form[hidden] { display: none; }
+.bd-form input, .bd-form select, .bd-form textarea, .bd-act input { font: inherit; padding: 7px 10px; border: 1px solid #c9a063; border-radius: 6px; background: #fffaf0; color: inherit; }
+.bd-form textarea { resize: vertical; min-height: 120px; }
+.bd-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bd-row > input { flex: 1 1 150px; min-width: 0; }
+.bd-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.chip.bd-new { background: linear-gradient(#a8461f, #7a2c10); color: #fff3d6; border-color: #5a1f0a; font-weight: 700; }
+.bd-msg { color: var(--seal); font-size: 0.88rem; }
+.bd-list { display: grid; gap: 6px; margin-top: 10px; }
+details.bd-post { background: #fbf1d6; border: 1px solid var(--sheet-line); border-left: 4px solid #c9a063; border-radius: 6px; }
+details.bd-post[open] { border-left-color: #8e3516; }
+details.bd-post summary { cursor: pointer; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; list-style: none; }
+details.bd-post summary::-webkit-details-marker { display: none; }
+.bd-t { flex: 1 1 200px; }
+.bd-ans { font-size: 0.75rem; font-weight: 700; color: #fff3d6; background: #2f6b3a; border-radius: 4px; padding: 0 6px; }
+.bd-meta { display: flex; gap: 6px; font-size: 0.82rem; color: #6b4a2a; margin-left: auto; }
+.bd-ip { opacity: .75; font-variant-numeric: tabular-nums; }
+.bd-body { white-space: pre-wrap; word-break: break-word; padding: 4px 14px 12px; border-top: 1px dashed #d9b97e; margin: 0 12px; padding-left: 2px; padding-top: 10px; }
+.bd-reply { margin: 0 12px 10px; padding: 8px 12px; background: #eef4e6; border: 1px solid #b9cfa4; border-radius: 6px; white-space: pre-wrap; }
+.bd-reply b { display: block; color: #2f6b3a; font-size: 0.85rem; margin-bottom: 2px; }
+.bd-act { padding: 0 12px 12px; }
+.bd-act input { flex: 0 1 170px; padding: 4px 8px; font-size: 0.88rem; }
 .mymaps { margin: 0 0 8px; }
 .mymaps .chips { margin: 0 0 6px; align-items: center; }
 .mymaps .lb { font-size: 0.82rem; font-weight: 700; color: #7a4a14; margin-right: 4px; }
@@ -458,6 +481,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
         <a href="#herb" data-v="herb">한약방</a>
         <a href="#maps" data-v="maps">지도</a>
         <a href="#tools" data-v="tools">편의성 도구</a>
+        <a href="#board" data-v="board">게시판</a>
         <span class="sep" aria-hidden="true"></span>
         <a href="#grounds" data-v="grounds" class="soon">사냥터</a>
         <a href="#magic" data-v="magic" class="soon">마법</a>
@@ -1246,7 +1270,43 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
   <div style="display:grid;gap:10px" id="preList"></div>
 </section>
 
-<p class="src" style="text-align:center;margin:28px 0 0">방문 수를 세기 위해 브라우저에 무작위 번호 하나만 저장합니다. 이름·IP 같은 개인 정보는 모으지 않습니다.</p>
+<!-- 게시판 -->
+<section class="view" id="v-board">
+  <div>
+    <h2>게시판</h2>
+    <p class="lede">건의 · 제보 · 자유롭게 글을 남기는 곳입니다. 가입 없이 닉네임과 비밀번호로 쓰고, 그 비밀번호로 고치거나 지웁니다.</p>
+  </div>
+  <div class="filter">
+    <div class="chips" id="c-board" role="group" aria-label="게시판 분류"></div>
+    <input id="q-board" type="search" placeholder="글 검색" aria-label="게시판 검색">
+    <button type="button" class="chip bd-new" id="bd-new">글쓰기</button>
+  </div>
+  <form class="panel bd-form" id="bd-form" hidden autocomplete="off">
+    <h3 id="bd-ftitle">글쓰기</h3>
+    <div class="bd-row">
+      <select id="bd-cat" aria-label="분류"><option>건의</option><option>제보</option><option>자유</option></select>
+      <input id="bd-nick" maxlength="12" placeholder="닉네임" aria-label="닉네임">
+      <input id="bd-pw" type="password" maxlength="30" placeholder="비밀번호 (고칠 때 · 지울 때)" aria-label="비밀번호" autocomplete="new-password">
+    </div>
+    <input id="bd-title" maxlength="60" placeholder="제목" aria-label="제목">
+    <textarea id="bd-body" maxlength="3000" rows="7" placeholder="내용" aria-label="내용"></textarea>
+    <input class="bd-hp" id="bd-web" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <p class="note">글쓴이 IP 의 앞 두 자리(예: 121.134.*.*)가 글에 함께 보입니다. 문제 글을 가리기 위해 전체 IP 는 운영자만 봅니다. 비밀번호를 잊으면 고치거나 지울 수 없습니다.</p>
+    <div class="bd-row" style="justify-content:flex-end">
+      <span class="bd-msg" id="bd-fmsg" role="status"></span>
+      <button type="button" class="chip" id="bd-cancel">취소</button>
+      <button type="submit" class="chip bd-new" id="bd-submit">올리기</button>
+    </div>
+  </form>
+  <div id="bd-list" class="bd-list" aria-live="polite"></div>
+  <div class="bd-row" style="justify-content:center;margin-top:10px">
+    <button type="button" class="chip" id="bd-prev">‹ 이전</button>
+    <span id="bd-page" class="note"></span>
+    <button type="button" class="chip" id="bd-next">다음 ›</button>
+  </div>
+</section>
+
+<p class="src" style="text-align:center;margin:28px 0 0">방문 수를 세기 위해 브라우저에 무작위 번호 하나만 저장합니다. 이름·IP 같은 개인 정보는 모으지 않습니다. 게시판에 글을 쓸 때만 그 글에 IP 가 함께 저장됩니다(사이트에는 앞 두 자리만 보임).</p>
 </main>
 <button type="button" id="totop" class="totop" aria-label="맨 위로" hidden>▲ 맨 위로</button>
 
@@ -1633,7 +1693,7 @@ function qhit(text, q) {                                    // 보통 글자로 
 }
 
 /* ---------- 라우팅 ---------- */
-var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch"];
+var VIEWS = ["home","maps","grounds","items","magic","quests","herb","stat","tools","events","notice","patch","board"];
 function route() {
   var h = (location.hash || "#home").slice(1);
   var toGuide = h === "guide";                         // #guide: 쿨타임 바 「처음 설정, 그림으로 따라 하기」로 바로 감 (프로그램 안의 안내 링크)
@@ -1647,6 +1707,7 @@ function route() {
   window.scrollTo(0, 0);
   if (toGuide && $("guide-first")) $("guide-first").scrollIntoView();
   if (h === "patch" && window.__pFocus) focusPatch();
+  if (h === "board" && window.__boardShow) window.__boardShow();
 }
 window.addEventListener("hashchange", route);
 
@@ -2181,6 +2242,111 @@ $("m-dex").addEventListener("click", function () { DEXLIM += 100; renderDex(true
 renderDday();
 nextEvent();
 setInterval(nextEvent, 60000);
+/* ---------- 게시판 (통계 서버의 /v1/board — 닉네임 + 비밀번호, IP 앞 두 자리 공개) ---------- */
+(function () {
+  var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8799" : "https://bonghwang-telemetry.bongbaram.workers.dev";
+  var cat = "", page = 1, total = 0, per = 20, loaded = false, editId = 0, posts = [];
+  var CATS = [["", "전체"], ["건의", "건의"], ["제보", "제보"], ["자유", "자유"]];
+  var cb = $("c-board");
+  CATS.forEach(function (c) {
+    var b = el("button", "chip", c[1]); b.type = "button"; b.setAttribute("aria-pressed", c[0] === cat ? "true" : "false");
+    b.addEventListener("click", function () { cat = c[0]; page = 1; cb.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); load(); });
+    cb.appendChild(b);
+  });
+  function when(ts) {
+    var d = new Date(ts * 1000 + 9 * 3600000), now = kstNow();
+    var two = function (n) { return ("0" + n).slice(-2); };
+    var same = d.toISOString().slice(0, 10) === now.toISOString().slice(0, 10);
+    return same ? two(d.getUTCHours()) + ":" + two(d.getUTCMinutes()) : (d.getUTCFullYear() !== now.getUTCFullYear() ? d.getUTCFullYear() + "." : "") + two(d.getUTCMonth() + 1) + "." + two(d.getUTCDate());
+  }
+  function api(path, body) {
+    var o = body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {};
+    return fetch(API + path, o).then(function (r) { return r.json().catch(function () { return { ok: false, err: "서버 응답을 읽지 못했습니다" }; }); })
+      .catch(function () { return { ok: false, err: "게시판 서버에 연결하지 못했습니다" }; });
+  }
+  function load() {
+    var box = $("bd-list"); box.textContent = ""; box.appendChild(el("p", "note", "불러오는 중…"));
+    var q = $("q-board").value.trim();
+    api("/v1/board?page=" + page + (cat ? "&cat=" + encodeURIComponent(cat) : "") + (q ? "&q=" + encodeURIComponent(q) : "")).then(function (d) {
+      box.textContent = ""; loaded = true;
+      if (!d.ok) { box.appendChild(el("p", "empty", d.err || "글을 불러오지 못했습니다.")); return; }
+      posts = d.posts; total = d.total; per = d.per;
+      if (!posts.length) box.appendChild(el("p", "empty", q || cat ? "맞는 글이 없습니다." : "아직 글이 없습니다. 첫 글을 남겨 주세요."));
+      posts.forEach(function (p) { box.appendChild(card(p)); });
+      var pages = Math.max(1, Math.ceil(total / per));
+      $("bd-page").textContent = page + " / " + pages + " 쪽 · 글 " + total + "개";
+      $("bd-prev").disabled = page <= 1; $("bd-next").disabled = page >= pages;
+    });
+  }
+  function card(p) {
+    var d = el("details", "bd-post");
+    var sm = el("summary");
+    sm.appendChild(el("span", "tg" + (p.cat === "제보" ? " red" : ""), p.cat));
+    sm.appendChild(el("b", "bd-t", p.title));
+    if (p.reply) sm.appendChild(el("span", "bd-ans", "답변"));
+    var meta = el("span", "bd-meta");
+    meta.appendChild(el("span", "bd-nick", p.nick)); meta.appendChild(el("span", "bd-ip", "(" + p.ip + ")"));
+    meta.appendChild(el("span", null, when(p.ts) + (p.edited ? " · 고침" : "")));
+    sm.appendChild(meta); d.appendChild(sm);
+    d.appendChild(el("div", "bd-body", p.body));
+    if (p.reply) { var r = el("div", "bd-reply"); r.appendChild(el("b", null, "운영자 답변")); r.appendChild(el("div", null, p.reply)); d.appendChild(r); }
+    var act = el("div", "bd-row bd-act");
+    var pw = el("input"); pw.type = "password"; pw.placeholder = "글 비밀번호"; pw.maxLength = 30; pw.setAttribute("aria-label", "글 비밀번호");
+    var be = el("button", "chip", "고치기"); be.type = "button";
+    var bx = el("button", "chip", "지우기"); bx.type = "button";
+    var msg = el("span", "bd-msg");
+    be.addEventListener("click", function () {
+      if (!pw.value) { msg.textContent = "비밀번호를 적어 주세요"; pw.focus(); return; }
+      openForm(p, pw.value);
+    });
+    bx.addEventListener("click", function () {
+      if (!pw.value) { msg.textContent = "비밀번호를 적어 주세요"; pw.focus(); return; }
+      if (!confirm("「" + p.title + "」 글을 지울까요?")) return;
+      api("/v1/board/" + p.id + "/delete", { pw: pw.value }).then(function (r) { if (r.ok) load(); else msg.textContent = r.err || "지우지 못했습니다"; });
+    });
+    act.appendChild(pw); act.appendChild(be); act.appendChild(bx); act.appendChild(msg);
+    d.appendChild(act);
+    return d;
+  }
+  function openForm(p, pw) {
+    editId = p ? p.id : 0;
+    $("bd-ftitle").textContent = p ? "글 고치기" : "글쓰기";
+    $("bd-submit").textContent = p ? "고친 글 올리기" : "올리기";
+    $("bd-cat").value = p ? p.cat : (cat || "건의");
+    $("bd-nick").value = p ? p.nick : (localStorage.getItem("bh-bd-nick") || "");
+    $("bd-nick").disabled = !!p;
+    $("bd-pw").value = pw || "";
+    $("bd-title").value = p ? p.title : ""; $("bd-body").value = p ? p.body : "";
+    $("bd-fmsg").textContent = "";
+    $("bd-form").hidden = false; $("bd-form").scrollIntoView({ behavior: "smooth", block: "start" });
+    ($("bd-nick").value && !p ? $("bd-pw") : p ? $("bd-title") : $("bd-nick")).focus();
+  }
+  $("bd-new").addEventListener("click", function () { openForm(null); });
+  $("bd-cancel").addEventListener("click", function () { $("bd-form").hidden = true; });
+  $("bd-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = { cat: $("bd-cat").value, nick: $("bd-nick").value.trim(), pw: $("bd-pw").value, title: $("bd-title").value.trim(), body: $("bd-body").value, website: $("bd-web").value };
+    var m = $("bd-fmsg");
+    if (!editId && !b.nick) { m.textContent = "닉네임을 적어 주세요"; return; }
+    if (!editId && b.pw.length < 4) { m.textContent = "비밀번호는 4자 이상으로 적어 주세요"; return; }
+    if (b.title.length < 2) { m.textContent = "제목을 두 글자 이상 적어 주세요"; return; }
+    if (b.body.trim().length < 2) { m.textContent = "내용을 적어 주세요"; return; }
+    $("bd-submit").disabled = true; m.textContent = "올리는 중…";
+    var req = editId ? api("/v1/board/" + editId + "/edit", { pw: b.pw, cat: b.cat, title: b.title, body: b.body }) : api("/v1/board", b);
+    req.then(function (r) {
+      $("bd-submit").disabled = false;
+      if (!r.ok) { m.textContent = r.err || "올리지 못했습니다"; return; }
+      try { if (!editId) localStorage.setItem("bh-bd-nick", b.nick); } catch (x) {}
+      $("bd-form").hidden = true; if (!editId) { page = 1; }
+      load();
+    });
+  });
+  var qt = null;
+  $("q-board").addEventListener("input", function () { clearTimeout(qt); qt = setTimeout(function () { page = 1; load(); }, 350); });
+  $("bd-prev").addEventListener("click", function () { if (page > 1) { page--; load(); } });
+  $("bd-next").addEventListener("click", function () { page++; load(); });
+  window.__boardShow = function () { if (!loaded) load(); };
+})();
 document.querySelectorAll("p.lede.fold").forEach(function (p, i) {   // 긴 설명은 접어 두고 제목 옆 「사용법」으로 펼침
   var h = p.parentNode.querySelector("h2"); if (!h) return;
   p.id = p.id || "lede-" + i; p.hidden = true;

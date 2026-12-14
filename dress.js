@@ -9,7 +9,7 @@
   var BGS = [["", "없음"], ["#000000", "검정"], ["#ffffff", "흰색"], ["#808080", "회색"], ["#00b140", "초록"],
              ["#1e6fe0", "파랑"], ["#ff6fb5", "분홍"], ["#ffd400", "노랑"], ["#23206b", "남색"],
              ["@0", "해변"], ["@1", "주막1"], ["@2", "주막2"], ["@3", "객잔"]];   // @n: 게임 입어보기 창 배경(bg.png 의 n번째 칸)
-  var BGI = new Image(); BGI.src = BASE + "bg.png?v=7";
+  var BGI = new Image(); BGI.src = BASE + "bg.png?v=8";
   BGI.onload = function () { if (M && cur.bg.charAt(0) === "@") drawStage(); };
   function fillBg(x, bg, sx, sy, sw, sh, dx, dw, dh) {          // 배경 칠하기: 색 또는 게임 배경 그림
     if (!bg) return;
@@ -45,7 +45,7 @@
         SH[k] = x; ok();
       };
       im.onerror = bad;
-      im.src = BASE + file + "?v=7";
+      im.src = BASE + file + "?v=8";
     });
   }
   // 한 방향 그림 하나를 만듦: 머리(몸 포함) → 옷(방어구 또는 꾸밈) → 무기
@@ -177,7 +177,7 @@
 
   function start() {
     if (started) return; started = true;
-    fetch(BASE + "dress.json?v=7").then(function (r) { return r.json(); }).then(function (m) {
+    fetch(BASE + "dress.json?v=8").then(function (r) { return r.json(); }).then(function (m) {
       M = m;
       M.hairSp0 = M.hair.findIndex(function (n) { return n.indexOf("특수 ") === 0; });
       var bgb = $("dr-bg");

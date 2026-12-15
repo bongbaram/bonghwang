@@ -242,6 +242,16 @@ footer.foot a { color: #fff; }
   #v-quests td { padding: 0; border: 0; background: none; }
   #v-quests td + td { margin-top: 6px; }
 }
+.q-mat.hastip { cursor: help; }
+.q-mat.hastip:hover, .q-mat.hastip.on, .q-mat.hastip:focus-visible { border-color: #8e3516; background: rgba(255,244,205,.95); }
+.q-tip { position: fixed; z-index: 90; left: 0; top: 0; width: max-content; max-width: min(340px, calc(100vw - 16px)); padding: 10px 12px; border: 2px solid #8a5a22; border-radius: 8px; background: #fff4d6; color: var(--ink, #3a2412); box-shadow: 0 6px 18px rgba(40,15,0,.4); font-size: .86rem; line-height: 1.5; pointer-events: none; word-break: keep-all; overflow-wrap: anywhere; }
+.q-tip[hidden] { display: none; }
+.q-tip .qt-h { display: flex; align-items: center; font-weight: 700; font-size: .98rem; }
+.q-tip .qt-h .tg { margin-left: 8px; font-weight: 400; }
+.q-tip .qt-d { margin: 6px 0 0; }
+.q-tip dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 6px 0 0; }
+.q-tip dt { color: var(--ink-sub); font-weight: 700; }
+.q-tip dd { margin: 0; }
 .dn{white-space:nowrap}
 .wip > *:not(.wiph){display:none !important}
 
@@ -914,7 +924,7 @@ footer.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -
 <section class="view" id="v-quests">
   <div class="wiph">
     <h2>퀘스트</h2>
-    <p class="lede">NPC에게 재료를 내고 무기, 장신구, 방패를 받는 퀘스트입니다. 필요한 재료와 얻는 곳을 모았습니다.</p>
+    <p class="lede">NPC에게 재료를 내고 무기, 장신구, 방패를 받는 퀘스트입니다. 필요한 재료와 얻는 곳을 모았습니다. 재료나 아이템에 마우스를 올리면(휴대폰은 누르면) 정보가 나옵니다.</p>
   </div>
   <div class="filter">
     <div class="chips" id="c-quests" role="group" aria-label="퀘스트 분류"></div>
@@ -2273,10 +2283,77 @@ function questMats(label, list) {                          // 퀘스트 재료 �
     }
     var tx = el("span", null, x[0] || x[1]);
     if (x[0]) tx.appendChild(el("small", null, x[1]));
+    if (x[0] && questTipFill(null, x[0])) { c.className += " hastip"; c.tabIndex = 0; c.setAttribute("data-item", x[0]); }
     c.appendChild(tx); box.appendChild(c);
   });
   return box;
 }
+var Q_WHERE = {                                           // 퀘스트 재료를 얻는 곳 (정보 창에 보여 줌)
+  "한빙철": "외궁 · 내궁 몬스터, 빙궁 소탕령 보상", "설랑왕의송곳니": "외궁 설랑왕", "설인왕의보옥": "내궁 설인왕",
+  "북명빙정": "심처 몬스터, 심처 소탕령 · 「얼어붙은 궁」 보상", "빙마장군의핵": "심처 18굴 빙마장군, 조각 12개 조합", "빙마장군의핵조각": "보스토벌",
+  "도화정": "도화림 · 도원계곡 몬스터", "원왕의금테": "6굴 통비원왕", "도화요희의비녀": "12굴 도화요희",
+  "선도화": "반도원 몬스터, 청조선녀에게 천도원왕 처치 보고(100개)", "천도": "반도원",
+  "은파석": "은파도 일반 몬스터", "바다호박": "은파도 1~12굴 몬스터", "물개왕의수염": "은파도 6굴 물개왕", "대왕집게의소라": "은파도 12굴 대왕집게", "대왕문어의진주": "은파도 18굴 대왕문어",
+  "오동나무가지": "흉가 귀신", "죽실": "폭염도화산굴 폭염룡 · 폭염익룡", "예천의단물": "인어장군굴 고양인어 · 이쁘니인어", "봉황깃털": "흉가, 색깔 흉가, 후굴, 폭염도화산굴, 인어장군굴, 극지방",
+  "빙궁고문서조각": "북해빙궁 몬스터", "도원기낱장": "도화촌 몬스터", "복숭아씨": "도화할멈 일일 퀘스트 「과수원 지킴이」"
+};
+var Q_ANY = { "한빙 무기": "한빙검 · 한빙도 · 한빙곤 · 북해칠선 중 장착한 무기", "천도 무기": "천도검 · 천도도 · 천도곤 · 천도선 중 장착한 무기" };
+function questTipFill(box, name) {                         // 재료 · 완성품 정보 창 내용. 보여 줄 것이 없으면 false
+  var r = DEX.filter(function (d) { return d[0] === name; })[0], any = Q_ANY[name], rows = [], desc = "", etc = [], P;
+  if (any) desc = any;
+  else if (r) {
+    P = dexParts(r[2] || "");
+    if (P.wear.length) rows.push(["착용", P.wear.join(" · ")]);
+    if (P.pow) rows.push(["파괴력", P.pow]);
+    if (P.ahd) rows.push(["무장/Hit/Dam", P.ahd]);
+    if (P.stat) rows.push(["능력치", P.stat]);
+    if (P.opt) rows.push(["추가 옵션", P.opt]);
+    P.etc.forEach(function (g) {
+      if (/^획득 /.test(g)) { if (!Q_WHERE[name]) rows.push(["획득", g.slice(3)]); }
+      else if (/^(내구도|수리|외형|강화)/.test(g)) etc.push(g);
+      else if (!/^가격 /.test(g)) desc += (desc ? " " : "") + g;
+    });
+    if (etc.length) rows.push(["기타", etc.join(" · ")]);
+  }
+  if (Q_WHERE[name]) rows.push(["얻는 곳", Q_WHERE[name]]);
+  var cr = typeof CRAFT !== "undefined" && CRAFT.filter(function (c) { return c[0] === name; })[0];
+  if (cr) rows.push(["조합", cr[3].map(function (m) { return m[0] + " " + m[1].toLocaleString() + "개"; }).join(", ") + " (성공 " + cr[2] + "%)"]);
+  if (!rows.length && !desc) return false;
+  if (!box) return true;
+  box.textContent = "";
+  var h = el("div", "qt-h", name); if (r && !any) h.appendChild(el("span", "tg", r[1])); box.appendChild(h);
+  if (desc) box.appendChild(el("p", "qt-d", desc));
+  if (rows.length) { var dl = el("dl"); rows.forEach(function (x) { dl.appendChild(el("dt", null, x[0])); dl.appendChild(el("dd", null, x[1])); }); box.appendChild(dl); }
+  return true;
+}
+(function () {                                             // 마우스를 올리거나(PC) 누르면(휴대폰) 정보 창을 띄움
+  var root = $("b-quests"), tip = el("div", "q-tip"), cur = null;
+  tip.id = "q-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true; document.body.appendChild(tip);
+  function hide() { if (cur) { cur.classList.remove("on"); cur.removeAttribute("aria-describedby"); } cur = null; tip.hidden = true; }
+  function show(c) {
+    if (cur === c) return;
+    hide(); if (!questTipFill(tip, c.getAttribute("data-item"))) return;
+    cur = c; c.classList.add("on"); c.setAttribute("aria-describedby", "q-tip");
+    tip.style.left = "0px"; tip.style.top = "0px"; tip.hidden = false;
+    var b = c.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, W = document.documentElement.clientWidth, H = window.innerHeight;
+    var y = b.bottom + 6; if (y + h > H - 8 && b.top - h - 6 >= 8) y = b.top - h - 6;
+    tip.style.left = Math.max(8, Math.min(b.left, W - w - 8)) + "px";
+    tip.style.top = Math.max(8, Math.min(y, H - h - 8)) + "px";
+  }
+  function at(e) { return e.target.closest ? e.target.closest(".q-mat.hastip") : null; }
+  root.addEventListener("pointerover", function (e) { if (e.pointerType === "mouse") { var c = at(e); if (c) show(c); else hide(); } });
+  root.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
+  root.addEventListener("focusin", function (e) { var c = at(e); if (c && c.matches(":focus-visible")) show(c); });
+  root.addEventListener("focusout", hide);
+  document.addEventListener("click", function (e) {
+    var c = at(e);
+    if (!c || !root.contains(c)) { hide(); return; }
+    if (c === cur && e.pointerType !== "mouse") hide(); else show(c);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  window.addEventListener("scroll", hide, { passive: true, capture: true });
+  window.addEventListener("hashchange", hide);
+})();
 function questRow(r) {
   var tr = rowOf(r, Q_LABEL[r.c]);
   tr.removeChild(tr.lastChild);                            // 퀘스트 표에는 날짜 칸이 없음
